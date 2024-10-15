@@ -1,0 +1,13 @@
+.vs/
+bin/
+build/
+lib/
+out/
+
+*.sln
+*.vcxproj
+*.filters
+*.user
+
+Makefile
+CMakeLists.txt
