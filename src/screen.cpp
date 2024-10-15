@@ -1,0 +1,37 @@
+#include "screen.h"
+
+void Screen::initialize()
+{
+    glfwInit();
+
+    glfwWindowHint(GLFW_RESIZABLE, GL_FALSE);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+
+    window = glfwCreateWindow(1024, 768, "gl_screen", NULL, NULL);
+
+    const GLFWvidmode *mode = glfwGetVideoMode(glfwGetPrimaryMonitor());
+
+    // center the window
+    glfwSetWindowPos(window, (mode->width * 0.5F) - (1024 * 0.5F), (mode->height * 0.5F) - (768 * 0.5F));
+
+    glfwMakeContextCurrent(window);
+
+    glfwSwapInterval(1);
+
+    glewInit();
+
+    glClearColor(0.1F, 0.1F, 0.1F, 1);
+}
+
+void Screen::clear()
+{
+    glClear(GL_COLOR_BUFFER_BIT);
+}
+
+void Screen::swap()
+{
+    glfwSwapBuffers(window);
+    glfwPollEvents();
+}
