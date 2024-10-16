@@ -20,6 +20,8 @@ void Screen::initialize()
 
     glfwSwapInterval(1);
 
+    glfwSetKeyCallback(window, Input::key_callback);
+
     glewInit();
 
     glClearColor(0.1F, 0.1F, 0.1F, 1);

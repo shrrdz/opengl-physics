@@ -1,6 +1,7 @@
 #pragma once
 
 #include "def.h"
+#include "input.h"
 
 class Screen
 {
