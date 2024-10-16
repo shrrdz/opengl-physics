@@ -54,3 +54,8 @@ void Shader::load(const std::string &path)
     glDeleteShader(vert);
     glDeleteShader(frag);
 }
+
+void Shader::use() const
+{
+    glUseProgram(id);
+}
