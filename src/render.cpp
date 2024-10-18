@@ -31,6 +31,9 @@ void Render::render()
 {
     shader.use();
 
+    shader.set("view", view.view());
+    shader.set("projection", view.projection());
+
     glBindVertexArray(vao);
 
     glDrawArrays(GL_TRIANGLES, 0, 3);

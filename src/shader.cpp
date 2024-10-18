@@ -59,3 +59,48 @@ void Shader::use() const
 {
     glUseProgram(id);
 }
+
+void Shader::set(const char *name, const bool value) const
+{
+    glUniform1i(glGetUniformLocation(id, name), static_cast<int>(value));
+}
+
+void Shader::set(const char *name, const int value) const
+{
+    glUniform1i(glGetUniformLocation(id, name), value);
+}
+
+void Shader::set(const char *name, const float value) const
+{
+    glUniform1f(glGetUniformLocation(id, name), value);
+}
+
+void Shader::set(const char *name, const gla::vec2 &vector) const
+{
+    glUniform2fv(glGetUniformLocation(id, name), 1, &vector[0]);
+}
+
+void Shader::set(const char *name, const gla::vec3 &vector) const
+{
+    glUniform3fv(glGetUniformLocation(id, name), 1, &vector[0]);
+}
+
+void Shader::set(const char *name, const gla::vec4 &vector) const
+{
+    glUniform4fv(glGetUniformLocation(id, name), 1, &vector[0]);
+}
+
+void Shader::set(const char *name, const gla::mat2x2 &matrix) const
+{
+    glUniformMatrix2fv(glGetUniformLocation(id, name), 1, GL_FALSE, &matrix[0][0]);
+}
+
+void Shader::set(const char *name, const gla::mat3x3 &matrix) const
+{
+    glUniformMatrix3fv(glGetUniformLocation(id, name), 1, GL_FALSE, &matrix[0][0]);
+}
+
+void Shader::set(const char *name, const gla::mat4x4 &matrix) const
+{
+    glUniformMatrix4fv(glGetUniformLocation(id, name), 1, GL_FALSE, &matrix[0][0]);
+}

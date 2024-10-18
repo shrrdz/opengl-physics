@@ -8,7 +8,16 @@
 #include <gl/glew.h>
 #include <glfw/glfw3.h>
 
+#include <gla/gla.hpp>
+#include <gla/ext.hpp>
+
 #define TITLE           "gl_screen"
 
 #define WIDTH           1024u
 #define HEIGHT          768u
+
+#define ASPECT_RATIO    static_cast<float>(WIDTH) / static_cast<float>(HEIGHT)
+
+#define FOV             75.0F
+#define NEAR            0.1F
+#define FAR             1000.0F
