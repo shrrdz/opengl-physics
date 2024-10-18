@@ -4,6 +4,7 @@ void Screen::initialize()
 {
     glfwInit();
 
+    glfwWindowHint(GLFW_VISIBLE, GL_FALSE);
     glfwWindowHint(GLFW_RESIZABLE, GL_FALSE);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
@@ -25,6 +26,8 @@ void Screen::initialize()
     glewInit();
 
     glClearColor(0.1F, 0.1F, 0.1F, 1);
+
+    glfwShowWindow(window);
 }
 
 void Screen::clear()
