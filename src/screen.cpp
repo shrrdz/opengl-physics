@@ -19,7 +19,7 @@ void Screen::initialize()
 
     glfwMakeContextCurrent(window);
 
-    glfwSwapInterval(1);
+    glfwSwapInterval(VSYNC);
 
     glfwSetKeyCallback(window, Input::key_callback);
 

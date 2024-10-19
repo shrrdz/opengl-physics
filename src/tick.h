@@ -1,0 +1,25 @@
+#pragma once
+
+#include "def.h"
+
+class Tick
+{
+public:
+    static inline float delta;
+
+    static void update()
+    {
+        float current_tick = static_cast<float>(glfwGetTime());
+
+        delta = current_tick - last_tick;
+        last_tick = current_tick;
+    }
+
+    static std::string FPS()
+    {
+        return std::to_string(static_cast<int>(1.0F / delta));
+    }
+
+private:
+    static inline float last_tick;
+};

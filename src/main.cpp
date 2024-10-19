@@ -1,3 +1,4 @@
+#include "def.h"
 #include "screen.h"
 #include "render.h"
 
@@ -8,6 +9,8 @@ int main(int argc, char *argv[])
 
     while (!glfwWindowShouldClose(Screen::window))
     {
+        Tick::update();
+
         Screen::clear();
 
         Render::render();
