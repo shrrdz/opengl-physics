@@ -1,5 +1,6 @@
 #pragma once
 
+#include <vector>
 #include <string>
 #include <fstream>
 #include <sstream>
@@ -25,3 +26,8 @@
 #define FOV             75.0F
 #define NEAR            0.1F
 #define FAR             1000.0F
+
+struct Vertex
+{
+    gla::vec3 position;
+};

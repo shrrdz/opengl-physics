@@ -6,12 +6,11 @@
 class Render
 {
 public:
+    static inline View view;
+
     static void initialize();
     static void render();
 
 private:
-    static inline View view;
     static inline Shader shader;
-
-    static inline unsigned int vao, vbo;
 };
