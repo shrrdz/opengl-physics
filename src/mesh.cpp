@@ -32,6 +32,7 @@ void Mesh::render()
 {
     shader.use();
 
+    shader.set("model", gla::model(position, gla::radians(rotation), scale));
     shader.set("view", Render::view.view());
     shader.set("projection", Render::view.projection());
 
