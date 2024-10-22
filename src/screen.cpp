@@ -25,6 +25,9 @@ void Screen::initialize()
 
     glewInit();
 
+    glEnable(GL_CULL_FACE);
+    glEnable(GL_DEPTH_TEST);
+
     glClearColor(0.1F, 0.1F, 0.1F, 1);
 
     glfwShowWindow(window);
@@ -32,7 +35,7 @@ void Screen::initialize()
 
 void Screen::clear()
 {
-    glClear(GL_COLOR_BUFFER_BIT);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 }
 
 void Screen::swap()
