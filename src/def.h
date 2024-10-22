@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <vector>
 #include <string>
 #include <fstream>
@@ -30,4 +31,6 @@
 struct Vertex
 {
     gla::vec3 position;
+    gla::vec3 normal;
+    gla::vec2 uv;
 };
