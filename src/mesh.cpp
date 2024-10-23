@@ -1,5 +1,5 @@
 #include "mesh.h"
-#include "render.h"
+#include "observer.h"
 
 Mesh::Mesh(const std::vector<Vertex> &vertices, const Shader &shader, const gla::vec3 &position, const gla::vec3 &rotation, const gla::vec3 &scale)
 {
@@ -41,8 +41,8 @@ void Mesh::render()
     shader.use();
 
     shader.set("model", gla::model(position, gla::radians(rotation), scale));
-    shader.set("view", Render::view.view());
-    shader.set("projection", Render::view.projection());
+    shader.set("view", Observer::view.view());
+    shader.set("projection", Observer::view.projection());
 
     glBindVertexArray(vao);
 

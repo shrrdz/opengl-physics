@@ -25,6 +25,7 @@
 #define VSYNC           1
 
 #define FOV             75.0F
+
 #define NEAR            0.1F
 #define FAR             1000.0F
 

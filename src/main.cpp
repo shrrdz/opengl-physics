@@ -1,6 +1,8 @@
 #include "def.h"
+#include "input.h"
 #include "screen.h"
 #include "render.h"
+#include "observer.h"
 
 int main(int argc, char *argv[])
 {
@@ -9,7 +11,10 @@ int main(int argc, char *argv[])
 
     while (!glfwWindowShouldClose(Screen::window))
     {
+        Input::accept();
         Tick::update();
+
+        Observer::update();
 
         Screen::clear();
 
