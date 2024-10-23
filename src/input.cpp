@@ -30,6 +30,8 @@ void Input::accept()
     {
         Observer::input.y = key_press(GLFW_KEY_Q) ? -1 : key_press(GLFW_KEY_E) ? 1 : 0;
     }
+
+    mouse_look();
 }
 
 bool Input::key_press(int key)
@@ -48,4 +50,23 @@ void Input::key_callback(GLFWwindow *window, int key, int scancode, int action, 
     {
         glfwSetWindowShouldClose(Screen::window, true);
     }
+}
+
+void Input::mouse_look()
+{
+    if (Observer::view.initial)
+    {
+        Observer::view.last.x = Screen::cursor_position().x;
+        Observer::view.last.y = Screen::cursor_position().y;
+
+        Observer::view.initial = false;
+    }
+
+    const float offset_x = Screen::cursor_position().x - Observer::view.last.x;
+    const float offset_y = Observer::view.last.y - Screen::cursor_position().y;
+
+    Observer::view.last.x = Screen::cursor_position().x;
+    Observer::view.last.y = Screen::cursor_position().y;
+
+    Observer::view.look(gla::radians(offset_y), gla::radians(offset_x));
 }

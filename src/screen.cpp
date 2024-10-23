@@ -21,6 +21,8 @@ void Screen::initialize()
 
     glfwSwapInterval(VSYNC);
 
+    glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+
     glfwSetKeyCallback(window, Input::key_callback);
 
     glewInit();
@@ -31,6 +33,8 @@ void Screen::initialize()
     glClearColor(0.1F, 0.1F, 0.1F, 1);
 
     glfwShowWindow(window);
+
+    glfwSetCursorPos(window, WIDTH / 2, HEIGHT / 2);
 }
 
 void Screen::clear()
@@ -42,4 +46,18 @@ void Screen::swap()
 {
     glfwSwapBuffers(window);
     glfwPollEvents();
+}
+
+gla::vec2 Screen::cursor_position()
+{
+    // coordinates of the window's top-left corner (relative to the top-left of the screen)
+    gla::ivec2 top_left;
+    glfwGetWindowPos(window, &top_left.x, &top_left.y);
+
+    // cursor coordinates relative to the window's top-left corner
+    gla::dvec2 relative;
+    glfwGetCursorPos(window, &relative.x, &relative.y);
+
+    // absolute coordinates of the cursor
+    return gla::vec2(static_cast<float>(top_left.x + std::floor(relative.x)), static_cast<float>(top_left.y + std::floor(relative.y)));
 }
