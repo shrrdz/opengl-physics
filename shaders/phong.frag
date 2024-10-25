@@ -48,15 +48,17 @@ vec3 calculate_directional(Directional light)
     if (lambertian != 0.0)
     {
         vec3 view_direction = normalize(view_position - frag_position);
-        vec3 reflect_direction = reflect(-light_direction, normal);
+//      vec3 reflect_direction = reflect(-light_direction, normal);
+        vec3 halfway = normalize(view_direction + light_direction);
 
-        specular_highlight = pow(max(0.0, dot(reflect_direction, view_direction)), specular_exponent);
+        specular_highlight = pow(max(dot(halfway, normal), 0.0), specular_exponent);
+//      specular_highlight = pow(max(0.0, dot(reflect_direction, view_direction)), specular_exponent);
     }
 
     vec3 diffuse  = light.color * light.intensity * lambertian * base_color;
     vec3 specular = light.color * light.intensity * specular_highlight;
 
-    return (diffuse + specular);
+    return diffuse + specular;
 }
 
 void main()
