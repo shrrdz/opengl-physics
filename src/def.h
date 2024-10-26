@@ -30,6 +30,8 @@
 #define NEAR            0.1F
 #define FAR             1000.0F
 
+#define GRAVITY         9.81F
+
 struct Vertex
 {
     gla::vec3 position;

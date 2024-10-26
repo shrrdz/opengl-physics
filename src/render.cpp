@@ -19,6 +19,8 @@ void Render::render()
 {
     Light::englighten();
 
+    Physics::apply_gravity();
+
     Mesh::meshes[0].position = Physics::object.position;
     Mesh::meshes[0].scale = static_cast<gla::vec3>(Physics::object.radius) * 2.0F;
 
