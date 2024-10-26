@@ -2,6 +2,7 @@
 #include "mesh.h"
 #include "model.h"
 #include "light.h"
+#include "physics.h"
 
 void Render::initialize()
 {
@@ -9,17 +10,17 @@ void Render::initialize()
 
     Light::shader = shader;
 
-    Mesh bunny = Mesh(Model("bunny.obj").vertices, shader, gla::vec3(0, 0, 0), gla::vec3(0, 0, 0), gla::vec3(1, 1, 1));
+    Mesh object = Mesh(Model("sphere.obj").vertices, shader);
+
+    Physics::initialize();
 }
 
 void Render::render()
 {
     Light::englighten();
 
-    for (Mesh &mesh : Mesh::meshes)
-    {
-        mesh.render(GL_TRIANGLES);
-    }
+    Mesh::meshes[0].position = Physics::object.position;
+    Mesh::meshes[0].scale = static_cast<gla::vec3>(Physics::object.radius) * 2.0F;
 
-    Mesh::meshes[0].rotation.y += 40 * Tick::delta;
+    Mesh::meshes[0].render(GL_TRIANGLES);
 }

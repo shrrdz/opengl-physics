@@ -36,3 +36,10 @@ struct Vertex
     gla::vec3 normal;
     gla::vec2 uv;
 };
+
+struct Object
+{
+    gla::vec3 position;
+
+    float radius;
+};
