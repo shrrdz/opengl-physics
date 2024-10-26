@@ -18,7 +18,7 @@ void Render::render()
 
     for (Mesh &mesh : Mesh::meshes)
     {
-        mesh.render();
+        mesh.render(GL_TRIANGLES);
     }
 
     Mesh::meshes[0].rotation.y += 40 * Tick::delta;

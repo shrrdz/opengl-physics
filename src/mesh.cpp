@@ -1,6 +1,20 @@
 #include "mesh.h"
 #include "observer.h"
 
+Mesh::Mesh(const std::vector<Vertex> &vertices, const Shader &shader)
+{
+    this->vertices = vertices;
+    this->shader = shader;
+
+    position = gla::vec3::zero();
+    rotation = gla::vec3::zero();
+    scale = gla::vec3(1, 1, 1);
+
+    bind();
+
+    meshes.push_back(*this);
+}
+
 Mesh::Mesh(const std::vector<Vertex> &vertices, const Shader &shader, const gla::vec3 &position, const gla::vec3 &rotation, const gla::vec3 &scale)
 {
     this->vertices = vertices;
@@ -10,6 +24,13 @@ Mesh::Mesh(const std::vector<Vertex> &vertices, const Shader &shader, const gla:
     this->rotation = rotation;
     this->scale = scale;
 
+    bind();
+
+    meshes.push_back(*this);
+}
+
+void Mesh::bind()
+{
     glGenVertexArrays(1, &vao);
     glGenBuffers(1, &vbo);
 
@@ -32,11 +53,9 @@ Mesh::Mesh(const std::vector<Vertex> &vertices, const Shader &shader, const gla:
 
     glBindVertexArray(0);
     glBindBuffer(GL_ARRAY_BUFFER, 0);
-
-    meshes.push_back(*this);
 }
 
-void Mesh::render()
+void Mesh::render(GLenum mode)
 {
     shader.use();
 
@@ -46,7 +65,7 @@ void Mesh::render()
 
     glBindVertexArray(vao);
 
-    glDrawArrays(GL_TRIANGLES, 0, (GLsizei) vertices.size());
+    glDrawArrays(mode, 0, vertices.size());
 
     glBindVertexArray(0);
 }

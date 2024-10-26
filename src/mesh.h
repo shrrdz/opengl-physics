@@ -6,13 +6,14 @@
 class Mesh
 {
 public:
+    Mesh(const std::vector<Vertex> &vertices, const Shader &shader);
     Mesh(const std::vector<Vertex> &vertices, const Shader &shader, const gla::vec3 &position, const gla::vec3 &rotation, const gla::vec3 &scale);
 
     gla::vec3 position, rotation, scale;
 
     static inline std::vector<Mesh> meshes;
 
-    void render();
+    void render(GLenum mode);
 
 private:
     unsigned int vao, vbo;
@@ -20,4 +21,6 @@ private:
     std::vector<Vertex> vertices;
 
     Shader shader;
+
+    void bind();
 };
