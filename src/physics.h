@@ -10,4 +10,6 @@ public:
     static void initialize();
 
     static void apply_gravity();
+
+    static void apply_sphere_container(gla::vec3 &sphere_center, float sphere_radius);
 };

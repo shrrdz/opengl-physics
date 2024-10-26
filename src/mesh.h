@@ -13,7 +13,7 @@ public:
 
     static inline std::vector<Mesh> meshes;
 
-    void render(GLenum mode);
+    void render(GLenum mode, bool fill);
 
 private:
     unsigned int vao, vbo;

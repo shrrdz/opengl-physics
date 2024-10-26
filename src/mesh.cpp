@@ -55,7 +55,7 @@ void Mesh::bind()
     glBindBuffer(GL_ARRAY_BUFFER, 0);
 }
 
-void Mesh::render(GLenum mode)
+void Mesh::render(GLenum mode, bool fill)
 {
     shader.use();
 
@@ -65,7 +65,19 @@ void Mesh::render(GLenum mode)
 
     glBindVertexArray(vao);
 
+    if (!fill)
+    {
+        glDisable(GL_CULL_FACE);
+        glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+    }
+
     glDrawArrays(mode, 0, vertices.size());
+
+    if (!fill)
+    {
+        glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+        glEnable(GL_CULL_FACE);
+    }
 
     glBindVertexArray(0);
 }
