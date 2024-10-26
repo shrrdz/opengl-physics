@@ -56,8 +56,7 @@ void Input::mouse_look()
 {
     if (Observer::view.initial)
     {
-        Observer::view.last.x = Screen::cursor_position().x;
-        Observer::view.last.y = Screen::cursor_position().y;
+        Observer::view.last = Screen::cursor_position();
 
         Observer::view.initial = false;
     }
@@ -65,8 +64,7 @@ void Input::mouse_look()
     const float offset_x = Screen::cursor_position().x - Observer::view.last.x;
     const float offset_y = Observer::view.last.y - Screen::cursor_position().y;
 
-    Observer::view.last.x = Screen::cursor_position().x;
-    Observer::view.last.y = Screen::cursor_position().y;
+    Observer::view.last = Screen::cursor_position();
 
     Observer::view.look(gla::radians(offset_y), gla::radians(offset_x));
 }
