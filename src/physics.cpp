@@ -20,6 +20,40 @@ void Physics::apply_gravity()
     }
 }
 
+void Physics::apply_collision()
+{
+    for (int i = 0; i < active; i++)
+    {
+        for (int j = i + 1; j < active; j++)
+        {
+            process_collision(objects[i], objects[j]);
+        }
+    }
+}
+
+void Physics::process_collision(Object &o0, Object &o1)
+{
+    const gla::vec3 delta = o0.position - o1.position;
+
+    const float tolerance = o0.radius + o1.radius;
+    const float squared_distance = delta.squared_length();
+
+    if (squared_distance > tolerance * tolerance)
+    {
+        return;
+    }
+
+    const float correction_factor = 0.5F;
+
+    const float distance = std::sqrt(squared_distance);
+    const float overlap = tolerance - distance;
+
+    const gla::vec3 correction_vector = (delta / distance) * overlap * correction_factor;
+
+    o0.position -= correction_vector;
+    o1.position += correction_vector;
+}
+
 void Physics::apply_sphere_container(gla::vec3 &sphere_center, float sphere_radius)
 {
     for (int i = 0; i < active; i++)

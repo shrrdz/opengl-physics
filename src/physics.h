@@ -13,5 +13,8 @@ public:
 
     static void apply_gravity();
 
+    static void apply_collision();
+    static void process_collision(Object &o0, Object &o1);
+
     static void apply_sphere_container(gla::vec3 &sphere_center, float sphere_radius);
 };

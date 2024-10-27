@@ -36,6 +36,7 @@ void Render::render()
     }
 
     Physics::apply_gravity();
+    Physics::apply_collision();
     Physics::apply_sphere_container(Mesh::meshes[1].position, 8);
 
     for (int i = 0; i < Physics::active; i++)
