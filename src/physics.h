@@ -5,7 +5,9 @@
 class Physics
 {
 public:
-    static inline Object object;
+    static inline unsigned int count, active;
+
+    static inline std::vector<Object> objects;
 
     static void initialize();
 

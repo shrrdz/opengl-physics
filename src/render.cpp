@@ -23,12 +23,30 @@ void Render::render()
 {
     Light::englighten();
 
+    if (Physics::active < MAX_OBJECTS)
+    {
+        // instantiate an object
+        // with 2 frames in-between each instantiation
+        if (Physics::count % 2 == 0)
+        {
+            Physics::active++;
+        }
+
+        Physics::count++;
+    }
+
     Physics::apply_gravity();
     Physics::apply_sphere_container(Mesh::meshes[1].position, 8);
 
-    Mesh::meshes[0].position = Physics::object.position;
-    Mesh::meshes[0].scale = static_cast<gla::vec3>(Physics::object.radius) * 2.0F;
+    for (int i = 0; i < Physics::active; i++)
+    {
+        Object &object = Physics::objects[i];
 
-    Mesh::meshes[0].render(GL_TRIANGLES, true);
+        Mesh::meshes[0].position = object.position;
+        Mesh::meshes[0].scale = static_cast<gla::vec3>(object.radius) * 2.0F;
+
+        Mesh::meshes[0].render(GL_TRIANGLES, true);
+    }
+
     Mesh::meshes[1].render(GL_TRIANGLES, false);
 }

@@ -2,27 +2,40 @@
 
 void Physics::initialize()
 {
-    object.position = gla::vec3(0, 5, 0);
+    objects.resize(MAX_OBJECTS);
 
-    object.radius = 0.5F;
+    for (Object &object : objects)
+    {
+        object.position = gla::vec3(gla::random(-4, 4), gla::random(-4, 4), gla::random(-4, 4));
+
+        object.radius = 0.5F;
+    }
 }
 
 void Physics::apply_gravity()
 {
-    object.position.y -= GRAVITY * Tick::delta;
+    for (int i = 0; i < active; i++)
+    {
+        objects[i].position.y -= GRAVITY * Tick::delta;
+    }
 }
 
 void Physics::apply_sphere_container(gla::vec3 &sphere_center, float sphere_radius)
 {
-    gla::vec3 delta = object.position - sphere_center;
-
-    float distance = delta.length();
-    float difference = sphere_radius - object.radius;
-
-    if (distance > difference)
+    for (int i = 0; i < active; i++)
     {
-        gla::vec3 normal = delta.normalized() * difference;
+        Object &object = objects[i];
 
-        object.position = sphere_center + normal;
+        gla::vec3 delta = object.position - sphere_center;
+
+        float distance = delta.length();
+        float difference = sphere_radius - object.radius;
+
+        if (distance > difference)
+        {
+            gla::vec3 normal = delta.normalized() * difference;
+
+            object.position = sphere_center + normal;
+        }
     }
 }

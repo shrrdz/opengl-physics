@@ -32,6 +32,8 @@
 
 #define GRAVITY         9.81F
 
+#define MAX_OBJECTS     1000
+
 struct Vertex
 {
     gla::vec3 position;
