@@ -2,7 +2,7 @@
 
 View::View()
 {
-    position = gla::vec3(0, 0, 15);
+    position = gla::vec3(0, 0, 20);
     rotation = gla::vec3(0, 0, 0);
 
     orientate();

@@ -14,7 +14,7 @@ void Render::initialize()
 
     shader.load("standard");
 
-    Mesh container = Mesh(Model("sphere.obj").vertices, shader, gla::vec3(0, 0, 0), gla::vec3(0, 0, 0), gla::vec3(16, 16, 16));
+    Mesh container = Mesh(Model("cube.obj").vertices, shader, gla::vec3(0, 0, 0), gla::vec3(0, 0, 0), gla::vec3(16, 16, 16));
 
     Physics::initialize();
 }
@@ -37,7 +37,7 @@ void Render::render()
 
     Physics::apply_gravity();
     Physics::apply_collision();
-    Physics::apply_sphere_container(Mesh::meshes[1].position, 8);
+    Physics::apply_cube_container(Mesh::meshes[1].position, Mesh::meshes[1].scale);
 
     for (int i = 0; i < Physics::active; i++)
     {
