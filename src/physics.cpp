@@ -1,4 +1,5 @@
 #include "physics.h"
+#include "mesh.h"
 
 void Physics::initialize()
 {
@@ -10,6 +11,25 @@ void Physics::initialize()
 
         object.radius = 0.5F;
     }
+}
+
+void Physics::update()
+{
+    if (active < MAX_OBJECTS)
+    {
+        // instantiate an object
+        // with 2 frames in-between each instantiation
+        if (count % 2 == 0)
+        {
+            active++;
+        }
+
+        count++;
+    }
+
+    apply_gravity();
+    apply_collision();
+    apply_cube_container(Mesh::meshes[1].position, Mesh::meshes[1].scale);
 }
 
 void Physics::apply_gravity()

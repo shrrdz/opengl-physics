@@ -15,29 +15,11 @@ void Render::initialize()
     shader.load("standard");
 
     Mesh container = Mesh(Model("cube.obj").vertices, shader, gla::vec3(0, 0, 0), gla::vec3(0, 0, 0), gla::vec3(16, 16, 16));
-
-    Physics::initialize();
 }
 
 void Render::render()
 {
     Light::englighten();
-
-    if (Physics::active < MAX_OBJECTS)
-    {
-        // instantiate an object
-        // with 2 frames in-between each instantiation
-        if (Physics::count % 2 == 0)
-        {
-            Physics::active++;
-        }
-
-        Physics::count++;
-    }
-
-    Physics::apply_gravity();
-    Physics::apply_collision();
-    Physics::apply_cube_container(Mesh::meshes[1].position, Mesh::meshes[1].scale);
 
     for (int i = 0; i < Physics::active; i++)
     {

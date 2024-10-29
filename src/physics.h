@@ -10,6 +10,7 @@ public:
     static inline std::vector<Object> objects;
 
     static void initialize();
+    static void update();
 
     static void apply_gravity();
 
