@@ -7,7 +7,9 @@ void Physics::initialize()
 
     for (Object &object : objects)
     {
-        object.position = gla::vec3(gla::random(-8, 8), gla::random(-8, 8), gla::random(-8, 8));
+        object.current_position = gla::vec3(gla::random(-4.0F, 4.0F), 4, gla::random(-4.0F, 4.0F));
+        object.previous_position = object.current_position;
+        object.acceleration = gla::vec3::zero();
 
         object.radius = 0.5F;
     }
@@ -30,6 +32,7 @@ void Physics::update()
     for (int i = 0; i < active; i++)
     {
         apply_gravity(objects[i]);
+        integrate(objects[i]);
     }
 
     for (int i = 0; i < active; i++)
@@ -48,12 +51,45 @@ void Physics::update()
 
 void Physics::apply_gravity(Object &object)
 {
-    object.position.y -= GRAVITY * Tick::delta;
+    object.acceleration.y -= GRAVITY;
+}
+
+/*
+    following the Verlet integration formula:
+
+        x(t + Δt) = 2 * x(t) - x(t - Δt) + a(t) * Δt^2
+
+    t           :: tick
+    Δt          :: delta tick
+    x(t)        :: current position
+    x(t + Δt)   :: next position
+    x(t - Δt)   :: previous position
+    a(t)        :: acceleration
+*/
+void Physics::integrate(Object &object)
+{
+    // x(t) - x(t - Δt)
+    gla::vec3 delta_position = object.current_position - object.previous_position;
+
+    // a(t) * Δt^2
+    object.acceleration *= Tick::delta * Tick::delta;
+
+    // store the current position as previous position for the next iteration
+    object.previous_position = object.current_position;
+
+    // x(t) + (x(t) - x(t - Δt)) = 2 * x(t) - x(t - Δt) ...
+    object.current_position += delta_position;
+
+    // ... + a(t) * Δt^2
+    object.current_position += object.acceleration;
+
+    // reset the object acceleration for the next iteration
+    object.acceleration = gla::vec3::zero();
 }
 
 void Physics::process_collision(Object &o0, Object &o1)
 {
-    const gla::vec3 delta = o0.position - o1.position;
+    const gla::vec3 delta = o0.current_position - o1.current_position;
 
     const float tolerance = o0.radius + o1.radius;
     const float squared_distance = delta.squared_length();
@@ -70,8 +106,8 @@ void Physics::process_collision(Object &o0, Object &o1)
 
     const gla::vec3 correction_vector = (delta / distance) * overlap * correction_factor;
 
-    o0.position -= correction_vector;
-    o1.position += correction_vector;
+    o0.current_position -= correction_vector;
+    o1.current_position += correction_vector;
 }
 
 void Physics::apply_cube_container(Object &object, gla::vec3 &cube_center, gla::vec3 &cube_scale)
@@ -79,39 +115,39 @@ void Physics::apply_cube_container(Object &object, gla::vec3 &cube_center, gla::
     gla::vec3 half_scale = cube_scale * 0.5F;
 
     // x-axis check
-    if (object.position.x - object.radius < cube_center.x - half_scale.x)
+    if (object.current_position.x - object.radius < cube_center.x - half_scale.x)
     {
-        object.position.x = cube_center.x - half_scale.x + object.radius;
+        object.current_position.x = cube_center.x - half_scale.x + object.radius;
     }
-    else if (object.position.x + object.radius > cube_center.x + half_scale.x)
+    else if (object.current_position.x + object.radius > cube_center.x + half_scale.x)
     {
-        object.position.x = cube_center.x + half_scale.x - object.radius;
+        object.current_position.x = cube_center.x + half_scale.x - object.radius;
     }
 
     // y-axis check
-    if (object.position.y - object.radius < cube_center.y - half_scale.y)
+    if (object.current_position.y - object.radius < cube_center.y - half_scale.y)
     {
-        object.position.y = cube_center.y - half_scale.y + object.radius;
+        object.current_position.y = cube_center.y - half_scale.y + object.radius;
     }
-    else if (object.position.y + object.radius > cube_center.y + half_scale.y)
+    else if (object.current_position.y + object.radius > cube_center.y + half_scale.y)
     {
-        object.position.y = cube_center.y + half_scale.y - object.radius;
+        object.current_position.y = cube_center.y + half_scale.y - object.radius;
     }
 
     // z-axis check
-    if (object.position.z - object.radius < cube_center.z - half_scale.z)
+    if (object.current_position.z - object.radius < cube_center.z - half_scale.z)
     {
-        object.position.z = cube_center.z - half_scale.z + object.radius;
+        object.current_position.z = cube_center.z - half_scale.z + object.radius;
     }
-    else if (object.position.z + object.radius > cube_center.z + half_scale.z)
+    else if (object.current_position.z + object.radius > cube_center.z + half_scale.z)
     {
-        object.position.z = cube_center.z + half_scale.z - object.radius;
+        object.current_position.z = cube_center.z + half_scale.z - object.radius;
     }
 }
 
 void Physics::apply_sphere_container(Object &object, gla::vec3 &sphere_center, float sphere_radius)
 {
-    gla::vec3 delta = object.position - sphere_center;
+    gla::vec3 delta = object.current_position - sphere_center;
 
     float distance = delta.length();
     float difference = sphere_radius - object.radius;
@@ -120,6 +156,6 @@ void Physics::apply_sphere_container(Object &object, gla::vec3 &sphere_center, f
     {
         gla::vec3 normal = delta.normalized() * difference;
 
-        object.position = sphere_center + normal;
+        object.current_position = sphere_center + normal;
     }
 }

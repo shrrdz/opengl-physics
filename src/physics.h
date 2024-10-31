@@ -14,6 +14,8 @@ public:
 
     static void apply_gravity(Object &object);
 
+    static void integrate(Object &object);
+
     static void process_collision(Object &o0, Object &o1);
 
     static void apply_cube_container(Object &object, gla::vec3 &cube_center, gla::vec3 &cube_scale);

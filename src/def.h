@@ -43,7 +43,9 @@ struct Vertex
 
 struct Object
 {
-    gla::vec3 position;
+    gla::vec3 current_position;
+    gla::vec3 previous_position;
+    gla::vec3 acceleration;
 
     float radius;
 };

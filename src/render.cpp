@@ -25,7 +25,7 @@ void Render::render()
     {
         Object &object = Physics::objects[i];
 
-        Mesh::meshes[0].position = object.position;
+        Mesh::meshes[0].position = object.current_position;
         Mesh::meshes[0].scale = static_cast<gla::vec3>(object.radius) * 2.0F;
 
         Mesh::meshes[0].render(GL_TRIANGLES, true);
