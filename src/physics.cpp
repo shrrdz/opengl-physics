@@ -1,8 +1,10 @@
 #include "physics.h"
-#include "mesh.h"
 
 void Physics::initialize()
 {
+    container_position = gla::vec3::zero();
+    container_scale = gla::vec3(16, 16, 16);
+
     objects.resize(MAX_OBJECTS);
 
     for (Object &object : objects)
@@ -45,7 +47,7 @@ void Physics::update()
 
     for (int i = 0; i < active; i++)
     {
-        apply_cube_container(objects[i], Mesh::meshes[1].position, Mesh::meshes[1].scale);
+        apply_cube_container(objects[i], container_position, container_scale);
     }
 }
 

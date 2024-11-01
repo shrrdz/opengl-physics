@@ -14,7 +14,7 @@ void Render::initialize()
 
     shader.load("standard");
 
-    Mesh container = Mesh(Model("cube.obj").vertices, shader, gla::vec3(0, 0, 0), gla::vec3(0, 0, 0), gla::vec3(16, 16, 16));
+    Mesh container = Mesh(Model("cube.obj").vertices, shader, Physics::container_position, gla::vec3(0, 0, 0), Physics::container_scale);
 }
 
 void Render::render()

@@ -9,6 +9,8 @@ public:
 
     static inline std::vector<Object> objects;
 
+    static inline gla::vec3 container_position, container_scale;
+
     static void initialize();
     static void update();
 
