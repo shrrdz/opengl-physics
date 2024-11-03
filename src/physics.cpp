@@ -2,6 +2,8 @@
 
 void Physics::initialize()
 {
+    container_radius = 8;
+
     container_position = gla::vec3::zero();
     container_scale = gla::vec3(16, 16, 16);
 
@@ -47,7 +49,7 @@ void Physics::update()
 
     for (int i = 0; i < active; i++)
     {
-        apply_cube_container(objects[i], container_position, container_scale);
+        apply_sphere_container(objects[i], container_position, container_radius);
     }
 }
 

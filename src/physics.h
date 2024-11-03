@@ -7,9 +7,11 @@ class Physics
 public:
     static inline unsigned int count, active;
 
-    static inline std::vector<Object> objects;
+    static inline float container_radius;
 
     static inline gla::vec3 container_position, container_scale;
+
+    static inline std::vector<Object> objects;
 
     static void initialize();
     static void update();

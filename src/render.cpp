@@ -14,7 +14,7 @@ void Render::initialize()
 
     shader.load("standard");
 
-    Mesh container = Mesh(Model("cube.obj").vertices, shader, Physics::container_position, gla::vec3(0, 0, 0), Physics::container_scale);
+    Mesh container = Mesh(Model("sphere.obj").vertices, shader, Physics::container_position, gla::vec3(0, 0, 0), gla::vec3(Physics::container_radius) * 2.0F);
 }
 
 void Render::render()
@@ -31,5 +31,5 @@ void Render::render()
         Mesh::meshes[0].render(GL_TRIANGLES, true);
     }
 
-    Mesh::meshes[1].render(GL_TRIANGLES, false);
+    Mesh::meshes[1].render(GL_POINTS, false);
 }
