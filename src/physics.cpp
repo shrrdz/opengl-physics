@@ -22,6 +22,8 @@ void Physics::initialize()
 
         object.radius = 0.5F;
     }
+
+    active = delayed ? 0 : capacity;
 }
 
 void Physics::update()

@@ -5,6 +5,8 @@
 class Physics
 {
 public:
+    static inline bool delayed;
+
     static inline unsigned int capacity, count, active;
 
     static inline float container_radius;
