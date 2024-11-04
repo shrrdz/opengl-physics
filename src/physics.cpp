@@ -1,4 +1,5 @@
 #include "physics.h"
+#include "platonic.h"
 
 void Physics::initialize()
 {
@@ -7,12 +8,16 @@ void Physics::initialize()
     container_position = gla::vec3::zero();
     container_scale = gla::vec3(16, 16, 16);
 
-    objects.resize(MAX_OBJECTS);
+    capacity = Platonic::Tetrahedron::vertices.size();
 
-    for (Object &object : objects)
+    objects.resize(capacity);
+
+    for (int i = 0; i < capacity; i++)
     {
-        object.current_position = gla::vec3(gla::random(-4.0F, 4.0F), 4, gla::random(-4.0F, 4.0F));
-        object.previous_position = object.current_position;
+        Object &object = objects[i];
+
+        object.current_position = Platonic::Tetrahedron::vertices[i];
+        object.previous_position = objects[i].current_position;
         object.acceleration = gla::vec3::zero();
 
         object.radius = 0.5F;
@@ -21,7 +26,7 @@ void Physics::initialize()
 
 void Physics::update()
 {
-    if (active < MAX_OBJECTS)
+    if (active < capacity)
     {
         // instantiate an object
         // with 2 frames in-between each instantiation

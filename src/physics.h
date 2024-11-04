@@ -5,7 +5,7 @@
 class Physics
 {
 public:
-    static inline unsigned int count, active;
+    static inline unsigned int capacity, count, active;
 
     static inline float container_radius;
 
