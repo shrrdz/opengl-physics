@@ -45,5 +45,12 @@ struct Object
     gla::vec3 previous_position;
     gla::vec3 acceleration;
 
-    float radius;
+    float radius = 0.5F;
+};
+
+struct Constraint
+{
+    Object *o0, *o1;
+
+    float rest_length = 3.0F;
 };

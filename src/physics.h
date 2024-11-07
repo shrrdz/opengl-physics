@@ -14,6 +14,7 @@ public:
     static inline gla::vec3 container_position, container_scale;
 
     static inline std::vector<Object> objects;
+    static inline std::vector<Constraint> constraints;
 
     static void initialize();
     static void update();
@@ -21,6 +22,8 @@ public:
     static void apply_gravity(Object &object);
 
     static void integrate(Object &object);
+
+    static void solve_constraint(Constraint &constraint);
 
     static void process_collision(Object &o0, Object &o1);
 

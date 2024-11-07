@@ -17,11 +17,11 @@ void Physics::initialize()
         Object &object = objects[i];
 
         object.current_position = Platonic::Tetrahedron::vertices[i];
-        object.previous_position = objects[i].current_position;
+        object.previous_position = object.current_position;
         object.acceleration = gla::vec3::zero();
-
-        object.radius = 0.5F;
     }
+
+    constraints = Platonic::Tetrahedron::edges(objects);
 
     active = delayed ? 0 : capacity;
 }
@@ -44,6 +44,11 @@ void Physics::update()
     {
         apply_gravity(objects[i]);
         integrate(objects[i]);
+    }
+
+    for (Constraint &constraint : constraints)
+    {
+        solve_constraint(constraint);
     }
 
     for (int i = 0; i < active; i++)
@@ -96,6 +101,22 @@ void Physics::integrate(Object &object)
 
     // reset the object acceleration for the next iteration
     object.acceleration = gla::vec3::zero();
+}
+
+void Physics::solve_constraint(Constraint &constraint)
+{
+    const gla::vec3 delta = constraint.o1->current_position - constraint.o0->current_position;
+
+    const float distance = delta.length();
+
+    const float correction_factor = 0.5F;
+
+    const float correction = -(distance - constraint.rest_length);
+
+    const gla::vec3 correction_vector = (delta / distance) * correction * correction_factor;
+
+    constraint.o0->current_position -= correction_vector;
+    constraint.o1->current_position += correction_vector;
 }
 
 void Physics::process_collision(Object &o0, Object &o1)
@@ -165,8 +186,8 @@ void Physics::apply_sphere_container(Object &object, gla::vec3 &sphere_center, f
 
     if (distance > difference)
     {
-        gla::vec3 normal = delta.normalized() * difference;
+        gla::vec3 direction = delta.normalized() * difference;
 
-        object.current_position = sphere_center + normal;
+        object.current_position = sphere_center + direction;
     }
 }
