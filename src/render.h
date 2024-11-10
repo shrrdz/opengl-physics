@@ -10,4 +10,7 @@ public:
 
 private:
     static inline Shader shader;
+
+    static void render_objects();
+    static void render_constraints();
 };
