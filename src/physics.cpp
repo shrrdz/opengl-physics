@@ -8,7 +8,7 @@ void Physics::initialize()
     container_position = gla::vec3::zero();
     container_scale = gla::vec3(16, 16, 16);
 
-    capacity = Platonic::Tetrahedron::vertices.size();
+    capacity = Platonic::Octahedron::vertices.size();
 
     objects.resize(capacity);
 
@@ -16,12 +16,12 @@ void Physics::initialize()
     {
         Object &object = objects[i];
 
-        object.current_position = Platonic::Tetrahedron::vertices[i];
+        object.current_position = Platonic::Octahedron::vertices[i];
         object.previous_position = object.current_position;
         object.acceleration = gla::vec3::zero();
     }
 
-    constraints = Platonic::Tetrahedron::edges(objects);
+    constraints = Platonic::Octahedron::edges(objects);
 
     active = delayed ? 0 : capacity;
 }
