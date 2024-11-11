@@ -46,7 +46,7 @@ void Render::render_constraints()
 {
     const float offset = 0.5F;
 
-    for (Constraint &constraint : Physics::constraints)
+    for (const Constraint &constraint : Physics::constraints)
     {
         const gla::vec3 delta = constraint.o1->current_position - constraint.o0->current_position;
 
