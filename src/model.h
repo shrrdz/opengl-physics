@@ -10,6 +10,10 @@ public:
     std::vector<Vertex> vertices;
 
 private:
+    std::vector<gla::vec3> positions;
+    std::vector<gla::vec3> normals;
+    std::vector<gla::vec2> uvs;
+
     struct Face
     {
         unsigned int v1, v2, v3;
@@ -17,5 +21,5 @@ private:
         unsigned int n1, n2, n3;
     };
 
-    void process(const Face &face, const std::vector<gla::vec3> &positions, const std::vector<gla::vec3> &normals, const std::vector<gla::vec2> &uvs);
+    void process(const Face &face);
 };

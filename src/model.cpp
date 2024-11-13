@@ -20,10 +20,6 @@ Model::Model(const std::string &path)
 
     Face face;
 
-    std::vector<gla::vec3> positions;
-    std::vector<gla::vec3> normals;
-    std::vector<gla::vec2> uvs;
-
     while (stream >> line)
     {
         if (line == "v")
@@ -53,7 +49,7 @@ Model::Model(const std::string &path)
                 stream >> face.v2; stream.ignore(); stream >> face.t2; stream.ignore(); stream >> face.n2;
                 stream >> face.v3; stream.ignore(); stream >> face.t3; stream.ignore(); stream >> face.n3;
 
-                process(face, positions, normals, uvs);
+                process(face);
             }
             else if (!normals.empty())
             {
@@ -62,7 +58,7 @@ Model::Model(const std::string &path)
                 stream >> face.v2; stream.ignore(2); stream >> face.n2;
                 stream >> face.v3; stream.ignore(2); stream >> face.n3;
 
-                process(face, positions, normals, uvs);
+                process(face);
             }
             else if (!uvs.empty())
             {
@@ -71,14 +67,14 @@ Model::Model(const std::string &path)
                 stream >> face.v2; stream.ignore(); stream >> face.t2;
                 stream >> face.v3; stream.ignore(); stream >> face.t3;
 
-                process(face, positions, normals, uvs);
+                process(face);
             }
             else
             {
                 // f v1 v2 v3
                 stream >> face.v1 >> face.v2 >> face.v3;
 
-                process(face, positions, normals, uvs);
+                process(face);
             }
         }
     }
@@ -86,7 +82,7 @@ Model::Model(const std::string &path)
     stream.close();
 }
 
-void Model::process(const Face &face, const std::vector<gla::vec3> &positions, const std::vector<gla::vec3> &normals, const std::vector<gla::vec2> &uvs)
+void Model::process(const Face &face)
 {
     std::array<Vertex, 3> triangle =
     {{
