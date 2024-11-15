@@ -32,6 +32,9 @@
 
 #define GRAVITY         9.81F
 
+#define COLOR_BASE      gla::vec3(0.2F, 0.4F, 0.6F)
+#define COLOR_WHITE     gla::vec3(1.0F, 1.0F, 1.0F)
+
 struct Vertex
 {
     gla::vec3 position;

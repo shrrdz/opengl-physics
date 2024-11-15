@@ -14,8 +14,6 @@ void Render::initialize()
 
     Mesh constraint = Mesh(Model("cylinder.obj").vertices, shader, gla::vec3(0, 0, 0), gla::vec3(0, 0, 0), gla::vec3(1, 1, 1));
 
-    shader.load("standard");
-
     Mesh container = Mesh(Model("sphere.obj").vertices, shader, Physics::container_position, gla::vec3(0, 0, 0), gla::vec3(Physics::container_radius) * 2.0F);
 }
 
@@ -26,7 +24,7 @@ void Render::render()
     render_particles();
     render_constraints();
 
-    Mesh::meshes[2].render(GL_POINTS, false);
+    Mesh::meshes[2].render(GL_POINTS, false, true, COLOR_WHITE);
 }
 
 void Render::render_particles()
@@ -38,7 +36,7 @@ void Render::render_particles()
         Mesh::meshes[0].position = particle.current_position;
         Mesh::meshes[0].scale = static_cast<gla::vec3>(particle.radius) * 2.0F;
 
-        Mesh::meshes[0].render(GL_TRIANGLES, true);
+        Mesh::meshes[0].render(GL_TRIANGLES, true, false, COLOR_BASE);
     }
 }
 
@@ -73,6 +71,6 @@ void Render::render_constraints()
         Mesh::meshes[1].rotation = rotation;
         Mesh::meshes[1].scale = gla::vec3(1, 1, scale_z);
 
-        Mesh::meshes[1].render(GL_TRIANGLES, true);
+        Mesh::meshes[1].render(GL_TRIANGLES, true, false, COLOR_BASE);
     }
 }

@@ -55,13 +55,17 @@ void Mesh::bind()
     glBindBuffer(GL_ARRAY_BUFFER, 0);
 }
 
-void Mesh::render(GLenum mode, bool fill)
+void Mesh::render(GLenum mode, bool fill, bool fullbright, const gla::vec3 &color)
 {
     shader.use();
 
     shader.set("model", gla::model(position, gla::radians(rotation), scale));
     shader.set("view", Observer::view.view());
     shader.set("projection", Observer::view.projection());
+
+    shader.set("base_color", color);
+
+    shader.set("fullbright", fullbright);
 
     glBindVertexArray(vao);
 

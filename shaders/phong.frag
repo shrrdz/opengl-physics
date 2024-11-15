@@ -20,10 +20,11 @@ uniform Ambient ambient;
 uniform Directional directional;
 
 uniform vec3 view_position;
+uniform vec3 base_color;
+
+uniform bool fullbright;
 
 out vec4 frag_color;
-
-const vec3 base_color = vec3(0.2, 0.4, 0.6);
 
 vec3 calculate_ambient(Ambient light)
 {
@@ -51,7 +52,7 @@ vec3 calculate_directional(Directional light)
 //      vec3 reflect_direction = reflect(-light_direction, normal);
         vec3 halfway = normalize(view_direction + light_direction);
 
-        specular_highlight = pow(max(dot(halfway, normal), 0.0), specular_exponent);
+        specular_highlight = pow(max(0.0, dot(halfway, normal)), specular_exponent);
 //      specular_highlight = pow(max(0.0, dot(reflect_direction, view_direction)), specular_exponent);
     }
 
@@ -63,9 +64,12 @@ vec3 calculate_directional(Directional light)
 
 void main()
 {
-    vec3 total = calculate_ambient(ambient);
+    vec3 total = base_color;
 
-    total += calculate_directional(directional);
+    if (!fullbright)
+    {
+        total = calculate_ambient(ambient) + calculate_directional(directional);
+    }
 
     frag_color = vec4(total, 1.0);
 }
