@@ -10,7 +10,7 @@ void Render::initialize()
 
     Light::shader = shader;
 
-    Mesh object = Mesh(Model("sphere.obj").vertices, shader);
+    Mesh particle = Mesh(Model("sphere.obj").vertices, shader);
 
     Mesh constraint = Mesh(Model("cylinder.obj").vertices, shader, gla::vec3(0, 0, 0), gla::vec3(0, 0, 0), gla::vec3(1, 1, 1));
 
@@ -23,20 +23,20 @@ void Render::render()
 {
     Light::englighten();
 
-    render_objects();
+    render_particles();
     render_constraints();
 
     Mesh::meshes[2].render(GL_POINTS, false);
 }
 
-void Render::render_objects()
+void Render::render_particles()
 {
     for (int i = 0; i < Physics::active; i++)
     {
-        Object &object = Physics::objects[i];
+        Particle &particle = Physics::particles[i];
 
-        Mesh::meshes[0].position = object.current_position;
-        Mesh::meshes[0].scale = static_cast<gla::vec3>(object.radius) * 2.0F;
+        Mesh::meshes[0].position = particle.current_position;
+        Mesh::meshes[0].scale = static_cast<gla::vec3>(particle.radius) * 2.0F;
 
         Mesh::meshes[0].render(GL_TRIANGLES, true);
     }
@@ -48,7 +48,7 @@ void Render::render_constraints()
 
     for (const Constraint &constraint : Physics::constraints)
     {
-        const gla::vec3 delta = constraint.o1->current_position - constraint.o0->current_position;
+        const gla::vec3 delta = constraint.p1->current_position - constraint.p0->current_position;
 
         const float distance = delta.length();
 
@@ -57,7 +57,7 @@ void Render::render_constraints()
         const gla::vec3 right = gla::vec3::cross(forward, gla::vec3::up()).normalized();
         const gla::vec3 up = gla::vec3::cross(right, forward).normalized();
 
-        const gla::vec3 position = constraint.o1->current_position + forward * distance * offset;
+        const gla::vec3 position = constraint.p1->current_position + forward * distance * offset;
 
         // extract Euler angles from the rotation matrix
         const gla::vec3 rotation =
@@ -67,7 +67,7 @@ void Render::render_constraints()
             gla::degrees(std::atan2(right.y, up.y))             // calculate the angle of a vector formed by y-components of the right and the up vector relative to the horizon
         };
 
-        const float scale_z = gla::vec3::distance(constraint.o0->current_position, constraint.o1->current_position) * offset;
+        const float scale_z = gla::vec3::distance(constraint.p0->current_position, constraint.p1->current_position) * offset;
 
         Mesh::meshes[1].position = position;
         Mesh::meshes[1].rotation = rotation;

@@ -39,7 +39,7 @@ struct Vertex
     gla::vec2 uv;
 };
 
-struct Object
+struct Particle
 {
     gla::vec3 current_position;
     gla::vec3 previous_position;
@@ -50,7 +50,7 @@ struct Object
 
 struct Constraint
 {
-    Object *o0, *o1;
+    Particle *p0, *p1;
 
     float rest_length = 3.0F;
 };

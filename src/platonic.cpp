@@ -8,16 +8,16 @@ std::vector<gla::vec3> Platonic::Tetrahedron::vertices
     { -1, -1,  1 },
 };
 
-std::vector<Constraint> Platonic::Tetrahedron::edges(std::vector<Object> &objects)
+std::vector<Constraint> Platonic::Tetrahedron::edges(std::vector<Particle> &particles)
 {
     return
     {
-        { &objects[0], &objects[1] },
-        { &objects[0], &objects[2] },
-        { &objects[0], &objects[3] },
-        { &objects[1], &objects[2] },
-        { &objects[1], &objects[3] },
-        { &objects[2], &objects[3] },
+        { &particles[0], &particles[1] },
+        { &particles[0], &particles[2] },
+        { &particles[0], &particles[3] },
+        { &particles[1], &particles[2] },
+        { &particles[1], &particles[3] },
+        { &particles[2], &particles[3] },
     };
 }
 
@@ -33,24 +33,24 @@ std::vector<gla::vec3> Platonic::Octahedron::vertices
     { -1, 0, 0 },
 };
 
-std::vector<Constraint> Platonic::Octahedron::edges(std::vector<Object> &objects)
+std::vector<Constraint> Platonic::Octahedron::edges(std::vector<Particle> &particles)
 {
     return
     {
-        { &objects[0], &objects[2] },
-        { &objects[0], &objects[3] },
-        { &objects[0], &objects[4] },
-        { &objects[0], &objects[5] },
+        { &particles[0], &particles[2] },
+        { &particles[0], &particles[3] },
+        { &particles[0], &particles[4] },
+        { &particles[0], &particles[5] },
 
-        { &objects[1], &objects[2] },
-        { &objects[1], &objects[3] },
-        { &objects[1], &objects[4] },
-        { &objects[1], &objects[5] },
+        { &particles[1], &particles[2] },
+        { &particles[1], &particles[3] },
+        { &particles[1], &particles[4] },
+        { &particles[1], &particles[5] },
 
-        { &objects[2], &objects[4] },
-        { &objects[2], &objects[5] },
+        { &particles[2], &particles[4] },
+        { &particles[2], &particles[5] },
 
-        { &objects[3], &objects[4] },
-        { &objects[3], &objects[5] },
+        { &particles[3], &particles[4] },
+        { &particles[3], &particles[5] },
     };
 }

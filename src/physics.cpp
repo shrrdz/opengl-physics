@@ -10,18 +10,18 @@ void Physics::initialize()
 
     capacity = Platonic::Octahedron::vertices.size();
 
-    objects.resize(capacity);
+    particles.resize(capacity);
 
     for (int i = 0; i < capacity; i++)
     {
-        Object &object = objects[i];
+        Particle &particle = particles[i];
 
-        object.current_position = Platonic::Octahedron::vertices[i];
-        object.previous_position = object.current_position;
-        object.acceleration = gla::vec3::zero();
+        particle.current_position = Platonic::Octahedron::vertices[i];
+        particle.previous_position = particle.current_position;
+        particle.acceleration = gla::vec3::zero();
     }
 
-    constraints = Platonic::Octahedron::edges(objects);
+    constraints = Platonic::Octahedron::edges(particles);
 
     active = delayed ? 0 : capacity;
 }
@@ -30,7 +30,7 @@ void Physics::update()
 {
     if (active < capacity)
     {
-        // instantiate an object
+        // instantiate a particle
         // with 2 frames in-between each instantiation
         if (count % 2 == 0)
         {
@@ -42,8 +42,8 @@ void Physics::update()
 
     for (int i = 0; i < active; i++)
     {
-        apply_gravity(objects[i]);
-        integrate(objects[i]);
+        apply_gravity(particles[i]);
+        integrate(particles[i]);
     }
 
     for (Constraint &constraint : constraints)
@@ -55,19 +55,19 @@ void Physics::update()
     {
         for (int j = i + 1; j < active; j++)
         {
-            process_collision(objects[i], objects[j]);
+            process_collision(particles[i], particles[j]);
         }
     }
 
     for (int i = 0; i < active; i++)
     {
-        apply_sphere_container(objects[i], container_position, container_radius);
+        apply_sphere_container(particles[i], container_position, container_radius);
     }
 }
 
-void Physics::apply_gravity(Object &object)
+void Physics::apply_gravity(Particle &particle)
 {
-    object.acceleration.y -= GRAVITY;
+    particle.acceleration.y -= GRAVITY;
 }
 
 /*
@@ -82,30 +82,30 @@ void Physics::apply_gravity(Object &object)
     x(t - Δt)   :: previous position
     a(t)        :: acceleration
 */
-void Physics::integrate(Object &object)
+void Physics::integrate(Particle &particle)
 {
     // x(t) - x(t - Δt)
-    gla::vec3 delta_position = object.current_position - object.previous_position;
+    gla::vec3 delta_position = particle.current_position - particle.previous_position;
 
     // a(t) * Δt^2
-    object.acceleration *= Tick::delta * Tick::delta;
+    particle.acceleration *= Tick::delta * Tick::delta;
 
     // store the current position as previous position for the next iteration
-    object.previous_position = object.current_position;
+    particle.previous_position = particle.current_position;
 
     // x(t) + (x(t) - x(t - Δt)) = 2 * x(t) - x(t - Δt) ...
-    object.current_position += delta_position;
+    particle.current_position += delta_position;
 
     // ... + a(t) * Δt^2
-    object.current_position += object.acceleration;
+    particle.current_position += particle.acceleration;
 
-    // reset the object acceleration for the next iteration
-    object.acceleration = gla::vec3::zero();
+    // reset the particle acceleration for the next iteration
+    particle.acceleration = gla::vec3::zero();
 }
 
 void Physics::solve_constraint(Constraint &constraint)
 {
-    const gla::vec3 delta = constraint.o1->current_position - constraint.o0->current_position;
+    const gla::vec3 delta = constraint.p1->current_position - constraint.p0->current_position;
 
     const float distance = delta.length();
 
@@ -115,15 +115,15 @@ void Physics::solve_constraint(Constraint &constraint)
 
     const gla::vec3 correction_vector = (delta / distance) * correction * correction_factor;
 
-    constraint.o0->current_position -= correction_vector;
-    constraint.o1->current_position += correction_vector;
+    constraint.p0->current_position -= correction_vector;
+    constraint.p1->current_position += correction_vector;
 }
 
-void Physics::process_collision(Object &o0, Object &o1)
+void Physics::process_collision(Particle &p0, Particle &p1)
 {
-    const gla::vec3 delta = o0.current_position - o1.current_position;
+    const gla::vec3 delta = p1.current_position - p0.current_position;
 
-    const float tolerance = o0.radius + o1.radius;
+    const float tolerance = p0.radius + p1.radius;
     const float squared_distance = delta.squared_length();
 
     if (squared_distance > tolerance * tolerance)
@@ -138,56 +138,56 @@ void Physics::process_collision(Object &o0, Object &o1)
 
     const gla::vec3 correction_vector = (delta / distance) * overlap * correction_factor;
 
-    o0.current_position -= correction_vector;
-    o1.current_position += correction_vector;
+    p0.current_position -= correction_vector;
+    p1.current_position += correction_vector;
 }
 
-void Physics::apply_cube_container(Object &object, gla::vec3 &cube_center, gla::vec3 &cube_scale)
+void Physics::apply_cube_container(Particle &particle, gla::vec3 &cube_center, gla::vec3 &cube_scale)
 {
     gla::vec3 half_scale = cube_scale * 0.5F;
 
     // x-axis check
-    if (object.current_position.x - object.radius < cube_center.x - half_scale.x)
+    if (particle.current_position.x - particle.radius < cube_center.x - half_scale.x)
     {
-        object.current_position.x = cube_center.x - half_scale.x + object.radius;
+        particle.current_position.x = cube_center.x - half_scale.x + particle.radius;
     }
-    else if (object.current_position.x + object.radius > cube_center.x + half_scale.x)
+    else if (particle.current_position.x + particle.radius > cube_center.x + half_scale.x)
     {
-        object.current_position.x = cube_center.x + half_scale.x - object.radius;
+        particle.current_position.x = cube_center.x + half_scale.x - particle.radius;
     }
 
     // y-axis check
-    if (object.current_position.y - object.radius < cube_center.y - half_scale.y)
+    if (particle.current_position.y - particle.radius < cube_center.y - half_scale.y)
     {
-        object.current_position.y = cube_center.y - half_scale.y + object.radius;
+        particle.current_position.y = cube_center.y - half_scale.y + particle.radius;
     }
-    else if (object.current_position.y + object.radius > cube_center.y + half_scale.y)
+    else if (particle.current_position.y + particle.radius > cube_center.y + half_scale.y)
     {
-        object.current_position.y = cube_center.y + half_scale.y - object.radius;
+        particle.current_position.y = cube_center.y + half_scale.y - particle.radius;
     }
 
     // z-axis check
-    if (object.current_position.z - object.radius < cube_center.z - half_scale.z)
+    if (particle.current_position.z - particle.radius < cube_center.z - half_scale.z)
     {
-        object.current_position.z = cube_center.z - half_scale.z + object.radius;
+        particle.current_position.z = cube_center.z - half_scale.z + particle.radius;
     }
-    else if (object.current_position.z + object.radius > cube_center.z + half_scale.z)
+    else if (particle.current_position.z + particle.radius > cube_center.z + half_scale.z)
     {
-        object.current_position.z = cube_center.z + half_scale.z - object.radius;
+        particle.current_position.z = cube_center.z + half_scale.z - particle.radius;
     }
 }
 
-void Physics::apply_sphere_container(Object &object, gla::vec3 &sphere_center, float sphere_radius)
+void Physics::apply_sphere_container(Particle &particle, gla::vec3 &sphere_center, float sphere_radius)
 {
-    gla::vec3 delta = object.current_position - sphere_center;
+    gla::vec3 delta = particle.current_position - sphere_center;
 
     float distance = delta.length();
-    float difference = sphere_radius - object.radius;
+    float difference = sphere_radius - particle.radius;
 
     if (distance > difference)
     {
         gla::vec3 direction = delta.normalized() * difference;
 
-        object.current_position = sphere_center + direction;
+        particle.current_position = sphere_center + direction;
     }
 }
