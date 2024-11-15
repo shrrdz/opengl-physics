@@ -1,10 +1,9 @@
 #include "mesh.h"
 #include "observer.h"
 
-Mesh::Mesh(const std::vector<Vertex> &vertices, const Shader &shader)
+Mesh::Mesh(const std::vector<Vertex> &vertices)
 {
     this->vertices = vertices;
-    this->shader = shader;
 
     position = gla::vec3::zero();
     rotation = gla::vec3::zero();
@@ -15,10 +14,9 @@ Mesh::Mesh(const std::vector<Vertex> &vertices, const Shader &shader)
     meshes.push_back(*this);
 }
 
-Mesh::Mesh(const std::vector<Vertex> &vertices, const Shader &shader, const gla::vec3 &position, const gla::vec3 &rotation, const gla::vec3 &scale)
+Mesh::Mesh(const std::vector<Vertex> &vertices, const gla::vec3 &position, const gla::vec3 &rotation, const gla::vec3 &scale)
 {
     this->vertices = vertices;
-    this->shader = shader;
 
     this->position = position;
     this->rotation = rotation;
@@ -55,7 +53,7 @@ void Mesh::bind()
     glBindBuffer(GL_ARRAY_BUFFER, 0);
 }
 
-void Mesh::render(GLenum mode, bool fill, bool fullbright, const gla::vec3 &color)
+void Mesh::render(GLenum mode, bool fill, bool fullbright, const gla::vec3 &color, const Shader &shader)
 {
     shader.use();
 
