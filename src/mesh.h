@@ -13,7 +13,7 @@ public:
 
     static inline std::vector<Mesh> meshes;
 
-    void render(GLenum mode, bool fill, bool fullbright, const gla::vec3 &color, const Shader &shader);
+    void render(GLenum mode, bool fill, bool textured, bool fullbright, const gla::vec3 &color, const Shader &shader);
 
 private:
     unsigned int vao, vbo;

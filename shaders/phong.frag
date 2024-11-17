@@ -2,6 +2,9 @@
 
 in vec3 frag_position;
 in vec3 frag_normal;
+in vec2 frag_texcoord;
+
+in vec4 frag_relative_position;
 
 struct Ambient
 {
@@ -19,12 +22,30 @@ struct Directional
 uniform Ambient ambient;
 uniform Directional directional;
 
+uniform vec3 color;
 uniform vec3 view_position;
-uniform vec3 base_color;
 
+uniform bool textured;
 uniform bool fullbright;
 
 out vec4 frag_color;
+
+vec3 pattern()
+{
+    vec3 first_color = vec3(0.65, 0.65, 0.65);
+    vec3 second_color = vec3(0.75, 0.75, 0.75);
+
+    float tiling = 50.0;
+
+    float x = floor(frag_texcoord.x * tiling);
+    float y = floor(frag_texcoord.y * tiling);
+
+    float checker = mod(x + y, 2.0);
+
+    return mix(first_color, second_color, checker);
+}
+
+vec3 base_color = textured ? pattern() : color;
 
 vec3 calculate_ambient(Ambient light)
 {
