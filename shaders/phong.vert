@@ -12,11 +12,15 @@ out vec3 frag_position;
 out vec3 frag_normal;
 out vec2 frag_texcoord;
 
+out vec4 frag_relative_position;
+
 void main()
 {
     frag_position = vec3(model * vec4(in_position, 1.0));
     frag_normal = mat3(transpose(inverse(model))) * in_normal;
     frag_texcoord = in_texcoord;
 
-    gl_Position = projection * view * vec4(frag_position, 1.0);
+    frag_relative_position = view * vec4(frag_position, 1.0);
+
+    gl_Position = projection * frag_relative_position;
 }

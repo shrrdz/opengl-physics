@@ -83,6 +83,20 @@ vec3 calculate_directional(Directional light)
     return diffuse + specular;
 }
 
+void apply_fog()
+{
+    // linear fog
+    const float fog_start = 10.0;
+    const float fog_end = 50.0;
+
+    const vec4 sky_color = vec4(0.1, 0.1, 0.1, 1.0);
+
+    float distance = length(frag_relative_position.xyz);
+    float visibility = clamp((fog_end - distance) / (fog_end - fog_start), 0.0, 1.0);
+
+    frag_color = mix(sky_color, frag_color, visibility);
+}
+
 void main()
 {
     vec3 total = base_color;
@@ -93,4 +107,6 @@ void main()
     }
 
     frag_color = vec4(total, 1.0);
+
+    apply_fog();
 }
