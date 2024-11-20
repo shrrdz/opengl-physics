@@ -3,10 +3,14 @@
 #include "model.h"
 #include "light.h"
 #include "physics.h"
+#include "quad.h"
 
 void Render::initialize()
 {
     shader.load("phong");
+    shader_quad.load("quad");
+
+    Quad::initialize();
 
     Mesh particle = Mesh(Model("sphere.obj").vertices);
 
@@ -26,6 +30,8 @@ void Render::render()
 
     Mesh::meshes[2].render(GL_POINTS, false, false, true, COLOR_WHITE, shader);
     Mesh::meshes[3].render(GL_TRIANGLES, true, true, true, COLOR_WHITE, shader);
+
+    Quad::render(shader_quad);
 }
 
 void Render::render_particles()

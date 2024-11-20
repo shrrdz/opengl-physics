@@ -9,7 +9,7 @@ public:
     static void render();
 
 private:
-    static inline Shader shader;
+    static inline Shader shader, shader_quad;
 
     static void render_particles();
     static void render_constraints();
