@@ -1,4 +1,5 @@
 #include "mesh.h"
+#include "light.h"
 #include "observer.h"
 
 Mesh::Mesh(const std::vector<Vertex> &vertices)
@@ -60,6 +61,9 @@ void Mesh::render(GLenum mode, bool fill, bool textured, bool fullbright, const 
     shader.set("model", gla::model(position, gla::radians(rotation), scale));
     shader.set("view", Observer::view.view());
     shader.set("projection", Observer::view.projection());
+
+    shader.set("view_light", Light::view());
+    shader.set("projection_light", Light::projection());
 
     shader.set("color", color);
 

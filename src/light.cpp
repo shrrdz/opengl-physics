@@ -23,3 +23,13 @@ void Light::create_directional(const gla::vec3 &direction, const gla::vec3 &colo
     shader.set("directional.color", color);
     shader.set("directional.intensity", intensity);
 }
+
+gla::mat4x4 Light::view()
+{
+    return gla::view(gla::vec3(8, 8, 8), gla::vec3(0, 0, 0), gla::vec3::up());
+}
+
+gla::mat4x4 Light::projection()
+{
+    return gla::orthographic(-15.0F, 15.0F, -15.0F, 15.0F, 0.1F, 150.0F);
+}

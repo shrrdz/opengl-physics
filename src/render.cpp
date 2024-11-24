@@ -3,14 +3,17 @@
 #include "model.h"
 #include "light.h"
 #include "physics.h"
+#include "shadow.h"
 #include "quad.h"
 
 void Render::initialize()
 {
     shader.load("phong");
     shader_quad.load("quad");
+    shader_depth.load("depth");
 
     Quad::initialize();
+    Shadow::initialize();
 
     Mesh particle = Mesh(Model("sphere.obj").vertices);
 
@@ -23,18 +26,36 @@ void Render::initialize()
 
 void Render::render()
 {
+    glViewport(0, 0, Shadow::shadow_width, Shadow::shadow_height);
+
+    glBindFramebuffer(GL_FRAMEBUFFER, Shadow::fbo);
+
+    glClear(GL_DEPTH_BUFFER_BIT);
+
+    render_particles(shader_depth);
+    render_constraints(shader_depth);
+
+//  Mesh::meshes[2].render(GL_POINTS, false, false, true, COLOR_WHITE, shader_depth);
+    Mesh::meshes[3].render(GL_TRIANGLES, true, true, true, COLOR_WHITE, shader_depth);
+
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
+    glViewport(0, 0, WIDTH, HEIGHT);
+
+/*
     Light::englighten(shader);
 
-    render_particles();
-    render_constraints();
+    render_particles(shader);
+    render_constraints(shader);
 
     Mesh::meshes[2].render(GL_POINTS, false, false, true, COLOR_WHITE, shader);
     Mesh::meshes[3].render(GL_TRIANGLES, true, true, true, COLOR_WHITE, shader);
+*/
 
     Quad::render(shader_quad);
 }
 
-void Render::render_particles()
+void Render::render_particles(const Shader &shader)
 {
     for (int i = 0; i < Physics::active; i++)
     {
@@ -47,7 +68,7 @@ void Render::render_particles()
     }
 }
 
-void Render::render_constraints()
+void Render::render_constraints(const Shader &shader)
 {
     const float offset = 0.5F;
 
