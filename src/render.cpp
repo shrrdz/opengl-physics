@@ -26,6 +26,7 @@ void Render::initialize()
 
 void Render::render()
 {
+    // first render pass
     glViewport(0, 0, Shadow::shadow_width, Shadow::shadow_height);
 
     glBindFramebuffer(GL_FRAMEBUFFER, Shadow::fbo);
@@ -36,23 +37,22 @@ void Render::render()
     render_constraints(shader_depth);
 
 //  Mesh::meshes[2].render(GL_POINTS, false, false, true, COLOR_WHITE, shader_depth);
-    Mesh::meshes[3].render(GL_TRIANGLES, true, true, true, COLOR_WHITE, shader_depth);
+    Mesh::meshes[3].render(GL_TRIANGLES, true, true, false, COLOR_WHITE, shader_depth);
 
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
+    // second render pass
     glViewport(0, 0, WIDTH, HEIGHT);
 
-/*
     Light::englighten(shader);
 
     render_particles(shader);
     render_constraints(shader);
 
     Mesh::meshes[2].render(GL_POINTS, false, false, true, COLOR_WHITE, shader);
-    Mesh::meshes[3].render(GL_TRIANGLES, true, true, true, COLOR_WHITE, shader);
-*/
+    Mesh::meshes[3].render(GL_TRIANGLES, true, true, false, COLOR_WHITE, shader);
 
-    Quad::render(shader_quad);
+//  Quad::render(shader_quad);
 }
 
 void Render::render_particles(const Shader &shader)

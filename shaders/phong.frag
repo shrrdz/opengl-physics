@@ -4,6 +4,7 @@ in vec3 frag_position;
 in vec3 frag_normal;
 in vec2 frag_texcoord;
 
+in vec4 frag_light_position;
 in vec4 frag_relative_position;
 
 struct Ambient
@@ -27,6 +28,8 @@ uniform vec3 view_position;
 
 uniform bool textured;
 uniform bool fullbright;
+
+uniform sampler2D shadow_map;
 
 out vec4 frag_color;
 
@@ -80,7 +83,26 @@ vec3 calculate_directional(Directional light)
     vec3 diffuse  = light.color * light.intensity * lambertian * base_color;
     vec3 specular = light.color * light.intensity * specular_highlight;
 
-    return diffuse + specular;
+    float shadow = 0.0;
+
+    vec3 light_coordinates = frag_light_position.xyz / frag_light_position.w;
+
+    if (light_coordinates.z <= 1.0)
+    {
+        light_coordinates = (light_coordinates + 1.0) / 2.0;
+
+        float current = light_coordinates.z;
+        float closest = texture(shadow_map, light_coordinates.xy).r;
+
+        float bias = 0.0005;
+
+        if (current > closest + bias)
+        {
+            shadow = 1.0;
+        }
+    }
+
+    return (diffuse + specular) * (1.0 - shadow);
 }
 
 void apply_fog()
