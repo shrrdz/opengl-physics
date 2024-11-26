@@ -8,7 +8,7 @@ void Light::englighten(const Shader &shader)
     shader.set("view_position", Observer::view.position);
 
     create_ambient(gla::vec3(0.5F, 0.5F, 0.5F), 0.8F, shader);
-    create_directional(gla::vec3(-1, -1, 0), gla::vec3(1, 1, 1), 1, shader);
+    create_directional(gla::vec3(-1, -1, -1), gla::vec3(1, 1, 1), 1, shader);
 }
 
 void Light::create_ambient(const gla::vec3 &color, float intensity, const Shader &shader)
