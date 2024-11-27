@@ -91,15 +91,26 @@ vec3 calculate_directional(Directional light)
     {
         light_coordinates = (light_coordinates + 1.0) / 2.0;
 
-        float current = light_coordinates.z;
-        float closest = texture(shadow_map, light_coordinates.xy).r;
+        float bias = 0.0015;
 
-        float bias = 0.0005;
+        int sample_radius = 2;
 
-        if (current > closest + bias)
+        vec2 texel_size = 1.0 / textureSize(shadow_map, 0);
+
+        for (int y = -sample_radius; y <= sample_radius; y++)
         {
-            shadow = 1.0;
+            for (int x = -sample_radius; x <= sample_radius; x++)
+            {
+                float closest = texture(shadow_map, light_coordinates.xy + vec2(x, y) * texel_size).r;
+
+                if (light_coordinates.z > closest + bias)
+                {
+                    shadow += 1.0;
+                }
+            }
         }
+
+        shadow /= pow((sample_radius * 2 + 1), 2);
     }
 
     return (diffuse + specular) * (1.0 - shadow);
