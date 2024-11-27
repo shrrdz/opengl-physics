@@ -91,7 +91,7 @@ vec3 calculate_directional(Directional light)
     {
         light_coordinates = (light_coordinates + 1.0) / 2.0;
 
-        float bias = 0.0015;
+        float bias = max(0.0005, 0.005 * (1.0 - dot(normal, light_direction)));
 
         int sample_radius = 2;
 
