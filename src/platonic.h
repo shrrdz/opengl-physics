@@ -6,13 +6,13 @@ namespace Platonic
 {
     struct Tetrahedron
     {
-        static std::vector<gla::vec3> vertices;
-        static std::vector<Constraint> edges(std::vector<Particle> &particles);
+        static std::array<gla::vec3, 4> vertices;
+        static std::array<std::pair<unsigned int, unsigned int>, 6> edges;
     };
 
     struct Octahedron
     {
-        static std::vector<gla::vec3> vertices;
-        static std::vector<Constraint> edges(std::vector<Particle> &particles);
+        static std::array<gla::vec3, 6> vertices;
+        static std::array<std::pair<unsigned int, unsigned int>, 12> edges;
     };
 }

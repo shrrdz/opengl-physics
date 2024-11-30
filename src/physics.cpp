@@ -10,18 +10,11 @@ void Physics::initialize()
 
     capacity = Platonic::Octahedron::vertices.size();
 
-    particles.resize(capacity);
+    // pre-allocate the requested capacity to avoid
+    // possible reallocation and copying of the elements to a different memory block
+    particles.reserve(capacity);
 
-    for (int i = 0; i < capacity; i++)
-    {
-        Particle &particle = particles[i];
-
-        particle.current_position = Platonic::Octahedron::vertices[i];
-        particle.previous_position = particle.current_position;
-        particle.acceleration = gla::vec3::zero();
-    }
-
-    constraints = Platonic::Octahedron::edges(particles);
+    add_solid<Platonic::Octahedron>();
 
     active = delayed ? 0 : capacity;
 }
@@ -62,6 +55,38 @@ void Physics::update()
     for (int i = 0; i < active; i++)
     {
         apply_sphere_container(particles[i], container_position, container_radius);
+    }
+}
+
+void Physics::add_burst(unsigned int size)
+{
+    const unsigned int offset = particles.size();
+
+    particles.resize(size + offset);
+
+    for (int i = 0; i < size; i++)
+    {
+        Particle &particle = particles[i + offset];
+
+        particle.current_position = gla::vec3(gla::random(-1.0F, 1.0F), gla::random(-1.0F, 1.0F), gla::random(-1.0F, 1.0F));
+        particle.previous_position = particle.current_position;
+        particle.acceleration = gla::vec3::zero();
+    }
+}
+
+template <typename T>
+void Physics::add_solid()
+{
+    const unsigned int offset = particles.size();
+
+    for (const gla::vec3 &vertex : T::vertices)
+    {
+        particles.emplace_back({ vertex });
+    }
+
+    for (const std::pair<unsigned int, unsigned int> &edge : T::edges)
+    {
+        constraints.emplace_back({ &particles[edge.first + offset], &particles[edge.second + offset] });
     }
 }
 

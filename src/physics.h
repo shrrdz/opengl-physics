@@ -19,6 +19,12 @@ public:
     static void initialize();
     static void update();
 
+private:
+    static void add_burst(unsigned int size);
+
+    template <typename T>
+    static void add_solid();
+
     static void apply_gravity(Particle &particle);
 
     static void integrate(Particle &particle);

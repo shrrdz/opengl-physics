@@ -45,8 +45,8 @@ struct Vertex
 struct Particle
 {
     gla::vec3 current_position;
-    gla::vec3 previous_position;
-    gla::vec3 acceleration;
+    gla::vec3 previous_position = current_position;
+    gla::vec3 acceleration = gla::vec3::zero();
 
     float radius = 0.5F;
 };
