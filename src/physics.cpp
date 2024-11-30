@@ -39,7 +39,7 @@ void Physics::update()
         integrate(particles[i]);
     }
 
-    for (Constraint &constraint : constraints)
+    for (const Constraint &constraint : constraints)
     {
         solve_constraint(constraint);
     }
@@ -128,7 +128,7 @@ void Physics::integrate(Particle &particle)
     particle.acceleration = gla::vec3::zero();
 }
 
-void Physics::solve_constraint(Constraint &constraint)
+void Physics::solve_constraint(const Constraint &constraint)
 {
     const gla::vec3 delta = constraint.p1->current_position - constraint.p0->current_position;
 
@@ -167,7 +167,7 @@ void Physics::process_collision(Particle &p0, Particle &p1)
     p1.current_position += correction_vector;
 }
 
-void Physics::apply_cube_container(Particle &particle, gla::vec3 &cube_center, gla::vec3 &cube_scale)
+void Physics::apply_cube_container(Particle &particle, const gla::vec3 &cube_center, const gla::vec3 &cube_scale)
 {
     gla::vec3 half_scale = cube_scale * 0.5F;
 
@@ -202,7 +202,7 @@ void Physics::apply_cube_container(Particle &particle, gla::vec3 &cube_center, g
     }
 }
 
-void Physics::apply_sphere_container(Particle &particle, gla::vec3 &sphere_center, float sphere_radius)
+void Physics::apply_sphere_container(Particle &particle, const gla::vec3 &sphere_center, float sphere_radius)
 {
     gla::vec3 delta = particle.current_position - sphere_center;
 

@@ -29,10 +29,10 @@ private:
 
     static void integrate(Particle &particle);
 
-    static void solve_constraint(Constraint &constraint);
+    static void solve_constraint(const Constraint &constraint);
 
     static void process_collision(Particle &p0, Particle &p1);
 
-    static void apply_cube_container(Particle &particle, gla::vec3 &cube_center, gla::vec3 &cube_scale);
-    static void apply_sphere_container(Particle &particle, gla::vec3 &sphere_center, float sphere_radius);
+    static void apply_cube_container(Particle &particle, const gla::vec3 &cube_center, const gla::vec3 &cube_scale);
+    static void apply_sphere_container(Particle &particle, const gla::vec3 &sphere_center, float sphere_radius);
 };
