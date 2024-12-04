@@ -31,7 +31,11 @@ void Input::accept()
         Observer::input.y = key_press(GLFW_KEY_Q) ? -1 : key_press(GLFW_KEY_E) ? 1 : 0;
     }
 
-    mouse_look();
+    // only allow looking around when the cursor is disabled
+    if (glfwGetInputMode(Screen::window, GLFW_CURSOR) == GLFW_CURSOR_DISABLED)
+    {
+        mouse_look();
+    }
 }
 
 bool Input::key_press(int key)
@@ -46,6 +50,25 @@ bool Input::key_release(int key)
 
 void Input::key_callback(GLFWwindow *window, int key, int scancode, int action, int mods)
 {
+    // enable and disable the cursor
+    if (key == GLFW_KEY_H && action == GLFW_PRESS)
+    {
+        if (cursor_enabled)
+        {
+            Observer::view.initial = true;
+
+            glfwSetInputMode(Screen::window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+        }
+        else
+        {
+            glfwSetInputMode(Screen::window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
+        }
+
+        cursor_enabled = !cursor_enabled;
+
+        glfwSetCursorPos(Screen::window, WIDTH / 2, HEIGHT / 2);
+    }
+
     if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS)
     {
         glfwSetWindowShouldClose(Screen::window, true);
