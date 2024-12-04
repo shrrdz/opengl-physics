@@ -13,5 +13,5 @@ public:
     static void clear();
     static void swap();
 
-    static gla::vec2 cursor_position();
+    [[nodiscard]] static gla::vec2 cursor_position();
 };

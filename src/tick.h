@@ -15,7 +15,7 @@ public:
         last_tick = current_tick;
     }
 
-    static std::string FPS()
+    [[nodiscard]] static std::string FPS()
     {
         return std::to_string(static_cast<int>(1.0F / delta));
     }

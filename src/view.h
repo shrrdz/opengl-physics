@@ -16,8 +16,8 @@ public:
 
     void look(float pitch, float yaw);
 
-    gla::mat4x4 view() const;
-    gla::mat4x4 projection() const;
+    [[nodiscard]] gla::mat4x4 view() const;
+    [[nodiscard]] gla::mat4x4 projection() const;
 
 private:
     void orientate();

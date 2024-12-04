@@ -24,5 +24,5 @@ private:
     static void translate(const gla::vec3 &motion);
 
     // transforms the given vector from local space to world space
-    static gla::vec3 transform_direction(const gla::vec3 &vector);
+    [[nodiscard]] static gla::vec3 transform_direction(const gla::vec3 &vector);
 };

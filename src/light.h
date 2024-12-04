@@ -8,8 +8,8 @@ class Light
 public:
     static void englighten(const Shader &shader);
 
-    static gla::mat4x4 view();
-    static gla::mat4x4 projection();
+    [[nodiscard]] static gla::mat4x4 view();
+    [[nodiscard]] static gla::mat4x4 projection();
 
 private:
     static void create_ambient(const gla::vec3 &color, float intensity, const Shader &shader);

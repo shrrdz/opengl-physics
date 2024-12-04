@@ -7,8 +7,8 @@ class Input
 public:
     static void accept();
 
-    static bool key_press(int key);
-    static bool key_release(int key);
+    [[nodiscard]] static bool key_press(int key);
+    [[nodiscard]] static bool key_release(int key);
 
     static void key_callback(GLFWwindow *window, int key, int scancode, int action, int mods);
 
