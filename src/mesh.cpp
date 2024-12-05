@@ -58,7 +58,7 @@ void Mesh::render(GLenum mode, bool fill, bool textured, bool fullbright, const 
 {
     shader.use();
 
-    shader.set("model", gla::model(position, gla::radians(rotation), scale));
+    shader.set("model", model());
     shader.set("view", Observer::view.view());
     shader.set("projection", Observer::view.projection());
 
@@ -87,4 +87,9 @@ void Mesh::render(GLenum mode, bool fill, bool textured, bool fullbright, const 
     }
 
     glBindVertexArray(0);
+}
+
+gla::mat4x4 Mesh::model() const
+{
+    return gla::model(position, gla::radians(rotation), scale);
 }

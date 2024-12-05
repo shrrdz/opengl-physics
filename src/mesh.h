@@ -20,5 +20,7 @@ private:
 
     std::vector<Vertex> vertices;
 
+    [[nodiscard]] gla::mat4x4 model() const;
+
     void bind();
 };
