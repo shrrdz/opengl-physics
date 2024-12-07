@@ -57,7 +57,7 @@ void Render::render()
 
 void Render::render_particles(const Shader &shader)
 {
-    for (int i = 0; i < Physics::active; i++)
+    for (auto i{0uz}; i < Physics::active; i++)
     {
         Particle &particle = Physics::particles[i];
 

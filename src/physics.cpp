@@ -42,7 +42,7 @@ void Physics::update()
         count++;
     }
 
-    for (int i = 0; i < active; i++)
+    for (auto i{0uz}; i < active; i++)
     {
         apply_gravity(particles[i]);
         integrate(particles[i]);
@@ -53,27 +53,27 @@ void Physics::update()
         solve_constraint(constraint);
     }
 
-    for (int i = 0; i < active; i++)
+    for (auto i{0uz}; i < active; i++)
     {
-        for (int j = i + 1; j < active; j++)
+        for (auto j{i + 1uz}; j < active; j++)
         {
             process_collision(particles[i], particles[j]);
         }
     }
 
-    for (int i = 0; i < active; i++)
+    for (auto i{0uz}; i < active; i++)
     {
         apply_sphere_container(particles[i], container_position, container_radius);
     }
 }
 
-void Physics::add_burst(unsigned int size)
+void Physics::add_burst(std::size_t size)
 {
-    const unsigned int offset = particles.size();
+    const std::size_t offset = particles.size();
 
     particles.resize(size + offset);
 
-    for (int i = 0; i < size; i++)
+    for (auto i{0uz}; i < size; i++)
     {
         Particle &particle = particles[i + offset];
 
@@ -86,7 +86,7 @@ void Physics::add_burst(unsigned int size)
 template <typename T>
 void Physics::add_solid()
 {
-    const unsigned int offset = particles.size();
+    const std::size_t offset = particles.size();
 
     for (const gla::vec3 &vertex : T::vertices)
     {

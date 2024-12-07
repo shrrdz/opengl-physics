@@ -7,7 +7,7 @@ class Physics
 public:
     static inline bool delayed;
 
-    static inline unsigned int capacity, count, active;
+    static inline std::size_t capacity, count, active;
 
     static inline float container_radius;
 
@@ -22,7 +22,7 @@ public:
 private:
     static inline bool initial = true;
 
-    static void add_burst(unsigned int size);
+    static void add_burst(std::size_t size);
 
     template <typename T>
     static void add_solid();

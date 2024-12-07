@@ -16,9 +16,9 @@ private:
 
     struct Face
     {
-        unsigned int v1, v2, v3;
-        unsigned int t1, t2, t3;
-        unsigned int n1, n2, n3;
+        std::size_t v1, v2, v3;
+        std::size_t t1, t2, t3;
+        std::size_t n1, n2, n3;
     };
 
     void process(const Face &face);
