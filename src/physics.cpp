@@ -21,6 +21,15 @@ void Physics::initialize()
 
 void Physics::update()
 {
+    // skip the first tick
+    // to avoid a huge delta value right after the screen initialization
+    if (initial)
+    {
+        initial = false;
+
+        return;
+    }
+
     if (active < capacity)
     {
         // instantiate a particle

@@ -20,6 +20,8 @@ public:
     static void update();
 
 private:
+    static inline bool initial = true;
+
     static void add_burst(unsigned int size);
 
     template <typename T>
