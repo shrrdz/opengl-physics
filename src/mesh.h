@@ -11,8 +11,6 @@ public:
 
     gla::vec3 position, rotation, scale;
 
-    static inline std::unordered_map<std::string, std::unique_ptr<Mesh>> meshes;
-
     void render(GLenum mode, bool fill, bool textured, bool fullbright, const gla::vec3 &color, const Shader &shader);
 
 private:
