@@ -3,9 +3,11 @@
 #include <array>
 #include <vector>
 #include <string>
+#include <memory>
 #include <fstream>
 #include <sstream>
 #include <iostream>
+#include <unordered_map>
 
 #include <gl/glew.h>
 #include <glfw/glfw3.h>

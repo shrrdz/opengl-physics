@@ -15,13 +15,13 @@ void Render::initialize()
     Quad::initialize();
     Shadow::initialize();
 
-    Mesh particle = Mesh(Model("sphere.obj").vertices);
+    Mesh::meshes.emplace("particle", std::make_unique<Mesh>(Mesh(Model("sphere.obj").vertices)));
 
-    Mesh constraint = Mesh(Model("cylinder.obj").vertices, gla::vec3(0, 0, 0), gla::vec3(0, 0, 0), gla::vec3(1, 1, 1));
+    Mesh::meshes.emplace("constraint", std::make_unique<Mesh>(Mesh(Model("cylinder.obj").vertices)));
 
-    Mesh container = Mesh(Model("sphere.obj").vertices, Physics::container_position, gla::vec3(0, 0, 0), gla::vec3(Physics::container_radius) * 2.0F);
+    Mesh::meshes.emplace("container", std::make_unique<Mesh>(Mesh(Model("sphere.obj").vertices, Physics::container_position, gla::vec3(0, 0, 0), gla::vec3(Physics::container_radius) * 2.0F)));
 
-    Mesh floor = Mesh(Model("plane.obj").vertices, gla::vec3(0, -8, 0), gla::vec3(0, 0, 0), gla::vec3(80, 80, 80));
+    Mesh::meshes.emplace("floor", std::make_unique<Mesh>(Mesh(Model("plane.obj").vertices, gla::vec3(0, -8, 0), gla::vec3(0, 0, 0), gla::vec3(80, 80, 80))));
 }
 
 void Render::render()
@@ -36,8 +36,8 @@ void Render::render()
     render_particles(shader_depth);
     render_constraints(shader_depth);
 
-//  Mesh::meshes[2].render(GL_POINTS, false, false, true, COLOR_WHITE, shader_depth);
-    Mesh::meshes[3].render(GL_TRIANGLES, true, true, false, COLOR_WHITE, shader_depth);
+//  Mesh::meshes.at("container")->render(GL_POINTS, false, false, true, COLOR_WHITE, shader_depth);
+    Mesh::meshes.at("floor")->render(GL_TRIANGLES, true, true, false, COLOR_WHITE, shader_depth);
 
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
@@ -49,8 +49,8 @@ void Render::render()
     render_particles(shader);
     render_constraints(shader);
 
-    Mesh::meshes[2].render(GL_POINTS, false, false, true, COLOR_WHITE, shader);
-    Mesh::meshes[3].render(GL_TRIANGLES, true, true, false, COLOR_WHITE, shader);
+    Mesh::meshes.at("container")->render(GL_POINTS, false, false, true, COLOR_WHITE, shader);
+    Mesh::meshes.at("floor")->render(GL_TRIANGLES, true, true, false, COLOR_WHITE, shader);
 
 //  Quad::render(shader_quad);
 }
@@ -61,10 +61,10 @@ void Render::render_particles(const Shader &shader)
     {
         Particle &particle = Physics::particles[i];
 
-        Mesh::meshes[0].position = particle.current_position;
-        Mesh::meshes[0].scale = static_cast<gla::vec3>(particle.radius) * 2.0F;
+        Mesh::meshes.at("particle")->position = particle.current_position;
+        Mesh::meshes.at("particle")->scale = static_cast<gla::vec3>(particle.radius) * 2.0F;
 
-        Mesh::meshes[0].render(GL_TRIANGLES, true, false, false, COLOR_BASE, shader);
+        Mesh::meshes.at("particle")->render(GL_TRIANGLES, true, false, false, COLOR_BASE, shader);
     }
 }
 
@@ -95,10 +95,10 @@ void Render::render_constraints(const Shader &shader)
 
         const float scale_z = gla::vec3::distance(constraint.p0->current_position, constraint.p1->current_position) * offset;
 
-        Mesh::meshes[1].position = position;
-        Mesh::meshes[1].rotation = rotation;
-        Mesh::meshes[1].scale = gla::vec3(1, 1, scale_z);
+        Mesh::meshes.at("constraint")->position = position;
+        Mesh::meshes.at("constraint")->rotation = rotation;
+        Mesh::meshes.at("constraint")->scale = gla::vec3(1, 1, scale_z);
 
-        Mesh::meshes[1].render(GL_TRIANGLES, true, false, false, COLOR_BASE, shader);
+        Mesh::meshes.at("constraint")->render(GL_TRIANGLES, true, false, false, COLOR_BASE, shader);
     }
 }

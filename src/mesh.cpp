@@ -11,8 +11,6 @@ Mesh::Mesh(const std::vector<Vertex> &vertices)
     scale = gla::vec3(1, 1, 1);
 
     bind();
-
-    meshes.push_back(*this);
 }
 
 Mesh::Mesh(const std::vector<Vertex> &vertices, const gla::vec3 &position, const gla::vec3 &rotation, const gla::vec3 &scale)
@@ -24,8 +22,6 @@ Mesh::Mesh(const std::vector<Vertex> &vertices, const gla::vec3 &position, const
     this->scale = scale;
 
     bind();
-
-    meshes.push_back(*this);
 }
 
 void Mesh::bind()
