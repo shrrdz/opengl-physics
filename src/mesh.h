@@ -2,16 +2,19 @@
 
 #include "def.h"
 #include "shader.h"
+#include "material.h"
 
 class Mesh
 {
 public:
-    Mesh(const std::vector<Vertex> &vertices);
-    Mesh(const std::vector<Vertex> &vertices, const gla::vec3 &position, const gla::vec3 &rotation, const gla::vec3 &scale);
+    Mesh(const std::vector<Vertex> &vertices, std::shared_ptr<Material> material);
+    Mesh(const std::vector<Vertex> &vertices, std::shared_ptr<Material> material, const gla::vec3 &position, const gla::vec3 &rotation, const gla::vec3 &scale);
+
+    std::shared_ptr<Material> material;
 
     gla::vec3 position, rotation, scale;
 
-    void render(GLenum mode, bool fill, bool textured, bool fullbright, const gla::vec3 &color, const Shader &shader);
+    void render(GLenum mode, bool fill) const;
 
 private:
     unsigned int vao, vbo;

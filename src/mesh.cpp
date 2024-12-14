@@ -2,9 +2,10 @@
 #include "light.h"
 #include "observer.h"
 
-Mesh::Mesh(const std::vector<Vertex> &vertices)
+Mesh::Mesh(const std::vector<Vertex> &vertices, std::shared_ptr<Material> material)
 {
     this->vertices = vertices;
+    this->material = std::move(material);
 
     position = gla::vec3::zero();
     rotation = gla::vec3::zero();
@@ -13,9 +14,10 @@ Mesh::Mesh(const std::vector<Vertex> &vertices)
     bind();
 }
 
-Mesh::Mesh(const std::vector<Vertex> &vertices, const gla::vec3 &position, const gla::vec3 &rotation, const gla::vec3 &scale)
+Mesh::Mesh(const std::vector<Vertex> &vertices, std::shared_ptr<Material> material, const gla::vec3 &position, const gla::vec3 &rotation, const gla::vec3 &scale)
 {
     this->vertices = vertices;
+    this->material = std::move(material);
 
     this->position = position;
     this->rotation = rotation;
@@ -50,21 +52,9 @@ void Mesh::bind()
     glBindBuffer(GL_ARRAY_BUFFER, 0);
 }
 
-void Mesh::render(GLenum mode, bool fill, bool textured, bool fullbright, const gla::vec3 &color, const Shader &shader)
+void Mesh::render(GLenum mode, bool fill) const
 {
-    shader.use();
-
-    shader.set("model", model());
-    shader.set("view", Observer::view.view());
-    shader.set("projection", Observer::view.projection());
-
-    shader.set("view_light", Light::view());
-    shader.set("projection_light", Light::projection());
-
-    shader.set("color", color);
-
-    shader.set("textured", textured);
-    shader.set("fullbright", fullbright);
+    material->apply(model());
 
     glBindVertexArray(vao);
 
