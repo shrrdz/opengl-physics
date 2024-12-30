@@ -12,6 +12,7 @@ Mesh::Mesh(const std::vector<Vertex> &vertices, std::shared_ptr<Material> materi
     scale = gla::vec3(1, 1, 1);
 
     bind();
+    bind_bounds();
 }
 
 Mesh::Mesh(const std::vector<Vertex> &vertices, std::shared_ptr<Material> material, const gla::vec3 &position, const gla::vec3 &rotation, const gla::vec3 &scale)
@@ -24,6 +25,7 @@ Mesh::Mesh(const std::vector<Vertex> &vertices, std::shared_ptr<Material> materi
     this->scale = scale;
 
     bind();
+    bind_bounds();
 }
 
 void Mesh::bind()
@@ -50,6 +52,13 @@ void Mesh::bind()
 
     glBindVertexArray(0);
     glBindBuffer(GL_ARRAY_BUFFER, 0);
+}
+
+void Mesh::bind_bounds()
+{
+    bounds = std::make_unique<Bounds>(vertices, [this]() -> gla::mat4x4 { return model(); });
+
+    bounds->bind();
 }
 
 void Mesh::render(GLenum mode, bool fill) const

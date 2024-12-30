@@ -14,6 +14,8 @@ void Render::initialize()
     Quad::initialize();
     Shadow::initialize();
 
+    Bounds::shader = shader;
+
     materials.emplace("depth", std::make_shared<Material>(Material(shader_depth)));
     materials.emplace("lit_color", std::make_shared<Material>(Material(COLOR_BASE, false, false, shader)));
     materials.emplace("unlit_color", std::make_shared<Material>(Material(COLOR_WHITE, false, true, shader)));

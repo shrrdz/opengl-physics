@@ -2,6 +2,7 @@
 
 #include "def.h"
 #include "shader.h"
+#include "bounds.h"
 #include "material.h"
 
 class Mesh
@@ -9,6 +10,8 @@ class Mesh
 public:
     Mesh(const std::vector<Vertex> &vertices, std::shared_ptr<Material> material);
     Mesh(const std::vector<Vertex> &vertices, std::shared_ptr<Material> material, const gla::vec3 &position, const gla::vec3 &rotation, const gla::vec3 &scale);
+
+    std::unique_ptr<Bounds> bounds;
 
     std::shared_ptr<Material> material;
 
@@ -24,4 +27,5 @@ private:
     [[nodiscard]] gla::mat4x4 model() const;
 
     void bind();
+    void bind_bounds();
 };

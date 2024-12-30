@@ -1,5 +1,6 @@
 #pragma once
 
+#include <span>
 #include <array>
 #include <vector>
 #include <string>
@@ -7,6 +8,7 @@
 #include <fstream>
 #include <sstream>
 #include <iostream>
+#include <functional>
 #include <unordered_map>
 
 #include <gl/glew.h>
@@ -36,6 +38,7 @@
 
 #define COLOR_BASE      gla::vec3(0.2F, 0.4F, 0.6F)
 #define COLOR_WHITE     gla::vec3(1.0F, 1.0F, 1.0F)
+#define COLOR_BOUNDS    gla::vec3(0.0F, 1.0F, 1.0F)
 
 struct Vertex
 {
