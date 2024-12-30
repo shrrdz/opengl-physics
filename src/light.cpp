@@ -1,23 +1,23 @@
 #include "light.h"
 #include "observer.h"
 
-void Light::englighten(const Shader &shader)
+void Light::englighten()
 {
     shader.use();
 
     shader.set("view_position", Observer::view.position);
 
-    create_ambient(gla::vec3(0.5F, 0.5F, 0.5F), 0.8F, shader);
-    create_directional(gla::vec3(-1, -1, -1), gla::vec3(1, 1, 1), 1, shader);
+    create_ambient(gla::vec3(0.5F, 0.5F, 0.5F), 0.8F);
+    create_directional(gla::vec3(-1, -1, -1), gla::vec3(1, 1, 1), 1);
 }
 
-void Light::create_ambient(const gla::vec3 &color, float intensity, const Shader &shader)
+void Light::create_ambient(const gla::vec3 &color, float intensity)
 {
     shader.set("ambient.color", color);
     shader.set("ambient.intensity", intensity);
 }
 
-void Light::create_directional(const gla::vec3 &direction, const gla::vec3 &color, float intensity, const Shader &shader)
+void Light::create_directional(const gla::vec3 &direction, const gla::vec3 &color, float intensity)
 {
     shader.set("directional.direction", direction);
     shader.set("directional.color", color);

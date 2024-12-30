@@ -14,6 +14,7 @@ void Render::initialize()
     Quad::initialize();
     Shadow::initialize();
 
+    Light::shader = shader;
     Bounds::shader = shader;
 
     materials.emplace("depth", std::make_shared<Material>(Material(shader_depth)));
@@ -47,7 +48,7 @@ void Render::render()
     // second render pass
     glViewport(0, 0, WIDTH, HEIGHT);
 
-    Light::englighten(shader);
+    Light::englighten();
 
     meshes.at("particle")->material = materials["lit_color"];
     meshes.at("constraint")->material = materials["lit_color"];
