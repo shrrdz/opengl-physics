@@ -28,15 +28,47 @@ Mesh::Mesh(const std::vector<Vertex> &vertices, std::shared_ptr<Material> materi
     bind_bounds();
 }
 
+Mesh::Mesh(const std::vector<Vertex> &vertices, const std::vector<unsigned int> &indices, std::shared_ptr<Material> material)
+{
+    this->vertices = vertices;
+    this->indices = indices;
+    this->material = std::move(material);
+
+    position = gla::vec3::zero();
+    rotation = gla::vec3::zero();
+    scale = gla::vec3(1, 1, 1);
+
+    bind();
+    bind_bounds();
+}
+
+Mesh::Mesh(const std::vector<Vertex> &vertices, const std::vector<unsigned int> &indices, std::shared_ptr<Material> material, const gla::vec3 &position, const gla::vec3 &rotation, const gla::vec3 &scale)
+{
+    this->vertices = vertices;
+    this->indices = indices;
+    this->material = std::move(material);
+
+    this->position = position;
+    this->rotation = rotation;
+    this->scale = scale;
+
+    bind();
+    bind_bounds();
+}
+
 void Mesh::bind()
 {
     glGenVertexArrays(1, &vao);
     glGenBuffers(1, &vbo);
+    glGenBuffers(1, &ebo);
 
     glBindVertexArray(vao);
 
     glBindBuffer(GL_ARRAY_BUFFER, vbo);
     glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(Vertex), vertices.data(), GL_STATIC_DRAW);
+
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, indices.size() * sizeof(unsigned int), indices.data(), GL_STATIC_DRAW);
 
     // vertex position
     glEnableVertexAttribArray(0);
@@ -52,6 +84,7 @@ void Mesh::bind()
 
     glBindVertexArray(0);
     glBindBuffer(GL_ARRAY_BUFFER, 0);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
 }
 
 void Mesh::bind_bounds()
@@ -73,7 +106,14 @@ void Mesh::render(GLenum mode, bool fill) const
         glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
     }
 
-    glDrawArrays(mode, 0, vertices.size());
+    if (indices.empty())
+    {
+        glDrawArrays(mode, 0, static_cast<GLsizei>(vertices.size()));
+    }
+    else
+    {
+        glDrawElements(mode, static_cast<GLsizei>(indices.size()), GL_UNSIGNED_INT, 0);
+    }
 
     if (!fill)
     {
