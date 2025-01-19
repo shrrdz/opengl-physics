@@ -118,22 +118,22 @@ void Physics::apply_gravity(Particle &particle)
 */
 void Physics::integrate(Particle &particle)
 {
-    // x(t) - x(t - Δt)
-    gla::vec3 delta_position = particle.current_position - particle.previous_position;
+    // store the current position before it's updated
+    gla::vec3 stored_position = particle.current_position;
 
     // a(t) * Δt^2
     particle.acceleration *= Tick::delta * Tick::delta;
 
-    // store the current position as previous position for the next iteration
-    particle.previous_position = particle.current_position;
-
-    // x(t) + (x(t) - x(t - Δt)) = 2 * x(t) - x(t - Δt) ...
-    particle.current_position += delta_position;
+    // x(t + Δt) = 2 * x(t) - x(t - Δt) ...
+    particle.current_position += particle.current_position - particle.previous_position;
 
     // ... + a(t) * Δt^2
     particle.current_position += particle.acceleration;
 
-    // reset the particle acceleration for the next iteration
+    // assign the stored position to previous position for the next iteration
+    particle.previous_position = stored_position;
+
+    // reset the particle's acceleration for the next iteration
     particle.acceleration = gla::vec3::zero();
 }
 
