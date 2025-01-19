@@ -26,6 +26,7 @@ void Render::initialize()
     meshes.emplace("constraint", std::make_unique<Mesh>(Mesh(Model("cylinder.obj").vertices, materials.at("lit_color"))));
     meshes.emplace("container", std::make_unique<Mesh>(Mesh(Model("sphere.obj").vertices, materials.at("unlit_color"), Physics::container_position, gla::vec3(0, 0, 0), gla::vec3(Physics::container_radius) * 2.0F)));
     meshes.emplace("floor", std::make_unique<Mesh>(Mesh(Model("plane.obj").vertices, materials.at("lit_texture"), gla::vec3(0, -8, 0), gla::vec3(0, 0, 0), gla::vec3(80, 80, 80))));
+    meshes.emplace("grid", std::make_unique<Mesh>(Mesh(Grid(40, 40, 0.35F), materials.at("unlit_color"), gla::vec3(0, -3.5F, 0), gla::vec3(0, 0, 0), gla::vec3(1, 1, 1))));
 }
 
 void Render::render()
@@ -40,8 +41,8 @@ void Render::render()
     meshes.at("particle")->material = materials["depth"];
     meshes.at("constraint")->material = materials["depth"];
 
-    render_particles();
-    render_constraints();
+//  render_particles();
+//  render_constraints();
 
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
@@ -53,11 +54,13 @@ void Render::render()
     meshes.at("particle")->material = materials["lit_color"];
     meshes.at("constraint")->material = materials["lit_color"];
 
-    render_particles();
-    render_constraints();
+//  render_particles();
+//  render_constraints();
 
-    meshes.at("container")->render(GL_POINTS, false);
+//  meshes.at("container")->render(GL_POINTS, false);
     meshes.at("floor")->render(GL_TRIANGLES, true);
+
+    meshes.at("grid")->render(GL_TRIANGLES, false);
 
 //  Quad::render(shader_quad);
 }

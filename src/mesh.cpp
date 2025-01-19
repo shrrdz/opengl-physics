@@ -56,6 +56,34 @@ Mesh::Mesh(const std::vector<Vertex> &vertices, const std::vector<unsigned int> 
     bind_bounds();
 }
 
+Mesh::Mesh(const Grid &grid, std::shared_ptr<Material> material)
+{
+    this->vertices = grid.vertices;
+    this->indices = grid.indices;
+    this->material = std::move(material);
+
+    position = gla::vec3::zero();
+    rotation = gla::vec3::zero();
+    scale = gla::vec3(1, 1, 1);
+
+    bind();
+    bind_bounds();
+}
+
+Mesh::Mesh(const Grid &grid, std::shared_ptr<Material> material, const gla::vec3 &position, const gla::vec3 &rotation, const gla::vec3 &scale)
+{
+    this->vertices = grid.vertices;
+    this->indices = grid.indices;
+    this->material = std::move(material);
+
+    this->position = position;
+    this->rotation = rotation;
+    this->scale = scale;
+
+    bind();
+    bind_bounds();
+}
+
 void Mesh::bind()
 {
     glGenVertexArrays(1, &vao);

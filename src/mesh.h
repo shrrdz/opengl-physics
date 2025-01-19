@@ -1,6 +1,7 @@
 #pragma once
 
 #include "def.h"
+#include "grid.h"
 #include "shader.h"
 #include "bounds.h"
 #include "material.h"
@@ -13,6 +14,9 @@ public:
 
     Mesh(const std::vector<Vertex> &vertices, const std::vector<unsigned int> &indices, std::shared_ptr<Material> material);
     Mesh(const std::vector<Vertex> &vertices, const std::vector<unsigned int> &indices, std::shared_ptr<Material> material, const gla::vec3 &position, const gla::vec3 &rotation, const gla::vec3 &scale);
+
+    Mesh(const Grid &grid, std::shared_ptr<Material> material);
+    Mesh(const Grid &grid, std::shared_ptr<Material> material, const gla::vec3 &position, const gla::vec3 &rotation, const gla::vec3 &scale);
 
     std::unique_ptr<Bounds> bounds;
 
