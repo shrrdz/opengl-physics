@@ -5,9 +5,7 @@
 class Shader
 {
 public:
-    Shader();
-
-    void load(const std::string &path);
+    Shader(const std::string &path);
 
     void use() const;
 

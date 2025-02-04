@@ -6,7 +6,7 @@
 class Light
 {
 public:
-    static inline Shader shader;
+    static inline std::shared_ptr<Shader> shader;
 
     static void englighten();
 

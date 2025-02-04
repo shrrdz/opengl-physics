@@ -10,7 +10,7 @@ public:
     static void render();
 
 private:
-    static inline Shader shader, shader_quad, shader_depth;
+    static inline std::unordered_map<std::string, std::shared_ptr<Shader>> shaders;
 
     static inline std::unordered_map<std::string, std::unique_ptr<Mesh>> meshes;
     static inline std::unordered_map<std::string, std::shared_ptr<Material>> materials;

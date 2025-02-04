@@ -6,13 +6,13 @@
 class Material
 {
 public:
-    Material(const Shader &shader);
-    Material(const gla::vec3 &color, bool textured, bool fullbright, const Shader &shader);
+    Material(std::shared_ptr<Shader> shader);
+    Material(const gla::vec3 &color, bool textured, bool fullbright, std::shared_ptr<Shader> shader);
 
     void apply(const gla::mat4x4 &model) const;
 
 private:
-    Shader shader;
+    std::shared_ptr<Shader> shader;
 
     gla::vec3 color;
 

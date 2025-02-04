@@ -8,7 +8,7 @@ class Bounds
 public:
     Bounds(std::span<const Vertex> mesh_vertices, std::function<gla::mat4x4()> mesh_model);
 
-    static inline Shader shader;
+    static inline std::shared_ptr<Shader> shader;
 
     void bind();
     void render();

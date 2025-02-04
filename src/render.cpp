@@ -7,20 +7,21 @@
 
 void Render::initialize()
 {
-    shader.load("phong");
-    shader_quad.load("quad");
-    shader_depth.load("depth");
+    shaders.emplace("phong", std::make_shared<Shader>(Shader("phong")));
+    shaders.emplace("quad", std::make_shared<Shader>(Shader("quad")));
+    shaders.emplace("depth", std::make_shared<Shader>(Shader("depth")));
 
     Quad::initialize();
     Shadow::initialize();
 
-    Light::shader = shader;
-    Bounds::shader = shader;
+    Quad::shader = shaders.at("quad");
+    Light::shader = shaders.at("phong");
+    Bounds::shader = shaders.at("phong");
 
-    materials.emplace("depth", std::make_shared<Material>(Material(shader_depth)));
-    materials.emplace("lit_color", std::make_shared<Material>(Material(COLOR_BASE, false, false, shader)));
-    materials.emplace("unlit_color", std::make_shared<Material>(Material(COLOR_WHITE, false, true, shader)));
-    materials.emplace("lit_texture", std::make_shared<Material>(Material(COLOR_WHITE, true, false, shader)));
+    materials.emplace("depth", std::make_shared<Material>(Material(shaders.at("depth"))));
+    materials.emplace("lit_color", std::make_shared<Material>(Material(COLOR_BASE, false, false, shaders.at("phong"))));
+    materials.emplace("unlit_color", std::make_shared<Material>(Material(COLOR_WHITE, false, true, shaders.at("phong"))));
+    materials.emplace("lit_texture", std::make_shared<Material>(Material(COLOR_WHITE, true, false, shaders.at("phong"))));
 
     meshes.emplace("particle", std::make_unique<Mesh>(Mesh(Model("sphere.obj").vertices, materials.at("lit_color"))));
     meshes.emplace("constraint", std::make_unique<Mesh>(Mesh(Model("cylinder.obj").vertices, materials.at("lit_color"))));
@@ -62,7 +63,7 @@ void Render::render()
 
     meshes.at("grid")->render(GL_TRIANGLES, false);
 
-//  Quad::render(shader_quad);
+//  Quad::render();
 }
 
 void Render::render_particles()

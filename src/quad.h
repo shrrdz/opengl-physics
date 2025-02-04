@@ -6,6 +6,8 @@
 class Quad
 {
 public:
+    static inline std::shared_ptr<Shader> shader;
+
     static void initialize()
     {
         glGenVertexArrays(1, &vao);
@@ -32,9 +34,9 @@ public:
         glBindBuffer(GL_ARRAY_BUFFER, 0);
     }
 
-    static void render(const Shader &shader)
+    static void render()
     {
-        shader.use();
+        shader->use();
 
         glBindVertexArray(vao);
 

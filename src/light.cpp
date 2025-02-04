@@ -3,9 +3,9 @@
 
 void Light::englighten()
 {
-    shader.use();
+    shader->use();
 
-    shader.set("view_position", Observer::view.position);
+    shader->set("view_position", Observer::view.position);
 
     create_ambient(gla::vec3(0.5F, 0.5F, 0.5F), 0.8F);
     create_directional(gla::vec3(-1, -1, -1), gla::vec3(1, 1, 1), 1);
@@ -13,15 +13,15 @@ void Light::englighten()
 
 void Light::create_ambient(const gla::vec3 &color, float intensity)
 {
-    shader.set("ambient.color", color);
-    shader.set("ambient.intensity", intensity);
+    shader->set("ambient.color", color);
+    shader->set("ambient.intensity", intensity);
 }
 
 void Light::create_directional(const gla::vec3 &direction, const gla::vec3 &color, float intensity)
 {
-    shader.set("directional.direction", direction);
-    shader.set("directional.color", color);
-    shader.set("directional.intensity", intensity);
+    shader->set("directional.direction", direction);
+    shader->set("directional.color", color);
+    shader->set("directional.intensity", intensity);
 }
 
 gla::mat4x4 Light::view()

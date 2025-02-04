@@ -1,8 +1,6 @@
 #include "shader.h"
 
-Shader::Shader() : id(0) { };
-
-void Shader::load(const std::string &path)
+Shader::Shader(const std::string &path)
 {
     std::string vert_code, frag_code;
     std::ifstream vert_file, frag_file;

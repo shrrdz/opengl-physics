@@ -59,17 +59,17 @@ void Bounds::render()
 
     calculate();
 
-    shader.use();
+    shader->use();
 
-    shader.set("model", model);
+    shader->set("model", model);
 
-    shader.set("view", Observer::view.view());
-    shader.set("projection", Observer::view.projection());
+    shader->set("view", Observer::view.view());
+    shader->set("projection", Observer::view.projection());
 
-    shader.set("color", COLOR_BOUNDS);
+    shader->set("color", COLOR_BOUNDS);
 
-    shader.set("textured", false);
-    shader.set("fullbright", true);
+    shader->set("textured", false);
+    shader->set("fullbright", true);
 
     glBindVertexArray(vao);
 
