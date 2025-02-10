@@ -54,6 +54,8 @@ struct Particle
     gla::vec3 acceleration = gla::vec3::zero();
 
     float radius = 0.5F;
+
+    bool fixed = false;
 };
 
 struct Constraint

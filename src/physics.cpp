@@ -101,6 +101,11 @@ void Physics::add_solid()
 
 void Physics::apply_gravity(Particle &particle)
 {
+    if (particle.fixed)
+    {
+        return;
+    }
+
     particle.acceleration.y -= GRAVITY;
 }
 
@@ -118,6 +123,11 @@ void Physics::apply_gravity(Particle &particle)
 */
 void Physics::integrate(Particle &particle)
 {
+    if (particle.fixed)
+    {
+        return;
+    }
+
     // store the current position before it's updated
     gla::vec3 stored_position = particle.current_position;
 
@@ -149,8 +159,8 @@ void Physics::solve_constraint(const Constraint &constraint)
 
     const gla::vec3 correction_vector = (delta / distance) * correction * correction_factor;
 
-    constraint.p0->current_position -= correction_vector;
-    constraint.p1->current_position += correction_vector;
+    if (!constraint.p0->fixed) constraint.p0->current_position -= correction_vector;
+    if (!constraint.p1->fixed) constraint.p1->current_position += correction_vector;
 }
 
 void Physics::process_collision(Particle &p0, Particle &p1)
@@ -172,12 +182,18 @@ void Physics::process_collision(Particle &p0, Particle &p1)
 
     const gla::vec3 correction_vector = (delta / distance) * overlap * correction_factor;
 
-    p0.current_position -= correction_vector;
-    p1.current_position += correction_vector;
+    if (!p0.fixed) p0.current_position -= correction_vector;
+    if (!p1.fixed) p1.current_position += correction_vector;
+
 }
 
 void Physics::apply_cube_container(Particle &particle, const gla::vec3 &cube_center, const gla::vec3 &cube_scale)
 {
+    if (particle.fixed)
+    {
+        return;
+    }
+
     gla::vec3 half_scale = cube_scale * 0.5F;
 
     // x-axis check
@@ -213,6 +229,11 @@ void Physics::apply_cube_container(Particle &particle, const gla::vec3 &cube_cen
 
 void Physics::apply_sphere_container(Particle &particle, const gla::vec3 &sphere_center, float sphere_radius)
 {
+    if (particle.fixed)
+    {
+        return;
+    }
+
     gla::vec3 delta = particle.current_position - sphere_center;
 
     float distance = delta.length();
