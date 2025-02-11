@@ -16,7 +16,7 @@ void Physics::initialize()
 
     add_solid<Platonic::Octahedron>();
 
-    active = delayed ? 0 : capacity;
+    active = delayed ? 0 : particles.size();
 }
 
 void Physics::update()
@@ -30,7 +30,7 @@ void Physics::update()
         return;
     }
 
-    if (active < capacity)
+    if (active < particles.size())
     {
         // instantiate a particle
         // with 2 frames in-between each instantiation
@@ -67,13 +67,17 @@ void Physics::update()
     }
 }
 
-void Physics::add_burst(std::size_t size)
+void Physics::add_burst(std::size_t batch_size)
 {
+    // prevent overflow of the pre-allocated vector capacity
+    const std::size_t available_space = particles.capacity() - particles.size();
+    const std::size_t actual_batch_size = std::min(available_space, batch_size);
+
     const std::size_t offset = particles.size();
 
-    particles.resize(size + offset);
+    particles.resize(offset + actual_batch_size);
 
-    for (auto i{0uz}; i < size; i++)
+    for (auto i{0uz}; i < actual_batch_size; i++)
     {
         Particle &particle = particles[i + offset];
 
@@ -86,6 +90,15 @@ void Physics::add_burst(std::size_t size)
 template <typename T>
 void Physics::add_solid()
 {
+    const std::size_t available_space = particles.capacity() - particles.size();
+
+    // don't add the solid if it has more vertices
+    // than the available space in the vector
+    if (available_space < T::vertices.size())
+    {
+        return;
+    }
+
     const std::size_t offset = particles.size();
 
     for (const gla::vec3 &vertex : T::vertices)

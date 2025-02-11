@@ -22,7 +22,7 @@ public:
 private:
     static inline bool initial = true;
 
-    static void add_burst(std::size_t size);
+    static void add_burst(std::size_t batch_size);
 
     template <typename T>
     static void add_solid();
