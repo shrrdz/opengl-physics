@@ -8,6 +8,8 @@ public:
     static inline float delta;
     static inline float fixed_delta = 0.01F;
 
+    static inline float unprocessed;
+
     static void update()
     {
         float current_tick = static_cast<float>(glfwGetTime());

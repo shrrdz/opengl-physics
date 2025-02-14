@@ -14,13 +14,21 @@ int main(int argc, char *argv[])
     while (!glfwWindowShouldClose(Screen::window))
     {
         Input::accept();
+
         Tick::update();
 
-        Screen::clear();
+        Tick::unprocessed += Tick::delta;
 
-        Physics::update();
+        while (Tick::unprocessed >= Tick::fixed_delta)
+        {
+            Physics::update();
+
+            Tick::unprocessed -= Tick::fixed_delta;
+        }
 
         Observer::update();
+
+        Screen::clear();
 
         Render::render();
 
