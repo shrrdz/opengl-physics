@@ -20,8 +20,6 @@ public:
     static void update();
 
 private:
-    static inline bool initial = true;
-
     static void add_burst(std::size_t batch_size);
 
     template <typename T>

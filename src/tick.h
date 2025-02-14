@@ -6,6 +6,7 @@ class Tick
 {
 public:
     static inline float delta;
+    static inline float fixed_delta = 0.01F;
 
     static void update()
     {

@@ -21,19 +21,10 @@ void Physics::initialize()
 
 void Physics::update()
 {
-    // skip the first tick
-    // to avoid a huge delta value right after the screen initialization
-    if (initial)
-    {
-        initial = false;
-
-        return;
-    }
-
     if (active < particles.size())
     {
         // instantiate a particle
-        // with 2 frames in-between each instantiation
+        // with two physics updates in-between each instantiation
         if (count % 2 == 0)
         {
             active++;
@@ -145,7 +136,7 @@ void Physics::integrate(Particle &particle)
     gla::vec3 stored_position = particle.current_position;
 
     // a(t) * Δt^2
-    particle.acceleration *= Tick::delta * Tick::delta;
+    particle.acceleration *= Tick::fixed_delta * Tick::fixed_delta;
 
     // x(t + Δt) = 2 * x(t) - x(t - Δt) ...
     particle.current_position += particle.current_position - particle.previous_position;
@@ -250,12 +241,10 @@ void Physics::apply_sphere_container(Particle &particle, const gla::vec3 &sphere
     gla::vec3 delta = particle.current_position - sphere_center;
 
     float distance = delta.length();
-    float difference = sphere_radius - particle.radius;
+    float radii_difference = sphere_radius - particle.radius;
 
-    if (distance > difference)
+    if (distance > radii_difference)
     {
-        gla::vec3 direction = delta.normalized() * difference;
-
-        particle.current_position = sphere_center + direction;
+        particle.current_position = sphere_center + delta.normalized() * radii_difference;
     }
 }
