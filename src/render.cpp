@@ -42,8 +42,8 @@ void Render::render()
     meshes.at("particle")->material = materials["depth"];
     meshes.at("constraint")->material = materials["depth"];
 
-//  render_particles();
-//  render_constraints();
+    render_particles();
+    render_constraints();
 
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
@@ -55,13 +55,13 @@ void Render::render()
     meshes.at("particle")->material = materials["lit_color"];
     meshes.at("constraint")->material = materials["lit_color"];
 
-//  render_particles();
-//  render_constraints();
+    render_particles();
+    render_constraints();
 
 //  meshes.at("container")->render(GL_POINTS, false);
     meshes.at("floor")->render(GL_TRIANGLES, true);
 
-    meshes.at("grid")->render(GL_TRIANGLES, false);
+//  meshes.at("grid")->render(GL_TRIANGLES, false);
 
 //  Quad::render();
 }
@@ -72,7 +72,7 @@ void Render::render_particles()
     {
         Particle &particle = Physics::particles[i];
 
-        meshes.at("particle")->position = particle.current_position;
+        meshes.at("particle")->position = gla::lerp(particle.previous_position, particle.current_position, Tick::alpha());
         meshes.at("particle")->scale = static_cast<gla::vec3>(particle.radius) * 2.0F;
 
         meshes.at("particle")->render(GL_TRIANGLES, true);
@@ -85,7 +85,10 @@ void Render::render_constraints()
 
     for (const Constraint &constraint : Physics::constraints)
     {
-        const gla::vec3 delta = constraint.p1->current_position - constraint.p0->current_position;
+        const gla::vec3 p0_position = gla::lerp(constraint.p0->previous_position, constraint.p0->current_position, Tick::alpha());
+        const gla::vec3 p1_position = gla::lerp(constraint.p1->previous_position, constraint.p1->current_position, Tick::alpha());
+
+        const gla::vec3 delta = p1_position - p0_position;
 
         const float distance = delta.length();
 
@@ -94,7 +97,7 @@ void Render::render_constraints()
         const gla::vec3 right = gla::vec3::cross(forward, gla::vec3::up()).normalized();
         const gla::vec3 up = gla::vec3::cross(right, forward).normalized();
 
-        const gla::vec3 position = constraint.p1->current_position + forward * distance * offset;
+        const gla::vec3 position = p0_position + forward * distance * offset;
 
         // extract Euler angles from the rotation matrix
         const gla::vec3 rotation =
@@ -104,7 +107,7 @@ void Render::render_constraints()
             gla::degrees(std::atan2(right.y, up.y))             // calculate the angle of a vector formed by y-components of the right and the up vector relative to the horizon
         };
 
-        const float scale_z = gla::vec3::distance(constraint.p0->current_position, constraint.p1->current_position) * offset;
+        const float scale_z = gla::vec3::distance(p0_position, p1_position) * offset;
 
         meshes.at("constraint")->position = position;
         meshes.at("constraint")->rotation = rotation;

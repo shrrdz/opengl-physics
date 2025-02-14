@@ -23,6 +23,12 @@ public:
         return std::to_string(static_cast<int>(1.0F / delta));
     }
 
+    // used to interpolate between the previous and the current physics state
+    [[nodiscard]] static float alpha()
+    {
+        return unprocessed / fixed_delta;
+    }
+
 private:
     static inline float last_tick;
 };
