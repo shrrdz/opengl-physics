@@ -12,10 +12,15 @@ public:
 
     static void update()
     {
-        float current_tick = static_cast<float>(glfwGetTime());
+        const float current_tick = elapsed();
 
         delta = current_tick - last_tick;
         last_tick = current_tick;
+    }
+
+    [[nodiscard]] static float elapsed()
+    {
+        return static_cast<float>(glfwGetTime());
     }
 
     [[nodiscard]] static std::string FPS()
