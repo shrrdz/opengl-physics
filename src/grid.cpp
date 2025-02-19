@@ -13,7 +13,7 @@ Grid::Grid(std::size_t width, std::size_t height, float spacing)
             (
                 gla::vec3(x * spacing - ((width - 1) * spacing) * 0.5F, 0, y * spacing - ((height - 1) * spacing) * 0.5F),
                 gla::vec3::up(),
-                gla::vec2::zero()
+                gla::vec2(static_cast<float>(x) / static_cast<float>(width - 1), static_cast<float>(y) / static_cast<float>(height - 1))
             );
         }
     }
