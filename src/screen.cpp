@@ -15,15 +15,13 @@ void Screen::initialize()
     const GLFWvidmode *mode = glfwGetVideoMode(glfwGetPrimaryMonitor());
 
     // center the window
-    glfwSetWindowPos(window, (mode->width * 0.5F) - (WIDTH * 0.5F), (mode->height * 0.5F) - (HEIGHT * 0.5F));
+    glfwSetWindowPos(window, (mode->width >> 1) - (WIDTH >> 1), (mode->height >> 1) - (HEIGHT >> 1));
 
     glfwMakeContextCurrent(window);
 
     glfwSwapInterval(VSYNC);
 
     glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
-
-    glfwSetKeyCallback(window, Input::key_callback);
 
     glewInit();
 
@@ -34,7 +32,7 @@ void Screen::initialize()
 
     glfwShowWindow(window);
 
-    glfwSetCursorPos(window, WIDTH / 2, HEIGHT / 2);
+    glfwSetCursorPos(window, WIDTH >> 1, HEIGHT >> 1);
 }
 
 void Screen::clear()
