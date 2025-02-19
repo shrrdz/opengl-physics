@@ -32,7 +32,12 @@ void Render::initialize()
 
 void Render::render()
 {
-    // first render pass
+    render_first_pass();
+    render_second_pass();
+}
+
+void Render::render_first_pass()
+{
     glViewport(0, 0, Shadow::shadow_width, Shadow::shadow_height);
 
     glBindFramebuffer(GL_FRAMEBUFFER, Shadow::fbo);
@@ -46,8 +51,10 @@ void Render::render()
     render_constraints();
 
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
+}
 
-    // second render pass
+void Render::render_second_pass()
+{
     glViewport(0, 0, WIDTH, HEIGHT);
 
     Light::englighten();
