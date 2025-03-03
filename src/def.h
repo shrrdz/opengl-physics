@@ -56,11 +56,39 @@ struct Particle
     float radius = 0.5F;
 
     bool fixed = false;
+
+    Particle() = default;
+
+    Particle(const gla::vec3 &position, float radius, bool fixed)
+    {
+        current_position = position;
+        previous_position = current_position;
+
+        this->radius = radius;
+
+        this->fixed = fixed;
+    }
 };
 
 struct Constraint
 {
     Particle *p0, *p1;
 
-    float rest_length = 3.0F;
+    float rest_length;
+
+    Constraint(Particle *p0, Particle *p1)
+    {
+        this->p0 = p0;
+        this->p1 = p1;
+
+        rest_length = gla::vec3::distance(p0->current_position, p1->current_position);
+    }
+
+    Constraint(Particle *p0, Particle *p1, float span)
+    {
+        this->p0 = p0;
+        this->p1 = p1;
+
+        this->rest_length = span;
+    }
 };

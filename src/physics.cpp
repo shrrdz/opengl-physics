@@ -94,7 +94,7 @@ void Physics::add_solid()
 
     for (const gla::vec3 &vertex : T::vertices)
     {
-        particles.emplace_back({ vertex });
+        particles.emplace_back({ vertex, 0.5F, false });
     }
 
     for (const std::pair<unsigned int, unsigned int> &edge : T::edges)
