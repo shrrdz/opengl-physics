@@ -75,10 +75,8 @@ void Render::render_second_pass()
 
 void Render::render_particles()
 {
-    for (auto i{0uz}; i < Physics::active; i++)
+    for (const auto &particle : Physics::particles)
     {
-        Particle &particle = Physics::particles[i];
-
         meshes.at("particle")->position = gla::lerp(particle.previous_position, particle.current_position, Tick::alpha());
         meshes.at("particle")->scale = static_cast<gla::vec3>(particle.radius) * 2.0F;
 
@@ -90,7 +88,7 @@ void Render::render_constraints()
 {
     const float offset = 0.5F;
 
-    for (const Constraint &constraint : Physics::constraints)
+    for (const auto &constraint : Physics::constraints)
     {
         const gla::vec3 p0_position = gla::lerp(constraint.p0->previous_position, constraint.p0->current_position, Tick::alpha());
         const gla::vec3 p1_position = gla::lerp(constraint.p1->previous_position, constraint.p1->current_position, Tick::alpha());

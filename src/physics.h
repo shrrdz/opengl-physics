@@ -5,10 +5,6 @@
 class Physics
 {
 public:
-    static inline bool delayed;
-
-    static inline std::size_t capacity, count, active;
-
     static inline float container_radius;
 
     static inline gla::vec3 container_position, container_scale;
@@ -20,6 +16,8 @@ public:
     static void update();
 
 private:
+    static inline std::size_t capacity;
+
     static void add_burst(std::size_t batch_size);
 
     template <typename T>

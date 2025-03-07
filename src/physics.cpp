@@ -8,53 +8,40 @@ void Physics::initialize()
     container_position = gla::vec3::zero();
     container_scale = gla::vec3(16, 16, 16);
 
-    capacity = Platonic::Octahedron::vertices.size();
+    capacity = 1500;
 
     // pre-allocate the requested capacity to avoid
     // possible reallocation and copying of the elements to a different memory block
     particles.reserve(capacity);
 
-    add_solid<Platonic::Octahedron>();
-
-    active = delayed ? 0 : particles.size();
+    add_burst(1000);
+//  add_solid<Platonic::Octahedron>();
 }
 
 void Physics::update()
 {
-    if (active < particles.size())
+    for (auto &particle : particles)
     {
-        // instantiate a particle
-        // with two physics updates in-between each instantiation
-        if (count % 2 == 0)
-        {
-            active++;
-        }
-
-        count++;
+        apply_gravity(particle);
+        integrate(particle);
     }
 
-    for (auto i{0uz}; i < active; i++)
-    {
-        apply_gravity(particles[i]);
-        integrate(particles[i]);
-    }
-
-    for (const Constraint &constraint : constraints)
+    for (const auto &constraint : constraints)
     {
         solve_constraint(constraint);
     }
 
-    for (auto i{0uz}; i < active; i++)
+    for (auto &particle : particles)
     {
-        for (auto j{i + 1uz}; j < active; j++)
+        for (auto &other_particle : particles)
         {
-            process_collision(particles[i], particles[j]);
+            process_collision(particle, other_particle);
         }
     }
 
-    for (auto i{0uz}; i < active; i++)
+    for (auto &particle : particles)
     {
-        apply_sphere_container(particles[i], container_position, container_radius);
+        apply_sphere_container(particle, container_position, container_radius);
     }
 }
 
@@ -70,11 +57,7 @@ void Physics::add_burst(std::size_t batch_size)
 
     for (auto i{0uz}; i < actual_batch_size; i++)
     {
-        Particle &particle = particles[i + offset];
-
-        particle.current_position = gla::vec3(gla::random(-1.0F, 1.0F), gla::random(-1.0F, 1.0F), gla::random(-1.0F, 1.0F));
-        particle.previous_position = particle.current_position;
-        particle.acceleration = gla::vec3::zero();
+        particles[i + offset] = Particle(gla::vec3(gla::random(-4.0F, 4.0F), gla::random(-4.0F, 4.0F), gla::random(-4.0F, 4.0F)), 0.5F, false);
     }
 }
 
@@ -94,12 +77,12 @@ void Physics::add_solid()
 
     for (const gla::vec3 &vertex : T::vertices)
     {
-        particles.emplace_back({ vertex, 0.5F, false });
+        particles.emplace_back(Particle(vertex, 0.5F, false));
     }
 
     for (const std::pair<unsigned int, unsigned int> &edge : T::edges)
     {
-        constraints.emplace_back({ &particles[edge.first + offset], &particles[edge.second + offset] });
+        constraints.emplace_back(Constraint(&particles[edge.first + offset], &particles[edge.second + offset], T::edge_length));
     }
 }
 
