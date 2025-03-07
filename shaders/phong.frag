@@ -120,7 +120,7 @@ void apply_fog()
 {
     // linear fog
     const float fog_start = 10.0;
-    const float fog_end = 50.0;
+    const float fog_end = 75.0;
 
     const vec4 sky_color = vec4(0.1, 0.1, 0.1, 1.0);
 

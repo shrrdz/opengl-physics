@@ -26,7 +26,7 @@ void Render::initialize()
     meshes.emplace("particle", std::make_unique<Mesh>(Mesh(Model("sphere.obj").vertices, materials.at("lit_color"))));
     meshes.emplace("constraint", std::make_unique<Mesh>(Mesh(Model("cylinder.obj").vertices, materials.at("lit_color"))));
     meshes.emplace("container", std::make_unique<Mesh>(Mesh(Model("cube.obj").vertices, materials.at("unlit_color"), Physics::container_position, gla::vec3(0, 0, 0), Physics::container_scale)));
-    meshes.emplace("floor", std::make_unique<Mesh>(Mesh(Model("plane.obj").vertices, materials.at("lit_texture"), gla::vec3(0, -8, 0), gla::vec3(0, 0, 0), gla::vec3(80, 80, 80))));
+    meshes.emplace("floor", std::make_unique<Mesh>(Mesh(Model("plane.obj").vertices, materials.at("lit_texture"), gla::vec3(0, -8, 0), gla::vec3(0, 0, 0), gla::vec3(100, 100, 100))));
     meshes.emplace("grid", std::make_unique<Mesh>(Mesh(Grid(40, 40, 0.35F), materials.at("unlit_color"), gla::vec3(0, -3.5F, 0), gla::vec3(0, 0, 0), gla::vec3(1, 1, 1))));
 }
 
