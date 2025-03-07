@@ -3,10 +3,8 @@
 
 void Physics::initialize()
 {
-    container_radius = 8;
-
     container_position = gla::vec3::zero();
-    container_scale = gla::vec3(16, 16, 16);
+    container_scale = gla::vec3(20, 16, 20);
 
     capacity = 1500;
 
@@ -41,7 +39,7 @@ void Physics::update()
 
     for (auto &particle : particles)
     {
-        apply_sphere_container(particle, container_position, container_radius);
+        apply_cube_container(particle, container_position, container_scale);
     }
 }
 

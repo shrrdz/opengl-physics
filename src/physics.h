@@ -5,8 +5,6 @@
 class Physics
 {
 public:
-    static inline float container_radius;
-
     static inline gla::vec3 container_position, container_scale;
 
     static inline std::vector<Particle> particles;

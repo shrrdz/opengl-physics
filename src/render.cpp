@@ -25,7 +25,7 @@ void Render::initialize()
 
     meshes.emplace("particle", std::make_unique<Mesh>(Mesh(Model("sphere.obj").vertices, materials.at("lit_color"))));
     meshes.emplace("constraint", std::make_unique<Mesh>(Mesh(Model("cylinder.obj").vertices, materials.at("lit_color"))));
-    meshes.emplace("container", std::make_unique<Mesh>(Mesh(Model("sphere.obj").vertices, materials.at("unlit_color"), Physics::container_position, gla::vec3(0, 0, 0), gla::vec3(Physics::container_radius) * 2.0F)));
+    meshes.emplace("container", std::make_unique<Mesh>(Mesh(Model("cube.obj").vertices, materials.at("unlit_color"), Physics::container_position, gla::vec3(0, 0, 0), Physics::container_scale)));
     meshes.emplace("floor", std::make_unique<Mesh>(Mesh(Model("plane.obj").vertices, materials.at("lit_texture"), gla::vec3(0, -8, 0), gla::vec3(0, 0, 0), gla::vec3(80, 80, 80))));
     meshes.emplace("grid", std::make_unique<Mesh>(Mesh(Grid(40, 40, 0.35F), materials.at("unlit_color"), gla::vec3(0, -3.5F, 0), gla::vec3(0, 0, 0), gla::vec3(1, 1, 1))));
 }
@@ -65,7 +65,7 @@ void Render::render_second_pass()
     render_particles();
     render_constraints();
 
-//  meshes.at("container")->render(GL_POINTS, false);
+//  meshes.at("container")->render(GL_TRIANGLES, false);
     meshes.at("floor")->render(GL_TRIANGLES, true);
 
 //  meshes.at("grid")->render(GL_TRIANGLES, false);
