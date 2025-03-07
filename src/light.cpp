@@ -26,7 +26,7 @@ void Light::create_directional(const gla::vec3 &direction, const gla::vec3 &colo
 
 gla::mat4x4 Light::view()
 {
-    return gla::view(gla::vec3(8, 8, 8), gla::vec3(0, 0, 0), gla::vec3::up());
+    return gla::view(gla::vec3(10, 10, 10), gla::vec3(0, 0, 0), gla::vec3::up());
 }
 
 gla::mat4x4 Light::projection()
