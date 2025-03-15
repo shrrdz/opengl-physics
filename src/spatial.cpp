@@ -14,7 +14,7 @@ gla::ivec3 Spatial::discretized_coordinates(const gla::vec3 &position)
     return gla::ivec3(static_cast<int>(std::floor(position.x / cell_size)), static_cast<int>(std::floor(position.y / cell_size)), static_cast<int>(std::floor(position.z / cell_size)));
 }
 
-void Spatial::initialize(std::size_t cell_size, std::size_t size)
+void Spatial::initialize(float cell_size, std::size_t size)
 {
     Spatial::cell_size = cell_size;
     Spatial::hash_map_size = size;
