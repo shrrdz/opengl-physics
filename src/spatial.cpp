@@ -1,5 +1,23 @@
 #include "spatial.h"
 
+std::array<gla::ivec3, 27> Spatial::offsets =
+{{
+    // front layer
+    { -1,  0, -1 }, { 0,  0, -1 }, { 1,  0, -1 },
+    { -1,  1, -1 }, { 0,  1, -1 }, { 1,  1, -1 },
+    { -1, -1, -1 }, { 0, -1, -1 }, { 1, -1, -1 },
+
+    // center layer
+    { -1,  0,  0 }, { 0,  0,  0 }, { 1,  0,  0 },
+    { -1,  1,  0 }, { 0,  1,  0 }, { 1,  1,  0 },
+    { -1, -1,  0 }, { 0, -1,  0 }, { 1, -1,  0 },
+
+    // back layer
+    { -1,  0,  1 }, { 0,  0,  1 }, { 1,  0,  1 },
+    { -1,  1,  1 }, { 0,  1,  1 }, { 1,  1,  1 },
+    { -1, -1,  1 }, { 0, -1,  1 }, { 1, -1,  1 },
+}};
+
 int Spatial::hash(const gla::ivec3 &grid_coordinates)
 {
     // large prime numbers are used here to reduce the possibility of clustering of the coordinate values
@@ -40,24 +58,14 @@ void Spatial::query(const gla::vec3 &coordinates)
 
     const gla::ivec3 grid_coordinates = discretized_coordinates(coordinates);
 
-    const int range = 1;
-
-    for (int x = -range; x <= range; x++)
+    for (const gla::ivec3 &offset : offsets)
     {
-        for (int y = -range; y <= range; y++)
+        const int key = hash(grid_coordinates + offset);
+
+        if (auto iterator = hash_map.find(key); iterator != hash_map.end())
         {
-            for (int z = -range; z <= range; z++)
-            {
-                const gla::ivec3 offset = gla::ivec3(x, y, z);
-
-                const int key = hash(grid_coordinates + offset);
-
-                if (auto iterator = hash_map.find(key); iterator != hash_map.end())
-                {
-                    // if the hash exists, add the particles contained in that cell as neighbors
-                    queried_neighbors.insert(queried_neighbors.end(), iterator->second.begin(), iterator->second.end());
-                }
-            }
+            // if the hash exists, add the particles contained in that cell as neighbors
+            queried_neighbors.insert(queried_neighbors.end(), iterator->second.begin(), iterator->second.end());
         }
     }
 }

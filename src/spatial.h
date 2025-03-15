@@ -18,6 +18,8 @@ private:
 
     static inline std::unordered_map<int, std::vector<Particle *>> hash_map;
 
+    static std::array<gla::ivec3, 27> offsets;
+
     [[nodiscard]] static int hash(const gla::ivec3 &grid_coordinates);
 
     [[nodiscard]] static gla::ivec3 discretized_coordinates(const gla::vec3 &position);
