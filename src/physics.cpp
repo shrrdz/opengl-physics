@@ -1,4 +1,5 @@
 #include "physics.h"
+#include "spatial.h"
 #include "platonic.h"
 
 void Physics::initialize()
@@ -6,14 +7,16 @@ void Physics::initialize()
     container_position = gla::vec3::zero();
     container_scale = gla::vec3(20, 16, 20);
 
-    capacity = 1500;
+    capacity = 3000;
 
     // pre-allocate the requested capacity to avoid
     // possible reallocation and copying of the elements to a different memory block
     particles.reserve(capacity);
 
-    add_burst(1000);
+    add_burst(3000);
 //  add_solid<Platonic::Octahedron>();
+
+    Spatial::initialize(1.0F, capacity);
 }
 
 void Physics::update()
@@ -29,11 +32,15 @@ void Physics::update()
         solve_constraint(constraint);
     }
 
+    Spatial::create(particles);
+
     for (auto &particle : particles)
     {
-        for (auto &other_particle : particles)
+        Spatial::query(particle.current_position);
+
+        for (const auto &neighboring_particle : Spatial::queried_neighbors)
         {
-            process_collision(particle, other_particle);
+            process_collision(particle, *neighboring_particle);
         }
     }
 
@@ -155,7 +162,7 @@ void Physics::process_collision(Particle &p0, Particle &p1)
     const float tolerance = p0.radius + p1.radius;
     const float squared_distance = delta.squared_length();
 
-    if (squared_distance > tolerance * tolerance)
+    if (squared_distance > tolerance * tolerance || squared_distance <= 0.0F)
     {
         return;
     }
