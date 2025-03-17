@@ -1,6 +1,4 @@
 #include "mesh.h"
-#include "light.h"
-#include "observer.h"
 
 Mesh::Mesh(const std::vector<Vertex> &vertices, std::shared_ptr<Material> material)
 {

@@ -50,19 +50,31 @@ void Bounds::bind()
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
 }
 
-void Bounds::render()
+void Bounds::render(Type type)
 {
     if (mesh_vertices.empty())
     {
         return;
     }
 
-    calculate();
+    gla::mat4x4 model_matrix;
+
+    switch (type)
+    {
+        case Type::AABB:
+            calculate_axis_aligned();
+            model_matrix = model;
+        break;
+
+        case Type::OBB:
+            calculate_oriented();
+            model_matrix = mesh_model() * model;
+        break;
+    }
 
     shader->use();
 
-    shader->set("model", model);
-
+    shader->set("model", model_matrix);
     shader->set("view", Observer::view.view());
     shader->set("projection", Observer::view.projection());
 
@@ -78,7 +90,7 @@ void Bounds::render()
     glBindVertexArray(0);
 }
 
-void Bounds::calculate()
+void Bounds::calculate_axis_aligned()
 {
     const auto [min, max] = local_bounds();
 
@@ -105,6 +117,13 @@ void Bounds::calculate()
     }
 
     model = gla::translate(gla::mat4x4::identity(), center(min_world, max_world)) * gla::scale(gla::mat4x4::identity(), size(min_world, max_world));
+}
+
+void Bounds::calculate_oriented()
+{
+    const auto [min, max] = local_bounds();
+
+    model = gla::translate(gla::mat4x4::identity(), center(min, max)) * gla::scale(gla::mat4x4::identity(), size(min, max));
 }
 
 std::pair<gla::vec3, gla::vec3> Bounds::local_bounds() const
