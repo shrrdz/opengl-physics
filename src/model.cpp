@@ -1,13 +1,13 @@
 #include "model.h"
 
 // note: all faces must be triangulated beforehand
-Model::Model(const std::string &path)
+Model::Model(const std::filesystem::path &path)
 {
-    std::ifstream stream("assets/" + path);
+    std::ifstream stream(std::filesystem::path("assets") / path);
 
     if (!stream)
     {
-        std::cout << "error: failed to load .obj file '" << path << "'" << std::endl;
+        std::cout << "error: failed to load .obj file '" << path.string() << "'" << std::endl;
 
         return;
     }

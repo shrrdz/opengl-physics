@@ -5,7 +5,7 @@
 class Model
 {
 public:
-    Model(const std::string &path);
+    Model(const std::filesystem::path &path);
 
     std::vector<Vertex> vertices;
 
