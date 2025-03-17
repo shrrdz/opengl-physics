@@ -7,9 +7,9 @@
 
 void Render::initialize()
 {
-    shaders.emplace("phong", std::make_shared<Shader>(Shader("phong")));
-    shaders.emplace("quad", std::make_shared<Shader>(Shader("quad")));
-    shaders.emplace("depth", std::make_shared<Shader>(Shader("depth")));
+    shaders.emplace("phong", std::make_shared<Shader>("phong.vert", "phong.frag"));
+    shaders.emplace("quad", std::make_shared<Shader>("quad.vert", "quad.frag"));
+    shaders.emplace("depth", std::make_shared<Shader>("depth.vert", "depth.frag"));
 
     Quad::initialize();
     Shadow::initialize();
@@ -18,16 +18,16 @@ void Render::initialize()
     Light::shader = shaders.at("phong");
     Bounds::shader = shaders.at("phong");
 
-    materials.emplace("depth", std::make_shared<Material>(Material(shaders.at("depth"))));
-    materials.emplace("lit_color", std::make_shared<Material>(Material(COLOR_BASE, false, false, shaders.at("phong"))));
-    materials.emplace("unlit_color", std::make_shared<Material>(Material(COLOR_WHITE, false, true, shaders.at("phong"))));
-    materials.emplace("lit_texture", std::make_shared<Material>(Material(COLOR_WHITE, true, false, shaders.at("phong"))));
+    materials.emplace("depth", std::make_shared<Material>(shaders.at("depth")));
+    materials.emplace("lit_color", std::make_shared<Material>(COLOR_BASE, false, false, shaders.at("phong")));
+    materials.emplace("unlit_color", std::make_shared<Material>(COLOR_WHITE, false, true, shaders.at("phong")));
+    materials.emplace("lit_texture", std::make_shared<Material>(COLOR_WHITE, true, false, shaders.at("phong")));
 
-    meshes.emplace("particle", std::make_unique<Mesh>(Mesh(Model("sphere.obj").vertices, materials.at("lit_color"))));
-    meshes.emplace("constraint", std::make_unique<Mesh>(Mesh(Model("cylinder.obj").vertices, materials.at("lit_color"))));
-    meshes.emplace("container", std::make_unique<Mesh>(Mesh(Model("cube.obj").vertices, materials.at("unlit_color"), Physics::container_position, gla::vec3(0, 0, 0), Physics::container_scale)));
-    meshes.emplace("floor", std::make_unique<Mesh>(Mesh(Model("plane.obj").vertices, materials.at("lit_texture"), gla::vec3(0, -8, 0), gla::vec3(0, 0, 0), gla::vec3(100, 100, 100))));
-    meshes.emplace("grid", std::make_unique<Mesh>(Mesh(Grid(40, 40, 0.35F), materials.at("unlit_color"), gla::vec3(0, -3.5F, 0), gla::vec3(0, 0, 0), gla::vec3(1, 1, 1))));
+    meshes.emplace("particle", std::make_unique<Mesh>(Model("sphere.obj").vertices, materials.at("lit_color")));
+    meshes.emplace("constraint", std::make_unique<Mesh>(Model("cylinder.obj").vertices, materials.at("lit_color")));
+    meshes.emplace("container", std::make_unique<Mesh>(Model("cube.obj").vertices, materials.at("unlit_color"), Physics::container_position, gla::vec3(0, 0, 0), Physics::container_scale));
+    meshes.emplace("floor", std::make_unique<Mesh>(Model("plane.obj").vertices, materials.at("lit_texture"), gla::vec3(0, -8, 0), gla::vec3(0, 0, 0), gla::vec3(100, 100, 100)));
+    meshes.emplace("grid", std::make_unique<Mesh>(Grid(40, 40, 0.35F), materials.at("unlit_color"), gla::vec3(0, -3.5F, 0), gla::vec3(0, 0, 0), gla::vec3(1, 1, 1)));
 }
 
 void Render::render()

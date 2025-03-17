@@ -5,7 +5,7 @@
 #include "physics.h"
 #include "observer.h"
 
-int main(int argc, char *argv[])
+int main([[maybe_unused]] int argc, [[maybe_unused]] const char *argv[])
 {
     Screen::initialize();
     Physics::initialize();

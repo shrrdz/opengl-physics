@@ -1,6 +1,6 @@
 #include "shader.h"
 
-Shader::Shader(const std::string &path)
+Shader::Shader(const std::filesystem::path &vertex_shader, const std::filesystem::path &fragment_shader)
 {
     std::string vert_code, frag_code;
     std::ifstream vert_file, frag_file;
@@ -11,8 +11,8 @@ Shader::Shader(const std::string &path)
 
     try
     {
-        vert_file.open("shaders/" + path + ".vert");
-        frag_file.open("shaders/" + path + ".frag");
+        vert_file.open(std::filesystem::path("shaders") / vertex_shader);
+        frag_file.open(std::filesystem::path("shaders") / fragment_shader);
 
         // store the contents of both files into string streams
         std::stringstream vert_stream { std::stringstream { } << vert_file.rdbuf() };
@@ -24,9 +24,9 @@ Shader::Shader(const std::string &path)
         vert_code = vert_stream.str();
         frag_code = frag_stream.str();
     }
-    catch (const std::ifstream::failure &error)
+    catch ([[maybe_unused]] const std::ifstream::failure &error)
     {
-        std::cout << "error: failed to load shader file '" << path << (vert_file.fail() ? ".vert" : ".frag") << "'" << std::endl;
+        std::cout << "error: failed to load shader file '" << (vert_file.fail() ? vertex_shader.string() : fragment_shader.string()) << "'" << std::endl;
     }
 
     const char * const vert_shader_code = vert_code.c_str();
@@ -58,47 +58,47 @@ void Shader::use() const
     glUseProgram(id);
 }
 
-void Shader::set(const char *name, const bool value) const
+void Shader::set(std::string_view name, bool value) const
 {
-    glUniform1i(glGetUniformLocation(id, name), static_cast<int>(value));
+    glUniform1i(glGetUniformLocation(id, name.data()), static_cast<int>(value));
 }
 
-void Shader::set(const char *name, const int value) const
+void Shader::set(std::string_view name, int value) const
 {
-    glUniform1i(glGetUniformLocation(id, name), value);
+    glUniform1i(glGetUniformLocation(id, name.data()), value);
 }
 
-void Shader::set(const char *name, const float value) const
+void Shader::set(std::string_view name, float value) const
 {
-    glUniform1f(glGetUniformLocation(id, name), value);
+    glUniform1f(glGetUniformLocation(id, name.data()), value);
 }
 
-void Shader::set(const char *name, const gla::vec2 &vector) const
+void Shader::set(std::string_view name, const gla::vec2 &vector) const
 {
-    glUniform2fv(glGetUniformLocation(id, name), 1, &vector[0]);
+    glUniform2fv(glGetUniformLocation(id, name.data()), 1, &vector[0]);
 }
 
-void Shader::set(const char *name, const gla::vec3 &vector) const
+void Shader::set(std::string_view name, const gla::vec3 &vector) const
 {
-    glUniform3fv(glGetUniformLocation(id, name), 1, &vector[0]);
+    glUniform3fv(glGetUniformLocation(id, name.data()), 1, &vector[0]);
 }
 
-void Shader::set(const char *name, const gla::vec4 &vector) const
+void Shader::set(std::string_view name, const gla::vec4 &vector) const
 {
-    glUniform4fv(glGetUniformLocation(id, name), 1, &vector[0]);
+    glUniform4fv(glGetUniformLocation(id, name.data()), 1, &vector[0]);
 }
 
-void Shader::set(const char *name, const gla::mat2x2 &matrix) const
+void Shader::set(std::string_view name, const gla::mat2x2 &matrix) const
 {
-    glUniformMatrix2fv(glGetUniformLocation(id, name), 1, GL_FALSE, &matrix[0][0]);
+    glUniformMatrix2fv(glGetUniformLocation(id, name.data()), 1, GL_FALSE, &matrix[0][0]);
 }
 
-void Shader::set(const char *name, const gla::mat3x3 &matrix) const
+void Shader::set(std::string_view name, const gla::mat3x3 &matrix) const
 {
-    glUniformMatrix3fv(glGetUniformLocation(id, name), 1, GL_FALSE, &matrix[0][0]);
+    glUniformMatrix3fv(glGetUniformLocation(id, name.data()), 1, GL_FALSE, &matrix[0][0]);
 }
 
-void Shader::set(const char *name, const gla::mat4x4 &matrix) const
+void Shader::set(std::string_view name, const gla::mat4x4 &matrix) const
 {
-    glUniformMatrix4fv(glGetUniformLocation(id, name), 1, GL_FALSE, &matrix[0][0]);
+    glUniformMatrix4fv(glGetUniformLocation(id, name.data()), 1, GL_FALSE, &matrix[0][0]);
 }

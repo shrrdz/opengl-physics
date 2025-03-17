@@ -9,6 +9,7 @@
 #include <sstream>
 #include <iostream>
 #include <functional>
+#include <filesystem>
 #include <unordered_map>
 
 #include <gl/glew.h>
