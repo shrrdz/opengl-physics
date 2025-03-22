@@ -13,8 +13,8 @@ void Physics::initialize()
     // possible reallocation and copying of the elements to a different memory block
     particles.reserve(capacity);
 
-    add_burst(3000);
-//  add_solid<Platonic::Octahedron>();
+//  add_burst(3000);
+    add_solid<Platonic::Icosahedron>();
 
     Spatial::initialize(1.0F, capacity);
 }
