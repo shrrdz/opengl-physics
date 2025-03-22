@@ -62,7 +62,7 @@ void Physics::add_burst(std::size_t batch_size)
 
     for (auto i{0uz}; i < actual_batch_size; i++)
     {
-        particles[i + offset] = Particle(gla::vec3(gla::random(-4.0F, 4.0F), gla::random(-4.0F, 4.0F), gla::random(-4.0F, 4.0F)), 0.5F, false);
+        particles[i + offset] = Particle(gla::vec3(gla::random(-8.0F, 8.0F), gla::random(-4.0F, 4.0F), gla::random(-8.0F, 8.0F)));
     }
 }
 
@@ -82,12 +82,12 @@ void Physics::add_solid()
 
     for (const gla::vec3 &vertex : T::vertices)
     {
-        particles.emplace_back(Particle(vertex, 0.5F, false));
+        particles.emplace_back(Particle(vertex));
     }
 
     for (const std::pair<unsigned int, unsigned int> &edge : T::edges)
     {
-        constraints.emplace_back(Constraint(&particles[edge.first + offset], &particles[edge.second + offset], T::edge_length));
+        constraints.emplace_back(Constraint(&particles[edge.first + offset], &particles[edge.second + offset], T::edge_length, true));
     }
 }
 
