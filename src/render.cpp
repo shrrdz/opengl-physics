@@ -1,8 +1,7 @@
 #include "render.h"
-#include "model.h"
-#include "light.h"
 #include "physics.h"
 #include "shadow.h"
+#include "light.h"
 #include "quad.h"
 
 void Render::initialize()
@@ -23,11 +22,11 @@ void Render::initialize()
     materials.emplace("unlit_color", std::make_shared<Material>(COLOR_WHITE, false, true, shaders.at("phong")));
     materials.emplace("lit_texture", std::make_shared<Material>(COLOR_WHITE, true, false, shaders.at("phong")));
 
-    meshes.emplace("particle", std::make_unique<Mesh>(Model("sphere.obj").vertices, materials.at("lit_color")));
-    meshes.emplace("constraint", std::make_unique<Mesh>(Model("cylinder.obj").vertices, materials.at("lit_color")));
-    meshes.emplace("container", std::make_unique<Mesh>(Model("cube.obj").vertices, materials.at("unlit_color"), Physics::container_position, gla::vec3(0, 0, 0), Physics::container_scale));
-    meshes.emplace("floor", std::make_unique<Mesh>(Model("plane.obj").vertices, materials.at("lit_texture"), gla::vec3(0, -8, 0), gla::vec3(0, 0, 0), gla::vec3(100, 100, 100)));
-    meshes.emplace("grid", std::make_unique<Mesh>(Grid(40, 40, 0.35F), materials.at("unlit_color"), gla::vec3(0, -3.5F, 0), gla::vec3(0, 0, 0), gla::vec3(1, 1, 1)));
+    meshes.emplace("particle", std::make_unique<Mesh>(Model("sphere.obj"), materials.at("lit_color")));
+    meshes.emplace("constraint", std::make_unique<Mesh>(Model("cylinder.obj"), materials.at("lit_color")));
+    meshes.emplace("container", std::make_unique<Mesh>(Model("cube.obj"), materials.at("unlit_color"), Transform(Physics::container_position, gla::vec3(0, 0, 0), Physics::container_scale)));
+    meshes.emplace("floor", std::make_unique<Mesh>(Model("plane.obj"), materials.at("lit_texture"), Transform(gla::vec3(0, -8, 0), gla::vec3(0, 0, 0), gla::vec3(100, 100, 100))));
+    meshes.emplace("grid", std::make_unique<Mesh>(Grid(40, 40, 0.35F), materials.at("unlit_color"), Transform(gla::vec3(0, -3.5F, 0), gla::vec3(0, 0, 0), gla::vec3(1, 1, 1))));
 }
 
 void Render::render()
@@ -82,8 +81,8 @@ void Render::render_particles()
             continue;
         }
 
-        meshes.at("particle")->position = gla::lerp(particle.previous_position, particle.current_position, Tick::alpha());
-        meshes.at("particle")->scale = static_cast<gla::vec3>(particle.radius) * 2.0F;
+        meshes.at("particle")->transform.position = gla::lerp(particle.previous_position, particle.current_position, Tick::alpha());
+        meshes.at("particle")->transform.scale = static_cast<gla::vec3>(particle.radius) * 2.0F;
 
         meshes.at("particle")->render(GL_TRIANGLES, true);
     }
@@ -124,9 +123,7 @@ void Render::render_constraints()
 
         const float scale_z = gla::vec3::distance(p0_position, p1_position) * offset;
 
-        meshes.at("constraint")->position = position;
-        meshes.at("constraint")->rotation = rotation;
-        meshes.at("constraint")->scale = gla::vec3(1, 1, scale_z);
+        meshes.at("constraint")->transform = Transform(position, rotation, gla::vec3(1, 1, scale_z));
 
         meshes.at("constraint")->render(GL_TRIANGLES, true);
     }

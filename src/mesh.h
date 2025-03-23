@@ -2,6 +2,7 @@
 
 #include "def.h"
 #include "grid.h"
+#include "model.h"
 #include "shader.h"
 #include "bounds.h"
 #include "material.h"
@@ -9,20 +10,19 @@
 class Mesh
 {
 public:
-    Mesh(const std::vector<Vertex> &vertices, std::shared_ptr<Material> material);
-    Mesh(const std::vector<Vertex> &vertices, std::shared_ptr<Material> material, const gla::vec3 &position, const gla::vec3 &rotation, const gla::vec3 &scale);
+    Mesh(Model &&model, std::shared_ptr<Material> material, const Transform &transform = Transform());
 
-    Mesh(const std::vector<Vertex> &vertices, const std::vector<unsigned int> &indices, std::shared_ptr<Material> material);
-    Mesh(const std::vector<Vertex> &vertices, const std::vector<unsigned int> &indices, std::shared_ptr<Material> material, const gla::vec3 &position, const gla::vec3 &rotation, const gla::vec3 &scale);
+    Mesh(const Grid &grid, std::shared_ptr<Material> material, const Transform &transform = Transform());
 
-    Mesh(const Grid &grid, std::shared_ptr<Material> material);
-    Mesh(const Grid &grid, std::shared_ptr<Material> material, const gla::vec3 &position, const gla::vec3 &rotation, const gla::vec3 &scale);
+    Mesh(std::span<const Vertex> vertices, std::shared_ptr<Material> material, const Transform &transform = Transform());
+
+    Mesh(std::span<const Vertex> vertices, std::span<const unsigned int> indices, std::shared_ptr<Material> material, const Transform &transform = Transform());
 
     std::unique_ptr<Bounds> bounds;
 
     std::shared_ptr<Material> material;
 
-    gla::vec3 position, rotation, scale;
+    Transform transform;
 
     void render(GLenum mode, bool fill) const;
 

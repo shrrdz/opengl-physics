@@ -48,6 +48,13 @@ struct Vertex
     gla::vec2 uv;
 };
 
+struct Transform
+{
+    gla::vec3 position = gla::vec3::zero();
+    gla::vec3 rotation = gla::vec3::zero();
+    gla::vec3 scale = gla::vec3(1, 1, 1);
+};
+
 struct Particle
 {
     gla::vec3 current_position = gla::vec3::zero();

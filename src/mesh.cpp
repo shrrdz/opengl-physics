@@ -1,82 +1,50 @@
 #include "mesh.h"
 
-Mesh::Mesh(const std::vector<Vertex> &vertices, std::shared_ptr<Material> material)
+Mesh::Mesh(Model &&model, std::shared_ptr<Material> material, const Transform &transform)
 {
-    this->vertices = vertices;
+    this->vertices = std::move(model.vertices);
+
     this->material = std::move(material);
 
-    position = gla::vec3::zero();
-    rotation = gla::vec3::zero();
-    scale = gla::vec3(1, 1, 1);
+    this->transform = transform;
 
     bind();
     bind_bounds();
 }
 
-Mesh::Mesh(const std::vector<Vertex> &vertices, std::shared_ptr<Material> material, const gla::vec3 &position, const gla::vec3 &rotation, const gla::vec3 &scale)
-{
-    this->vertices = vertices;
-    this->material = std::move(material);
-
-    this->position = position;
-    this->rotation = rotation;
-    this->scale = scale;
-
-    bind();
-    bind_bounds();
-}
-
-Mesh::Mesh(const std::vector<Vertex> &vertices, const std::vector<unsigned int> &indices, std::shared_ptr<Material> material)
-{
-    this->vertices = vertices;
-    this->indices = indices;
-    this->material = std::move(material);
-
-    position = gla::vec3::zero();
-    rotation = gla::vec3::zero();
-    scale = gla::vec3(1, 1, 1);
-
-    bind();
-    bind_bounds();
-}
-
-Mesh::Mesh(const std::vector<Vertex> &vertices, const std::vector<unsigned int> &indices, std::shared_ptr<Material> material, const gla::vec3 &position, const gla::vec3 &rotation, const gla::vec3 &scale)
-{
-    this->vertices = vertices;
-    this->indices = indices;
-    this->material = std::move(material);
-
-    this->position = position;
-    this->rotation = rotation;
-    this->scale = scale;
-
-    bind();
-    bind_bounds();
-}
-
-Mesh::Mesh(const Grid &grid, std::shared_ptr<Material> material)
+Mesh::Mesh(const Grid &grid, std::shared_ptr<Material> material, const Transform &transform)
 {
     this->vertices = grid.vertices;
     this->indices = grid.indices;
+
     this->material = std::move(material);
 
-    position = gla::vec3::zero();
-    rotation = gla::vec3::zero();
-    scale = gla::vec3(1, 1, 1);
+    this->transform = transform;
 
     bind();
     bind_bounds();
 }
 
-Mesh::Mesh(const Grid &grid, std::shared_ptr<Material> material, const gla::vec3 &position, const gla::vec3 &rotation, const gla::vec3 &scale)
+Mesh::Mesh(std::span<const Vertex> vertices, std::shared_ptr<Material> material, const Transform &transform)
 {
-    this->vertices = grid.vertices;
-    this->indices = grid.indices;
+    this->vertices.assign(vertices.begin(), vertices.end());
+
     this->material = std::move(material);
 
-    this->position = position;
-    this->rotation = rotation;
-    this->scale = scale;
+    this->transform = transform;
+
+    bind();
+    bind_bounds();
+}
+
+Mesh::Mesh(std::span<const Vertex> vertices, std::span<const unsigned int> indices, std::shared_ptr<Material> material, const Transform &transform)
+{
+    this->vertices.assign(vertices.begin(), vertices.end());
+    this->indices.assign(indices.begin(), indices.end());
+
+    this->material = std::move(material);
+
+    this->transform = transform;
 
     bind();
     bind_bounds();
@@ -152,5 +120,5 @@ void Mesh::render(GLenum mode, bool fill) const
 
 gla::mat4x4 Mesh::model() const
 {
-    return gla::model(position, gla::radians(rotation), scale);
+    return gla::model(transform.position, gla::radians(transform.rotation), transform.scale);
 }
