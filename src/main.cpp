@@ -8,8 +8,8 @@
 int main([[maybe_unused]] int argc, [[maybe_unused]] const char *argv[])
 {
     Screen::initialize();
-    Physics::initialize();
     Render::initialize();
+    Physics::initialize();
 
     while (!glfwWindowShouldClose(Screen::window))
     {
