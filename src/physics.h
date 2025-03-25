@@ -1,11 +1,12 @@
 #pragma once
 
 #include "def.h"
+#include "container.h"
 
 class Physics
 {
 public:
-    static inline gla::vec3 container_position, container_scale;
+    static inline std::unique_ptr<Container> container;
 
     static inline std::vector<Particle> particles;
     static inline std::vector<Constraint> constraints;
@@ -28,7 +29,4 @@ private:
     static void solve_constraint(const Constraint &constraint);
 
     static void process_collision(Particle &p0, Particle &p1);
-
-    static void apply_cube_container(Particle &particle, const gla::vec3 &cube_center, const gla::vec3 &cube_scale);
-    static void apply_sphere_container(Particle &particle, const gla::vec3 &sphere_center, float sphere_radius);
 };

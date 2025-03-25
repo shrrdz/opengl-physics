@@ -4,8 +4,7 @@
 
 void Physics::initialize()
 {
-    container_position = gla::vec3::zero();
-    container_scale = gla::vec3(20, 16, 20);
+    container = std::make_unique<Cube>(gla::vec3(0, 0, 0), gla::vec3(20, 16, 20));
 
     capacity = 3000;
 
@@ -46,7 +45,7 @@ void Physics::update()
 
     for (auto &particle : particles)
     {
-        apply_cube_container(particle, container_position, container_scale);
+        container->apply(particle);
     }
 }
 
@@ -177,62 +176,4 @@ void Physics::process_collision(Particle &p0, Particle &p1)
     if (!p0.fixed) p0.current_position -= correction_vector;
     if (!p1.fixed) p1.current_position += correction_vector;
 
-}
-
-void Physics::apply_cube_container(Particle &particle, const gla::vec3 &cube_center, const gla::vec3 &cube_scale)
-{
-    if (particle.fixed)
-    {
-        return;
-    }
-
-    gla::vec3 half_scale = cube_scale * 0.5F;
-
-    // x-axis check
-    if (particle.current_position.x - particle.radius < cube_center.x - half_scale.x)
-    {
-        particle.current_position.x = cube_center.x - half_scale.x + particle.radius;
-    }
-    else if (particle.current_position.x + particle.radius > cube_center.x + half_scale.x)
-    {
-        particle.current_position.x = cube_center.x + half_scale.x - particle.radius;
-    }
-
-    // y-axis check
-    if (particle.current_position.y - particle.radius < cube_center.y - half_scale.y)
-    {
-        particle.current_position.y = cube_center.y - half_scale.y + particle.radius;
-    }
-    else if (particle.current_position.y + particle.radius > cube_center.y + half_scale.y)
-    {
-        particle.current_position.y = cube_center.y + half_scale.y - particle.radius;
-    }
-
-    // z-axis check
-    if (particle.current_position.z - particle.radius < cube_center.z - half_scale.z)
-    {
-        particle.current_position.z = cube_center.z - half_scale.z + particle.radius;
-    }
-    else if (particle.current_position.z + particle.radius > cube_center.z + half_scale.z)
-    {
-        particle.current_position.z = cube_center.z + half_scale.z - particle.radius;
-    }
-}
-
-void Physics::apply_sphere_container(Particle &particle, const gla::vec3 &sphere_center, float sphere_radius)
-{
-    if (particle.fixed)
-    {
-        return;
-    }
-
-    gla::vec3 delta = particle.current_position - sphere_center;
-
-    float distance = delta.length();
-    float radii_difference = sphere_radius - particle.radius;
-
-    if (distance > radii_difference)
-    {
-        particle.current_position = sphere_center + delta.normalized() * radii_difference;
-    }
 }

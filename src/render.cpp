@@ -24,7 +24,7 @@ void Render::initialize()
 
     meshes.emplace("particle", std::make_unique<Mesh>(Model("sphere.obj"), materials.at("lit_color")));
     meshes.emplace("constraint", std::make_unique<Mesh>(Model("cylinder.obj"), materials.at("lit_color")));
-    meshes.emplace("container", std::make_unique<Mesh>(Model("cube.obj"), materials.at("unlit_color"), Transform(Physics::container_position, gla::vec3(0, 0, 0), Physics::container_scale)));
+    meshes.emplace("container", std::make_unique<Mesh>(Model("cube.obj"), materials.at("unlit_color")));
     meshes.emplace("floor", std::make_unique<Mesh>(Model("plane.obj"), materials.at("lit_texture"), Transform(gla::vec3(0, -8, 0), gla::vec3(0, 0, 0), gla::vec3(100, 100, 100))));
     meshes.emplace("grid", std::make_unique<Mesh>(Grid(40, 40, 0.35F), materials.at("unlit_color"), Transform(gla::vec3(0, -3.5F, 0), gla::vec3(0, 0, 0), gla::vec3(1, 1, 1))));
 }
@@ -43,9 +43,11 @@ void Render::render_first_pass()
 
     glClear(GL_DEPTH_BUFFER_BIT);
 
-    meshes.at("particle")->material = materials["depth"];
-    meshes.at("constraint")->material = materials["depth"];
+    meshes.at("container")->material = materials.at("depth");
+    meshes.at("particle")->material = materials.at("depth");
+    meshes.at("constraint")->material = materials.at("depth");
 
+//  render_container();
     render_particles();
     render_constraints();
 
@@ -58,18 +60,25 @@ void Render::render_second_pass()
 
     Light::englighten();
 
-    meshes.at("particle")->material = materials["lit_color"];
-    meshes.at("constraint")->material = materials["lit_color"];
+    meshes.at("container")->material = materials.at("unlit_color");
+    meshes.at("particle")->material = materials.at("lit_color");
+    meshes.at("constraint")->material = materials.at("lit_color");
 
+//  render_container();
     render_particles();
     render_constraints();
 
-//  meshes.at("container")->render(GL_TRIANGLES, false);
     meshes.at("floor")->render(GL_TRIANGLES, true);
 
-//  meshes.at("grid")->render(GL_TRIANGLES, false);
-
 //  Quad::render();
+}
+
+void Render::render_container()
+{
+    meshes.at("container")->transform.position = Physics::container->position;
+    meshes.at("container")->transform.scale = Physics::container->scale;
+
+    meshes.at("container")->render(GL_TRIANGLES, false);
 }
 
 void Render::render_particles()

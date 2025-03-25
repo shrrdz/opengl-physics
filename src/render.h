@@ -18,6 +18,7 @@ private:
     static void render_first_pass();
     static void render_second_pass();
 
+    static void render_container();
     static void render_particles();
     static void render_constraints();
 };
