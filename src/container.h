@@ -15,7 +15,7 @@ struct Cube : public Container
 {
     Cube(const gla::vec3 &position, const gla::vec3 &scale);
 
-    void apply(Particle &particle) const override;
+    void apply(Particle &particle) const final override;
 };
 
 struct Sphere : public Container
@@ -24,5 +24,5 @@ struct Sphere : public Container
 
     float radius = 1.0F;
 
-    void apply(Particle &particle) const override;
+    void apply(Particle &particle) const final override;
 };
