@@ -60,45 +60,59 @@ void Shader::use() const
 
 void Shader::set(std::string_view name, bool value) const
 {
-    glUniform1i(glGetUniformLocation(id, name.data()), static_cast<int>(value));
+    glUniform1i(get_uniform_location(name), static_cast<int>(value));
 }
 
 void Shader::set(std::string_view name, int value) const
 {
-    glUniform1i(glGetUniformLocation(id, name.data()), value);
+    glUniform1i(get_uniform_location(name), value);
 }
 
 void Shader::set(std::string_view name, float value) const
 {
-    glUniform1f(glGetUniformLocation(id, name.data()), value);
+    glUniform1f(get_uniform_location(name), value);
 }
 
 void Shader::set(std::string_view name, const gla::vec2 &vector) const
 {
-    glUniform2fv(glGetUniformLocation(id, name.data()), 1, &vector[0]);
+    glUniform2fv(get_uniform_location(name), 1, &vector[0]);
 }
 
 void Shader::set(std::string_view name, const gla::vec3 &vector) const
 {
-    glUniform3fv(glGetUniformLocation(id, name.data()), 1, &vector[0]);
+    glUniform3fv(get_uniform_location(name), 1, &vector[0]);
 }
 
 void Shader::set(std::string_view name, const gla::vec4 &vector) const
 {
-    glUniform4fv(glGetUniformLocation(id, name.data()), 1, &vector[0]);
+    glUniform4fv(get_uniform_location(name), 1, &vector[0]);
 }
 
 void Shader::set(std::string_view name, const gla::mat2x2 &matrix) const
 {
-    glUniformMatrix2fv(glGetUniformLocation(id, name.data()), 1, GL_FALSE, &matrix[0][0]);
+    glUniformMatrix2fv(get_uniform_location(name), 1, GL_FALSE, &matrix[0][0]);
 }
 
 void Shader::set(std::string_view name, const gla::mat3x3 &matrix) const
 {
-    glUniformMatrix3fv(glGetUniformLocation(id, name.data()), 1, GL_FALSE, &matrix[0][0]);
+    glUniformMatrix3fv(get_uniform_location(name), 1, GL_FALSE, &matrix[0][0]);
 }
 
 void Shader::set(std::string_view name, const gla::mat4x4 &matrix) const
 {
-    glUniformMatrix4fv(glGetUniformLocation(id, name.data()), 1, GL_FALSE, &matrix[0][0]);
+    glUniformMatrix4fv(get_uniform_location(name), 1, GL_FALSE, &matrix[0][0]);
+}
+
+int Shader::get_uniform_location(std::string_view name) const
+{
+    // a negative one has been chosen due to it being a sentinel value
+    // for non-valid uniforms (avoid overwriting existing ones when inserting)
+    const int placeholder = -1;
+
+    // if the key exists, return false,
+    // if the key doesn't exist, insert it with a placeholder value and return true
+    const auto [iterator, inserted] = uniforms.try_emplace(name.data(), placeholder);
+
+    // if the key was just inserted, set it's location, otherwise just return it
+    return inserted ? iterator->second = glGetUniformLocation(id, name.data()) : iterator->second;
 }

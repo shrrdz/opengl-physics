@@ -23,4 +23,8 @@ public:
 
 private:
     unsigned int id;
+
+    mutable std::unordered_map<std::string, int> uniforms;
+
+    [[nodiscard]] int get_uniform_location(std::string_view name) const;
 };
