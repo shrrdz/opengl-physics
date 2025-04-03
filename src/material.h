@@ -7,7 +7,7 @@ class Material
 {
 public:
     Material(std::shared_ptr<Shader> shader);
-    Material(const gla::vec3 &color, bool textured, bool fullbright, std::shared_ptr<Shader> shader);
+    Material(const gla::vec3 &color, bool fog, bool textured, bool fullbright, std::shared_ptr<Shader> shader);
 
     void apply(const gla::mat4x4 &model) const;
 
@@ -16,5 +16,5 @@ private:
 
     gla::vec3 color;
 
-    bool textured, fullbright;
+    bool fog, textured, fullbright;
 };

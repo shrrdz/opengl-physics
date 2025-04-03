@@ -7,10 +7,11 @@ Material::Material(std::shared_ptr<Shader> shader)
     this->shader = std::move(shader);
 }
 
-Material::Material(const gla::vec3 &color, bool textured, bool fullbright, std::shared_ptr<Shader> shader)
+Material::Material(const gla::vec3 &color, bool fog, bool textured, bool fullbright, std::shared_ptr<Shader> shader)
 {
     this->color = color;
 
+    this->fog = fog;
     this->textured = textured;
     this->fullbright = fullbright;
 
@@ -30,6 +31,7 @@ void Material::apply(const gla::mat4x4 &model) const
 
     shader->set("color", color);
 
+    shader->set("fog", fog);
     shader->set("textured", textured);
     shader->set("fullbright", fullbright);
 }

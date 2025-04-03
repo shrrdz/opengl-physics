@@ -18,9 +18,9 @@ void Render::initialize()
     Bounds::shader = shaders.at("phong");
 
     materials.emplace("depth", std::make_shared<Material>(shaders.at("depth")));
-    materials.emplace("lit_color", std::make_shared<Material>(COLOR_BASE, false, false, shaders.at("phong")));
-    materials.emplace("unlit_color", std::make_shared<Material>(COLOR_WHITE, false, true, shaders.at("phong")));
-    materials.emplace("lit_texture", std::make_shared<Material>(COLOR_WHITE, true, false, shaders.at("phong")));
+    materials.emplace("lit_color", std::make_shared<Material>(COLOR_BASE, true, false, false, shaders.at("phong")));
+    materials.emplace("unlit_color", std::make_shared<Material>(COLOR_WHITE, true, false, true, shaders.at("phong")));
+    materials.emplace("lit_texture", std::make_shared<Material>(COLOR_WHITE, true, true, false, shaders.at("phong")));
 
     meshes.emplace("particle", std::make_unique<Mesh>(Model("sphere.obj"), materials.at("lit_color")));
     meshes.emplace("constraint", std::make_unique<Mesh>(Model("cylinder.obj"), materials.at("lit_color")));

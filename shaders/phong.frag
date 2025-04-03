@@ -26,6 +26,7 @@ uniform Directional directional;
 uniform vec3 color;
 uniform vec3 view_position;
 
+uniform bool fog;
 uniform bool textured;
 uniform bool fullbright;
 
@@ -141,5 +142,8 @@ void main()
 
     frag_color = vec4(total, 1.0);
 
-    apply_fog();
+    if (fog)
+    {
+        apply_fog();
+    }
 }
