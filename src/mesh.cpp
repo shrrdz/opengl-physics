@@ -88,9 +88,9 @@ void Mesh::bind_bounds()
     bounds->bind();
 }
 
-void Mesh::render(GLenum mode, bool fill) const
+void Mesh::render(GLenum mode, bool fill, bool depth_pass) const
 {
-    material->apply(model());
+    material->apply(model(), depth_pass);
 
     glBindVertexArray(vao);
 

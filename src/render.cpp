@@ -17,7 +17,6 @@ void Render::initialize()
     Light::shader = shaders.at("phong");
     Bounds::shader = shaders.at("phong");
 
-    materials.emplace("depth", std::make_shared<Material>(shaders.at("depth")));
     materials.emplace("lit_color", std::make_shared<Material>(COLOR_BASE, true, false, false, shaders.at("phong")));
     materials.emplace("unlit_color", std::make_shared<Material>(COLOR_WHITE, true, false, true, shaders.at("phong")));
     materials.emplace("lit_texture", std::make_shared<Material>(COLOR_WHITE, true, true, false, shaders.at("phong")));
@@ -43,13 +42,9 @@ void Render::render_first_pass()
 
     glClear(GL_DEPTH_BUFFER_BIT);
 
-    meshes.at("container")->material = materials.at("depth");
-    meshes.at("particle")->material = materials.at("depth");
-    meshes.at("constraint")->material = materials.at("depth");
-
-//  render_container();
-    render_particles();
-    render_constraints();
+//  render_container(true);
+    render_particles(true);
+    render_constraints(true);
 
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
@@ -60,28 +55,24 @@ void Render::render_second_pass()
 
     Light::englighten();
 
-    meshes.at("container")->material = materials.at("unlit_color");
-    meshes.at("particle")->material = materials.at("lit_color");
-    meshes.at("constraint")->material = materials.at("lit_color");
+//  render_container(false);
+    render_particles(false);
+    render_constraints(false);
 
-//  render_container();
-    render_particles();
-    render_constraints();
-
-    meshes.at("floor")->render(GL_TRIANGLES, true);
+    meshes.at("floor")->render(GL_TRIANGLES, true, false);
 
 //  Quad::render();
 }
 
-void Render::render_container()
+void Render::render_container(bool depth_pass)
 {
     meshes.at("container")->transform.position = Physics::container->position;
     meshes.at("container")->transform.scale = Physics::container->scale;
 
-    meshes.at("container")->render(GL_TRIANGLES, false);
+    meshes.at("container")->render(GL_TRIANGLES, false, depth_pass);
 }
 
-void Render::render_particles()
+void Render::render_particles(bool depth_pass)
 {
     for (const auto &particle : Physics::particles)
     {
@@ -93,11 +84,11 @@ void Render::render_particles()
         meshes.at("particle")->transform.position = gla::lerp(particle.previous_position, particle.current_position, Tick::alpha());
         meshes.at("particle")->transform.scale = static_cast<gla::vec3>(particle.radius) * 2.0F;
 
-        meshes.at("particle")->render(GL_TRIANGLES, true);
+        meshes.at("particle")->render(GL_TRIANGLES, true, depth_pass);
     }
 }
 
-void Render::render_constraints()
+void Render::render_constraints(bool depth_pass)
 {
     const float offset = 0.5F;
 
@@ -134,6 +125,6 @@ void Render::render_constraints()
 
         meshes.at("constraint")->transform = Transform(position, rotation, gla::vec3(1, 1, scale_z));
 
-        meshes.at("constraint")->render(GL_TRIANGLES, true);
+        meshes.at("constraint")->render(GL_TRIANGLES, true, depth_pass);
     }
 }

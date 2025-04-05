@@ -24,7 +24,7 @@ public:
 
     Transform transform;
 
-    void render(GLenum mode, bool fill) const;
+    void render(GLenum mode, bool fill, bool depth_pass) const;
 
 private:
     unsigned int vao, vbo, ebo;
