@@ -1,10 +1,19 @@
 #include "container.h"
 
+Container::Container(const gla::vec3 &position, const gla::vec3 &scale)
+    : position(position)
+    , scale(scale)
+{ }
+
+Container::Container(const gla::vec3 &position, float radius)
+    : position(position)
+    , scale(static_cast<gla::vec3>(radius) * 2.0F)
+    , radius(radius)
+{ }
+
 Cube::Cube(const gla::vec3 &position, const gla::vec3 &scale)
-{
-    this->position = position;
-    this->scale = scale;
-}
+    : Container(position, scale)
+{ }
 
 void Cube::apply(Particle &particle) const
 {
@@ -47,12 +56,8 @@ void Cube::apply(Particle &particle) const
 }
 
 Sphere::Sphere(const gla::vec3 &position, float radius)
-{
-    this->position = position;
-    this->radius = radius;
-
-    this->scale = static_cast<gla::vec3>(radius) * 2.0F;
-}
+    : Container(position, radius)
+{ }
 
 void Sphere::apply(Particle &particle) const
 {

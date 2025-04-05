@@ -23,10 +23,9 @@ std::array<unsigned int, 24> Bounds::indices =
 };
 
 Bounds::Bounds(std::span<const Vertex> mesh_vertices, std::function<gla::mat4x4()> mesh_model)
-{
-    this->mesh_vertices = mesh_vertices;
-    this->mesh_model = mesh_model;
-}
+    : mesh_vertices(mesh_vertices)
+    , mesh_model(mesh_model)
+{ }
 
 void Bounds::bind()
 {

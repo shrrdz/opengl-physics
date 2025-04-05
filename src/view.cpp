@@ -1,10 +1,9 @@
 #include "view.h"
 
 View::View()
+    : position(gla::vec3(0, 5, 25))
+    , rotation(gla::vec3(-15, 0, 0))
 {
-    position = gla::vec3(0, 5, 25);
-    rotation = gla::vec3(-15, 0, 0);
-
     orientate();
 }
 

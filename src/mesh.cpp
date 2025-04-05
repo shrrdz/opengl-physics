@@ -1,51 +1,39 @@
 #include "mesh.h"
 
 Mesh::Mesh(Model &&model, std::shared_ptr<Material> material, const Transform &transform)
+    : material(std::move(material))
+    , transform(transform)
+    , vertices(std::move(model.vertices))
 {
-    this->vertices = std::move(model.vertices);
-
-    this->material = std::move(material);
-
-    this->transform = transform;
-
     bind();
     bind_bounds();
 }
 
 Mesh::Mesh(const Grid &grid, std::shared_ptr<Material> material, const Transform &transform)
+    : material(std::move(material))
+    , transform(transform)
+    , vertices(grid.vertices)
+    , indices(grid.indices)
 {
-    this->vertices = grid.vertices;
-    this->indices = grid.indices;
-
-    this->material = std::move(material);
-
-    this->transform = transform;
-
     bind();
     bind_bounds();
 }
 
 Mesh::Mesh(std::span<const Vertex> vertices, std::shared_ptr<Material> material, const Transform &transform)
+    : material(std::move(material))
+    , transform(transform)
+    , vertices(vertices.begin(), vertices.end())
 {
-    this->vertices.assign(vertices.begin(), vertices.end());
-
-    this->material = std::move(material);
-
-    this->transform = transform;
-
     bind();
     bind_bounds();
 }
 
 Mesh::Mesh(std::span<const Vertex> vertices, std::span<const unsigned int> indices, std::shared_ptr<Material> material, const Transform &transform)
+    : material(std::move(material))
+    , transform(transform)
+    , vertices(vertices.begin(), vertices.end())
+    , indices(indices.begin(), indices.end())
 {
-    this->vertices.assign(vertices.begin(), vertices.end());
-    this->indices.assign(indices.begin(), indices.end());
-
-    this->material = std::move(material);
-
-    this->transform = transform;
-
     bind();
     bind_bounds();
 }

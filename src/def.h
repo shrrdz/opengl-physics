@@ -69,21 +69,17 @@ struct Particle
     Particle() = default;
 
     Particle(const gla::vec3 &position)
-    {
-        this->current_position = position;
-        this->previous_position = position;
-    }
+        : current_position(position)
+        , previous_position(position)
+    { }
 
     Particle(const gla::vec3 &position, float radius, bool fixed, bool visible)
-    {
-        this->current_position = position;
-        this->previous_position = position;
-
-        this->radius = radius;
-
-        this->fixed = fixed;
-        this->visible = visible;
-    }
+        : current_position(position)
+        , previous_position(position)
+        , radius(radius)
+        , fixed(fixed)
+        , visible(visible)
+    { }
 };
 
 struct Constraint
@@ -95,22 +91,16 @@ struct Constraint
     bool visible;
 
     Constraint(Particle *p0, Particle *p1, bool visible)
-    {
-        this->p0 = p0;
-        this->p1 = p1;
-
-        this->rest_length = gla::vec3::distance(p0->current_position, p1->current_position);
-
-        this->visible = visible;
-    }
+        : p0(p0)
+        , p1(p1)
+        , rest_length(gla::vec3::distance(p0->current_position, p1->current_position))
+        , visible(visible)
+    { }
 
     Constraint(Particle *p0, Particle *p1, float rest_length, bool visible)
-    {
-        this->p0 = p0;
-        this->p1 = p1;
-
-        this->rest_length = rest_length;
-
-        this->visible = visible;
-    }
+        : p0(p0)
+        , p1(p1)
+        , rest_length(rest_length)
+        , visible(visible)
+    { }
 };

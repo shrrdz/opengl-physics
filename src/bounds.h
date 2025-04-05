@@ -27,7 +27,7 @@ private:
     gla::mat4x4 model;
 
     std::span<const Vertex> mesh_vertices;
-    std::function<gla::mat4x4()> mesh_model;
+    const std::function<gla::mat4x4()> mesh_model;
 
     void calculate_axis_aligned();
     void calculate_oriented();

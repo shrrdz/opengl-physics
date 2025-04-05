@@ -4,15 +4,12 @@
 #include "light.h"
 
 Material::Material(const gla::vec3 &color, bool fog, bool textured, bool fullbright, std::shared_ptr<Shader> shader)
-{
-    this->color = color;
-
-    this->fog = fog;
-    this->textured = textured;
-    this->fullbright = fullbright;
-
-    this->shader = std::move(shader);
-}
+    : shader(std::move(shader))
+    , color(color)
+    , fog(fog)
+    , textured(textured)
+    , fullbright(fullbright)
+{ }
 
 void Material::apply(const gla::mat4x4 &model, bool depth_pass) const
 {

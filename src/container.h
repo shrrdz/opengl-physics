@@ -5,10 +5,16 @@
 class Container
 {
 public:
+    Container(const gla::vec3 &position, const gla::vec3 &scale);
+    Container(const gla::vec3 &position, float radius);
+
     gla::vec3 position = gla::vec3::zero();
     gla::vec3 scale = gla::vec3(1, 1, 1);
 
     virtual void apply(Particle &particle) const = 0;
+
+protected:
+    float radius = 1.0F;
 };
 
 struct Cube : public Container
@@ -21,8 +27,6 @@ struct Cube : public Container
 struct Sphere : public Container
 {
     Sphere(const gla::vec3 &position, float radius);
-
-    float radius = 1.0F;
 
     void apply(Particle &particle) const final override;
 };
