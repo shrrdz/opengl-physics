@@ -59,11 +59,11 @@ void Sphere::apply(Particle &particle) const
 
     const gla::vec3 delta = particle.current_position - position;
 
-    const float distance = delta.length();
+    const float squared_distance = delta.squared_length();
     const float radii_difference = radius - particle.radius;
 
-    if (distance > radii_difference)
+    if (squared_distance > radii_difference * radii_difference)
     {
-        particle.current_position = position + (delta * radii_difference) / distance;
+        particle.current_position = position + (delta * radii_difference) / std::sqrt(squared_distance);
     }
 }
