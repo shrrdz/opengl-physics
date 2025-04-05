@@ -22,36 +22,27 @@ void Cube::apply(Particle &particle) const
         return;
     }
 
+    // particle's position relative to the cube's center
+    const gla::vec3 local = particle.current_position - position;
+
     const gla::vec3 half_scale = scale * 0.5F;
 
     // x-axis check
-    if (particle.current_position.x - particle.radius < position.x - half_scale.x)
+    if (std::abs(local.x) + particle.radius > half_scale.x)
     {
-        particle.current_position.x = position.x - half_scale.x + particle.radius;
-    }
-    else if (particle.current_position.x + particle.radius > position.x + half_scale.x)
-    {
-        particle.current_position.x = position.x + half_scale.x - particle.radius;
+        particle.current_position.x = position.x + std::copysign(half_scale.x - particle.radius, local.x);
     }
 
     // y-axis check
-    if (particle.current_position.y - particle.radius < position.y - half_scale.y)
+    if (std::abs(local.y) + particle.radius > half_scale.y)
     {
-        particle.current_position.y = position.y - half_scale.y + particle.radius;
-    }
-    else if (particle.current_position.y + particle.radius > position.y + half_scale.y)
-    {
-        particle.current_position.y = position.y + half_scale.y - particle.radius;
+        particle.current_position.y = position.y + std::copysign(half_scale.y - particle.radius, local.y);
     }
 
     // z-axis check
-    if (particle.current_position.z - particle.radius < position.z - half_scale.z)
+    if (std::abs(local.z) + particle.radius > half_scale.z)
     {
-        particle.current_position.z = position.z - half_scale.z + particle.radius;
-    }
-    else if (particle.current_position.z + particle.radius > position.z + half_scale.z)
-    {
-        particle.current_position.z = position.z + half_scale.z - particle.radius;
+        particle.current_position.z = position.z + std::copysign(half_scale.z - particle.radius, local.z);
     }
 }
 
