@@ -10,13 +10,13 @@
 class Mesh
 {
 public:
-    Mesh(Model &&model, std::shared_ptr<Material> material, const Transform &transform = Transform());
+    Mesh(Model &&model, std::shared_ptr<Material> material = Material::missing(), const Transform &transform = Transform());
 
-    Mesh(const Grid &grid, std::shared_ptr<Material> material, const Transform &transform = Transform());
+    Mesh(const Grid &grid, std::shared_ptr<Material> material = Material::missing(), const Transform &transform = Transform());
 
-    Mesh(std::span<const Vertex> vertices, std::shared_ptr<Material> material, const Transform &transform = Transform());
+    Mesh(std::span<const Vertex> vertices, std::shared_ptr<Material> material = Material::missing(), const Transform &transform = Transform());
 
-    Mesh(std::span<const Vertex> vertices, std::span<const unsigned int> indices, std::shared_ptr<Material> material, const Transform &transform = Transform());
+    Mesh(std::span<const Vertex> vertices, std::span<const unsigned int> indices, std::shared_ptr<Material> material = Material::missing(), const Transform &transform = Transform());
 
     std::unique_ptr<Bounds> bounds;
 

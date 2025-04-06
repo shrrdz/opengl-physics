@@ -17,6 +17,7 @@ void Render::initialize()
     Light::shader = shaders.at("phong");
     Bounds::shader = shaders.at("phong");
 
+    materials.emplace("missing", std::make_shared<Material>(COLOR_ERROR, false, false, true, shaders.at("phong")));
     materials.emplace("lit_color", std::make_shared<Material>(COLOR_BASE, true, false, false, shaders.at("phong")));
     materials.emplace("unlit_color", std::make_shared<Material>(COLOR_WHITE, true, false, true, shaders.at("phong")));
     materials.emplace("lit_texture", std::make_shared<Material>(COLOR_WHITE, true, true, false, shaders.at("phong")));

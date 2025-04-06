@@ -39,6 +39,7 @@
 
 #define COLOR_BASE      gla::vec3(0.2F, 0.4F, 0.6F)
 #define COLOR_WHITE     gla::vec3(1.0F, 1.0F, 1.0F)
+#define COLOR_ERROR     gla::vec3(1.0F, 0.0F, 1.0F)
 #define COLOR_BOUNDS    gla::vec3(0.0F, 1.0F, 1.0F)
 
 struct Vertex

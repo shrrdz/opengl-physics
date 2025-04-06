@@ -10,6 +10,8 @@ public:
 
     void apply(const gla::mat4x4 &model, bool depth_pass) const;
 
+    static const std::shared_ptr<Material> &missing();
+
 private:
     std::shared_ptr<Shader> shader;
 

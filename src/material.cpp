@@ -42,3 +42,8 @@ void Material::apply(const gla::mat4x4 &model, bool depth_pass) const
         shader->set("fullbright", fullbright);
     }
 }
+
+const std::shared_ptr<Material> &Material::missing()
+{
+    return Render::materials.at("missing");
+}
