@@ -20,32 +20,32 @@ void Physics::initialize()
 
 void Physics::update()
 {
-    for (auto &particle : particles)
+    for (const auto &particle : particles)
     {
-        apply_gravity(particle);
-        integrate(particle);
+        apply_gravity(*particle);
+        integrate(*particle);
     }
 
     for (const auto &constraint : constraints)
     {
-        solve_constraint(constraint);
+        solve_constraint(*constraint);
     }
 
     Spatial::create(particles);
 
-    for (auto &particle : particles)
+    for (const auto &particle : particles)
     {
-        Spatial::query(particle.current_position);
+        Spatial::query(particle->current_position);
 
         for (const auto &neighboring_particle : Spatial::queried_neighbors)
         {
-            process_collision(particle, *neighboring_particle);
+            process_collision(*particle, *neighboring_particle);
         }
     }
 
-    for (auto &particle : particles)
+    for (const auto &particle : particles)
     {
-        container->apply(particle);
+        container->apply(*particle);
     }
 }
 
@@ -61,7 +61,7 @@ void Physics::add_burst(std::size_t batch_size)
 
     for (auto i{0uz}; i < actual_batch_size; i++)
     {
-        particles[i + offset] = Particle(gla::vec3(gla::random(-8.0F, 8.0F), gla::random(-4.0F, 4.0F), gla::random(-8.0F, 8.0F)));
+        particles[i + offset] = new Particle(gla::vec3(gla::random(-8.0F, 8.0F), gla::random(-4.0F, 4.0F), gla::random(-8.0F, 8.0F)));
     }
 }
 
@@ -81,12 +81,12 @@ void Physics::add_solid()
 
     for (const gla::vec3 &vertex : T::vertices)
     {
-        particles.emplace_back(Particle(vertex));
+        particles.emplace_back(new Particle(vertex));
     }
 
     for (const std::pair<unsigned int, unsigned int> &edge : T::edges)
     {
-        constraints.emplace_back(Constraint(&particles[edge.first + offset], &particles[edge.second + offset], T::edge_length, true));
+        constraints.emplace_back(new Constraint(particles[edge.first + offset], particles[edge.second + offset], T::edge_length, true));
     }
 }
 

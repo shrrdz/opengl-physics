@@ -9,7 +9,7 @@ public:
 
     static void initialize(float cell_size, std::size_t size);
 
-    static void create(std::span<Particle> particles);
+    static void create(std::span<Particle * const> particles);
     static void query(const gla::vec3 &coordinates);
 
 private:

@@ -40,15 +40,15 @@ void Spatial::initialize(float cell_size, std::size_t size)
     hash_map.reserve(hash_map_size);
 }
 
-void Spatial::create(std::span<Particle> particles)
+void Spatial::create(std::span<Particle * const> particles)
 {
     hash_map.clear();
 
-    for (auto &particle : particles)
+    for (const auto &particle : particles)
     {
-        const gla::ivec3 grid_coordinates = discretized_coordinates(particle.current_position);
+        const gla::ivec3 grid_coordinates = discretized_coordinates(particle->current_position);
 
-        hash_map[hash(grid_coordinates)].push_back(&particle);
+        hash_map[hash(grid_coordinates)].push_back(particle);
     }
 }
 

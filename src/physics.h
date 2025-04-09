@@ -8,8 +8,8 @@ class Physics
 public:
     static inline std::unique_ptr<Container> container;
 
-    static inline std::vector<Particle> particles;
-    static inline std::vector<Constraint> constraints;
+    static inline std::vector<Particle *> particles;
+    static inline std::vector<Constraint *> constraints;
 
     static void initialize();
     static void update();
