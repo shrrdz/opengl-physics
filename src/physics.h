@@ -29,4 +29,7 @@ private:
     static void solve_constraint(const Constraint &constraint);
 
     static void process_collision(Particle &p0, Particle &p1);
+
+    static void destroy_particle(Particle *particle);
+    static void destroy_constraint(Constraint *constraint);
 };

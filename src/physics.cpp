@@ -177,3 +177,16 @@ void Physics::process_collision(Particle &p0, Particle &p1)
     if (!p1.fixed) p1.current_position += correction_vector;
 
 }
+
+void Physics::destroy_particle(Particle *particle)
+{
+    std::erase_if(particles, [particle](Particle *p) { return p == particle; });
+
+    // if the given particle is part of a constraint, destroy that constraint too
+    std::erase_if(constraints, [particle](Constraint *c) { return (c->p0 == particle) || (c->p1 == particle); });
+}
+
+void Physics::destroy_constraint(Constraint *constraint)
+{
+    std::erase_if(constraints, [constraint](Constraint *c) { return c == constraint; });
+}
