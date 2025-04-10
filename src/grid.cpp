@@ -1,6 +1,8 @@
 #include "grid.h"
 
 Grid::Grid(std::size_t width, std::size_t height, float spacing)
+    : width(width)
+    , height(height)
 {
     vertices.reserve(width * height);
     indices.reserve(3 * 2 * (width - 1) * (height - 1));
