@@ -24,6 +24,10 @@ public:
 
     Transform transform;
 
+    mutable gla::mat4x4 model_previous;
+
+    [[nodiscard]] gla::mat4x4 model() const;
+
     void render(GLenum mode, bool fill, bool depth_pass) const;
 
 private:
@@ -32,8 +36,8 @@ private:
     std::vector<Vertex> vertices;
     std::vector<unsigned int> indices;
 
-    [[nodiscard]] gla::mat4x4 model() const;
-
     void bind();
     void bind_bounds();
+
+    void initialize();
 };

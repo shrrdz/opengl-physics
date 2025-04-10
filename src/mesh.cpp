@@ -5,8 +5,7 @@ Mesh::Mesh(Model &&model, std::shared_ptr<Material> material, const Transform &t
     , transform(transform)
     , vertices(std::move(model.vertices))
 {
-    bind();
-    bind_bounds();
+    initialize();
 }
 
 Mesh::Mesh(const Grid &grid, std::shared_ptr<Material> material, const Transform &transform)
@@ -15,8 +14,7 @@ Mesh::Mesh(const Grid &grid, std::shared_ptr<Material> material, const Transform
     , vertices(grid.vertices)
     , indices(grid.indices)
 {
-    bind();
-    bind_bounds();
+    initialize();
 }
 
 Mesh::Mesh(std::span<const Vertex> vertices, std::shared_ptr<Material> material, const Transform &transform)
@@ -24,8 +22,7 @@ Mesh::Mesh(std::span<const Vertex> vertices, std::shared_ptr<Material> material,
     , transform(transform)
     , vertices(vertices.begin(), vertices.end())
 {
-    bind();
-    bind_bounds();
+    initialize();
 }
 
 Mesh::Mesh(std::span<const Vertex> vertices, std::span<const unsigned int> indices, std::shared_ptr<Material> material, const Transform &transform)
@@ -34,8 +31,7 @@ Mesh::Mesh(std::span<const Vertex> vertices, std::span<const unsigned int> indic
     , vertices(vertices.begin(), vertices.end())
     , indices(indices.begin(), indices.end())
 {
-    bind();
-    bind_bounds();
+    initialize();
 }
 
 void Mesh::bind()
@@ -76,9 +72,19 @@ void Mesh::bind_bounds()
     bounds->bind();
 }
 
+void Mesh::initialize()
+{
+    bind();
+    bind_bounds();
+
+    model_previous = model();
+}
+
 void Mesh::render(GLenum mode, bool fill, bool depth_pass) const
 {
     material->apply(model(), depth_pass);
+
+    model_previous = model();
 
     glBindVertexArray(vao);
 
