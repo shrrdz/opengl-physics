@@ -30,6 +30,9 @@ public:
 
     void render(GLenum mode, bool fill, bool depth_pass) const;
 
+    void update(std::span<const Vertex> vertices);
+    void update_vertices(const std::function<void(Vertex &vertex, std::size_t index)> &function);
+
 private:
     unsigned int vao, vbo, ebo;
 

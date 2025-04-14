@@ -112,6 +112,27 @@ void Mesh::render(GLenum mode, bool fill, bool depth_pass) const
     glBindVertexArray(0);
 }
 
+void Mesh::update(std::span<const Vertex> vertices)
+{
+    this->vertices.assign(vertices.begin(), vertices.end());
+
+    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+
+    glBufferData(GL_ARRAY_BUFFER, this->vertices.size() * sizeof(Vertex), this->vertices.data(), GL_DYNAMIC_DRAW);
+
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
+}
+
+void Mesh::update_vertices(const std::function<void(Vertex &vertex, std::size_t index)> &function)
+{
+    for (auto i{0uz}; i < vertices.size(); i++)
+    {
+        function(vertices[i], i);
+    }
+
+    update(vertices);
+}
+
 gla::mat4x4 Mesh::model() const
 {
     return gla::model(transform.position, gla::radians(transform.rotation), transform.scale);
