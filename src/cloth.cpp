@@ -17,7 +17,8 @@ void Cloth::initialize()
 
     // Σ structural = width * (height - 1) + height * (width - 1)
     // Σ shear      = 2 * (width - 1) * (height - 1)
-    constraints.reserve((4 * width * height) - (3 * width) - (3 * height) + 2);
+    // Σ bending    = width * (height - 2) + height * (width - 2)
+    constraints.reserve((6 * width * height) - (5 * width) - (5 * height) + 2);
 
     // initialize the cloth particles
     for (const Vertex &vertex : grid->vertices)
@@ -39,6 +40,10 @@ void Cloth::initialize()
             // shear constraints
             if (y < height - 1 && x > 0) constraints.emplace_back(new Constraint(particles[i], particles[i + width - 1], false));
             if (y < height - 1 && x < width - 1) constraints.emplace_back(new Constraint(particles[i], particles[i + width + 1], false));
+
+            // bending constraints
+            if (x < width - 2) constraints.emplace_back(new Constraint(particles[i], particles[i + 2], false));
+            if (y < height - 2) constraints.emplace_back(new Constraint(particles[i], particles[i + 2 * width], false));
         }
     }
 
