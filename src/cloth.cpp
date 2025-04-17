@@ -14,7 +14,10 @@ void Cloth::initialize()
     const std::size_t height = grid->height;
 
     particles.reserve(width * height);
-    constraints.reserve(width * (height - 1) + height * (width - 1));
+
+    // Σ structural = width * (height - 1) + height * (width - 1)
+    // Σ shear      = 2 * (width - 1) * (height - 1)
+    constraints.reserve((4 * width * height) - (3 * width) - (3 * height) + 2);
 
     // initialize the cloth particles
     for (const Vertex &vertex : grid->vertices)
@@ -29,8 +32,13 @@ void Cloth::initialize()
         {
             std::size_t i = y * width + x;
 
+            // structural constraints
             if (x < width - 1) constraints.emplace_back(new Constraint(particles[i], particles[i + 1], false));
             if (y < height - 1) constraints.emplace_back(new Constraint(particles[i], particles[i + width], false));
+
+            // shear constraints
+            if (y < height - 1 && x > 0) constraints.emplace_back(new Constraint(particles[i], particles[i + width - 1], false));
+            if (y < height - 1 && x < width - 1) constraints.emplace_back(new Constraint(particles[i], particles[i + width + 1], false));
         }
     }
 
