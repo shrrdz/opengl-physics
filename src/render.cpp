@@ -43,6 +43,7 @@ void Render::render_first_pass()
 
     glClear(GL_DEPTH_BUFFER_BIT);
 
+    render_cloths(true);
 //  render_container(true);
     render_particles(true);
     render_constraints(true);
@@ -56,6 +57,7 @@ void Render::render_second_pass()
 
     Light::englighten();
 
+    render_cloths(false);
 //  render_container(false);
     render_particles(false);
     render_constraints(false);
@@ -63,6 +65,14 @@ void Render::render_second_pass()
     meshes.at("floor")->render(GL_TRIANGLES, true, false);
 
 //  Quad::render();
+}
+
+void Render::render_cloths(bool depth_pass)
+{
+    for (const auto &cloth : Physics::cloths)
+    {
+        cloth->render(GL_TRIANGLES, false, depth_pass);
+    }
 }
 
 void Render::render_container(bool depth_pass)

@@ -8,12 +8,15 @@ void Physics::initialize()
 
     capacity = 3000;
 
+    constraint_iterations = 4;
+
     // pre-allocate the requested capacity to avoid
     // possible reallocation and copying of the elements to a different memory block
     particles.reserve(capacity);
 
 //  add_burst(3000);
-    add_solid<Platonic::Icosahedron>();
+//  add_solid<Platonic::Icosahedron>();
+    add_cloth(Grid(40, 40, 0.5F));
 
     Spatial::initialize(1.0F, capacity);
 }
@@ -26,9 +29,12 @@ void Physics::update()
         integrate(*particle);
     }
 
-    for (const auto &constraint : constraints)
+    for ([[maybe_unused]] auto i{0uz}; i < constraint_iterations; i++)
     {
-        solve_constraint(*constraint);
+        for (const auto &constraint : constraints)
+        {
+            solve_constraint(*constraint);
+        }
     }
 
     Spatial::create(particles);
@@ -88,6 +94,35 @@ void Physics::add_solid()
     {
         constraints.emplace_back(new Constraint(particles[edge.first + offset], particles[edge.second + offset], T::edge_length, true));
     }
+}
+
+void Physics::add_cloth(Grid &&grid, const Transform &transform)
+{
+    const std::size_t cloth_size = grid.width * grid.height;
+    const std::size_t available_space = particles.capacity() - particles.size();
+
+    // don't add the cloth if it has more vertices
+    // than the available space in the vector
+    if (available_space < cloth_size)
+    {
+        return;
+    }
+
+    auto cloth = std::make_unique<Cloth>(std::move(grid), transform);
+
+    // register the cloth's particles
+    for (const auto &particle : cloth->particles)
+    {
+        particles.push_back(particle);
+    }
+
+    // register the cloth's constraints
+    for (const auto &constraint : cloth->constraints)
+    {
+        constraints.push_back(constraint);
+    }
+
+    cloths.push_back(std::move(cloth));
 }
 
 void Physics::apply_gravity(Particle &particle)

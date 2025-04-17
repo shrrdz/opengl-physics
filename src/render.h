@@ -18,6 +18,7 @@ private:
     static void render_first_pass();
     static void render_second_pass();
 
+    static void render_cloths(bool depth_bass);
     static void render_container(bool depth_pass);
     static void render_particles(bool depth_pass);
     static void render_constraints(bool depth_pass);

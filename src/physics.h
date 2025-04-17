@@ -1,6 +1,7 @@
 #pragma once
 
 #include "def.h"
+#include "cloth.h"
 #include "container.h"
 
 class Physics
@@ -11,16 +12,22 @@ public:
     static inline std::vector<Particle *> particles;
     static inline std::vector<Constraint *> constraints;
 
+    static inline std::vector<std::unique_ptr<Cloth>> cloths;
+
     static void initialize();
     static void update();
 
 private:
     static inline std::size_t capacity;
 
+    static inline std::size_t constraint_iterations;
+
     static void add_burst(std::size_t batch_size);
 
     template <typename T>
     static void add_solid();
+
+    static void add_cloth(Grid &&grid, const Transform &transform = Transform());
 
     static void apply_gravity(Particle &particle);
 
