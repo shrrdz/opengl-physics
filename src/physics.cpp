@@ -230,6 +230,12 @@ void Physics::destroy_cloth(Cloth *cloth)
 
 void Physics::destroy_particle(Particle *particle)
 {
+    // if the given particle is part of a cloth, don't destroy it
+    if (std::ranges::any_of(cloths, [&](const auto &cloth) { return std::ranges::contains(cloth->particles, particle); }))
+    {
+        return;
+    }
+
     std::erase_if(particles, [particle](Particle *p) { return p == particle; });
 
     // if the given particle is part of a constraint, destroy that constraint too
@@ -238,5 +244,11 @@ void Physics::destroy_particle(Particle *particle)
 
 void Physics::destroy_constraint(Constraint *constraint)
 {
+    // if the given constraint is part of a cloth, don't destroy it
+    if (std::ranges::any_of(cloths, [&](const auto &cloth) { return std::ranges::contains(cloth->constraints, constraint); }))
+    {
+        return;
+    }
+
     std::erase_if(constraints, [constraint](Constraint *c) { return c == constraint; });
 }
