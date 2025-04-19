@@ -8,6 +8,7 @@
 #include <fstream>
 #include <sstream>
 #include <iostream>
+#include <algorithm>
 #include <functional>
 #include <filesystem>
 #include <unordered_map>

@@ -213,6 +213,21 @@ void Physics::process_collision(Particle &p0, Particle &p1)
 
 }
 
+void Physics::destroy_cloth(Cloth *cloth)
+{
+    std::erase_if(particles, [cloth](Particle *particle)
+    {
+        return std::any_of(cloth->particles.begin(), cloth->particles.end(), [particle](const auto &cloth_particle) { return cloth_particle == particle; });
+    });
+
+    std::erase_if(constraints, [cloth](Constraint *constraint)
+    {
+        return std::any_of(cloth->constraints.begin(), cloth->constraints.end(), [constraint](const auto &cloth_constraint) { return cloth_constraint == constraint; });
+    });
+
+    std::erase_if(cloths, [cloth](const auto &cloth_unique_ptr) { return cloth_unique_ptr.get() == cloth; });
+}
+
 void Physics::destroy_particle(Particle *particle)
 {
     std::erase_if(particles, [particle](Particle *p) { return p == particle; });
