@@ -26,7 +26,7 @@ void Physics::update()
     for (const auto &particle : particles)
     {
         apply_gravity(*particle);
-        integrate(*particle);
+        integrate_euler(*particle);
     }
 
     for ([[maybe_unused]] auto i{0uz}; i < constraint_iterations; i++)
@@ -52,6 +52,12 @@ void Physics::update()
     for (const auto &particle : particles)
     {
         container->apply(*particle);
+
+        if (!particle->fixed)
+        {
+            // derive the particle's velocity from its position change due to constraint corrections
+            particle->velocity = (particle->current_position - particle->previous_position) / Tick::fixed_delta;
+        }
     }
 }
 
@@ -136,6 +142,40 @@ void Physics::apply_gravity(Particle &particle)
 }
 
 /*
+    following the Semi-implicit Euler integration formula:
+
+        v(t + Δt) = v(t) + a(t) * Δt
+        x(t + Δt) = x(t) + v(t + Δt) * Δt
+
+    t           :: tick
+    Δt          :: delta tick
+    x(t)        :: current position
+    v(t)        :: current velocity
+    x(t + Δt)   :: next position
+    v(t + Δt)   :: next velocity
+    a(t)        :: acceleration
+*/
+void Physics::integrate_euler(Particle &particle)
+{
+    if (particle.fixed)
+    {
+        return;
+    }
+
+    // assign the particle's current position to its previous position for the next iteration
+    particle.previous_position = particle.current_position;
+
+    // v(t + Δt) = v(t) + a(t) * Δt
+    particle.velocity += particle.acceleration * Tick::fixed_delta;
+
+    // x(t + Δt) = x(t) + v(t + Δt) * Δt
+    particle.current_position += particle.velocity * Tick::fixed_delta;
+
+    // reset the particle's acceleration for the next iteration
+    particle.acceleration = gla::vec3::zero();
+}
+
+/*
     following the Verlet integration formula:
 
         x(t + Δt) = 2 * x(t) - x(t - Δt) + a(t) * Δt^2
@@ -147,7 +187,7 @@ void Physics::apply_gravity(Particle &particle)
     x(t - Δt)   :: previous position
     a(t)        :: acceleration
 */
-void Physics::integrate(Particle &particle)
+void Physics::integrate_verlet(Particle &particle)
 {
     if (particle.fixed)
     {

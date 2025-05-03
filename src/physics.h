@@ -31,7 +31,8 @@ private:
 
     static void apply_gravity(Particle &particle);
 
-    static void integrate(Particle &particle);
+    static void integrate_euler(Particle &particle);
+    static void integrate_verlet(Particle &particle);
 
     static void solve_constraint(const Constraint &constraint);
 
