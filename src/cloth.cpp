@@ -79,5 +79,6 @@ void Cloth::render(GLenum mode, bool fill, bool depth_pass)
         }
     );
 
-    mesh->render(mode, fill, depth_pass);
+    // back-face culling is disabled for cloths by default
+    mesh->render(mode, fill, false, depth_pass);
 }

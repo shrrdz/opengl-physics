@@ -80,7 +80,7 @@ void Mesh::initialize()
     model_previous = model();
 }
 
-void Mesh::render(GLenum mode, bool fill, bool depth_pass) const
+void Mesh::render(GLenum mode, bool fill, bool cull, bool depth_pass) const
 {
     material->apply(model(), depth_pass);
 
@@ -88,9 +88,13 @@ void Mesh::render(GLenum mode, bool fill, bool depth_pass) const
 
     glBindVertexArray(vao);
 
-    if (!fill)
+    if (!fill || !cull)
     {
         glDisable(GL_CULL_FACE);
+    }
+
+    if (!fill)
+    {
         glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
     }
 
@@ -106,6 +110,10 @@ void Mesh::render(GLenum mode, bool fill, bool depth_pass) const
     if (!fill)
     {
         glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+    }
+
+    if (!fill || !cull)
+    {
         glEnable(GL_CULL_FACE);
     }
 

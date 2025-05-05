@@ -62,7 +62,7 @@ void Render::render_second_pass()
     render_particles(false);
     render_constraints(false);
 
-    meshes.at("floor")->render(GL_TRIANGLES, true, false);
+    meshes.at("floor")->render(GL_TRIANGLES, true, true, false);
 
 //  Quad::render();
 }
@@ -80,7 +80,7 @@ void Render::render_container(bool depth_pass)
     meshes.at("container")->transform.position = Physics::container->position;
     meshes.at("container")->transform.scale = Physics::container->scale;
 
-    meshes.at("container")->render(GL_TRIANGLES, false, depth_pass);
+    meshes.at("container")->render(GL_TRIANGLES, false, true, depth_pass);
 }
 
 void Render::render_particles(bool depth_pass)
@@ -95,7 +95,7 @@ void Render::render_particles(bool depth_pass)
         meshes.at("particle")->transform.position = gla::lerp(particle->previous_position, particle->current_position, Tick::alpha());
         meshes.at("particle")->transform.scale = static_cast<gla::vec3>(particle->radius) * 2.0F;
 
-        meshes.at("particle")->render(GL_TRIANGLES, true, depth_pass);
+        meshes.at("particle")->render(GL_TRIANGLES, true, true, depth_pass);
     }
 }
 
@@ -136,6 +136,6 @@ void Render::render_constraints(bool depth_pass)
 
         meshes.at("constraint")->transform = Transform(position, rotation, gla::vec3(1, 1, scale_z));
 
-        meshes.at("constraint")->render(GL_TRIANGLES, true, depth_pass);
+        meshes.at("constraint")->render(GL_TRIANGLES, true, true, depth_pass);
     }
 }
