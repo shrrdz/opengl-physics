@@ -64,6 +64,7 @@ struct Particle
     gla::vec3 acceleration = gla::vec3::zero();
     gla::vec3 velocity = gla::vec3::zero();
 
+    float mass = 1.0F;
     float radius = 0.5F;
 
     bool fixed = false;
