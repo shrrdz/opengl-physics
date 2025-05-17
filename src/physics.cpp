@@ -241,16 +241,15 @@ void Physics::process_collision(Particle &p0, Particle &p1)
         return;
     }
 
-    const float correction_factor = 0.5F;
-
     const float distance = std::sqrt(squared_distance);
     const float overlap = tolerance - distance;
 
-    const gla::vec3 correction_vector = (delta / distance) * overlap * correction_factor;
+    const gla::vec3 correction_vector = (delta / distance) * overlap;
 
-    if (!p0.fixed) p0.current_position -= correction_vector;
-    if (!p1.fixed) p1.current_position += correction_vector;
+    const float total_mass = 1.0F / (p0.mass + p1.mass);
 
+    if (!p0.fixed) p0.current_position -= correction_vector * p1.mass * total_mass;
+    if (!p1.fixed) p1.current_position += correction_vector * p0.mass * total_mass;
 }
 
 void Physics::destroy_cloth(Cloth *cloth)
