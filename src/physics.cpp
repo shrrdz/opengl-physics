@@ -219,14 +219,16 @@ void Physics::solve_constraint(const Constraint &constraint)
 
     const float distance = delta.length();
 
-    const float correction_factor = 0.5F;
+    // inverse masses
+    const float w0 = 1.0F / constraint.p0->mass;
+    const float w1 = 1.0F / constraint.p1->mass;
 
-    const float correction = -(distance - constraint.rest_length);
+    const float correction = -(distance - constraint.rest_length) / (w0 + w1);
 
-    const gla::vec3 correction_vector = (delta / distance) * correction * correction_factor;
+    const gla::vec3 correction_vector = (delta / distance) * correction;
 
-    if (!constraint.p0->fixed) constraint.p0->current_position -= correction_vector;
-    if (!constraint.p1->fixed) constraint.p1->current_position += correction_vector;
+    if (!constraint.p0->fixed) constraint.p0->current_position -= correction_vector * w0;
+    if (!constraint.p1->fixed) constraint.p1->current_position += correction_vector * w1;
 }
 
 void Physics::process_collision(Particle &p0, Particle &p1)
