@@ -7,7 +7,8 @@
 
 int main([[maybe_unused]] int argc, [[maybe_unused]] const char *argv[])
 {
-    Screen::initialize();
+    Screen::initialize(1024, 768);
+
     Render::initialize();
     Physics::initialize();
 

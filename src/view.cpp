@@ -1,4 +1,5 @@
 #include "view.h"
+#include "screen.h"
 
 View::View()
     : position(gla::vec3(0, 5, 25))
@@ -47,5 +48,5 @@ gla::mat4x4 View::view() const
 
 gla::mat4x4 View::projection() const
 {
-    return gla::perspective(FOV, ASPECT_RATIO, NEAR, FAR);
+    return gla::perspective(FOV, Screen::aspect_ratio(), NEAR, FAR);
 }

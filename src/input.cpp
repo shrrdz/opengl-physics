@@ -33,7 +33,7 @@ void Input::accept()
             glfwSetInputMode(Screen::window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
         }
 
-        glfwSetCursorPos(Screen::window, WIDTH >> 1, HEIGHT >> 1);
+        glfwSetCursorPos(Screen::window, Screen::width() >> 1, Screen::height() >> 1);
     }
 
     if (key_press(GLFW_KEY_ESCAPE))

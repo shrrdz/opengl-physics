@@ -1,5 +1,6 @@
 #include "render.h"
 #include "physics.h"
+#include "screen.h"
 #include "shadow.h"
 #include "light.h"
 #include "quad.h"
@@ -53,7 +54,7 @@ void Render::render_first_pass()
 
 void Render::render_second_pass()
 {
-    glViewport(0, 0, WIDTH, HEIGHT);
+    glViewport(0, 0, Screen::width(), Screen::height());
 
     Light::englighten();
 

@@ -23,11 +23,6 @@
 
 #define TITLE           "gl_screen"
 
-#define WIDTH           1024u
-#define HEIGHT          768u
-
-#define ASPECT_RATIO    static_cast<float>(WIDTH) / static_cast<float>(HEIGHT)
-
 #define VSYNC           1
 
 #define FOV             75.0F
