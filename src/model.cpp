@@ -84,12 +84,33 @@ Model::Model(const std::filesystem::path &path)
 
 void Model::process(const Face &face)
 {
-    std::array<Vertex, 3> triangle =
+    const std::array<Vertex, 3> triangle =
     {{
         { positions[face.v1 - 1], normals.empty() ? gla::vec3::zero() : normals[face.n1 - 1], uvs.empty() ? gla::vec2::zero() : uvs[face.t1 - 1] },
         { positions[face.v2 - 1], normals.empty() ? gla::vec3::zero() : normals[face.n2 - 1], uvs.empty() ? gla::vec2::zero() : uvs[face.t2 - 1] },
         { positions[face.v3 - 1], normals.empty() ? gla::vec3::zero() : normals[face.n3 - 1], uvs.empty() ? gla::vec2::zero() : uvs[face.t3 - 1] },
     }};
 
-    vertices.insert(vertices.end(), triangle.begin(), triangle.end());
+    auto find_or_add_vertex = [&](const Vertex &vertex)
+    {
+        for (auto i{0uz}; i < vertices.size(); i++)
+        {
+            // vertex is already in the array, so don't bother adding it and only return its index instead to avoid duplication
+            if (vertices[i].position == vertex.position && vertices[i].normal == vertex.normal && vertices[i].uv == vertex.uv)
+            {
+                return i;
+            }
+        }
+
+        vertices.push_back(vertex);
+
+        return vertices.size() - 1;
+    };
+
+    for (const Vertex &vertex : triangle)
+    {
+        const unsigned int index = find_or_add_vertex(vertex);
+
+        indices.push_back(index);
+    }
 }

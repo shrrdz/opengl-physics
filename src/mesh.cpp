@@ -4,6 +4,7 @@ Mesh::Mesh(Model &&model, std::shared_ptr<Material> material, const Transform &t
     : material(std::move(material))
     , transform(transform)
     , vertices(std::move(model.vertices))
+    , indices(std::move(model.indices))
 {
     initialize();
 }

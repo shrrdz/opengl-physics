@@ -8,6 +8,7 @@ public:
     Model(const std::filesystem::path &path);
 
     std::vector<Vertex> vertices;
+    std::vector<unsigned int> indices;
 
 private:
     std::vector<gla::vec3> positions;
