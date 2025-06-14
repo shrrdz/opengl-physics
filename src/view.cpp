@@ -10,8 +10,8 @@ View::View()
 
 void View::look(float pitch, float yaw)
 {
-    rotation.x += pitch * SENSITIVITY;
-    rotation.y += yaw * SENSITIVITY;
+    rotation.x += pitch * global::sensitivity;
+    rotation.y += yaw * global::sensitivity;
 
     const int full_rotation = 360;
     const int quarter_rotation = 90;
@@ -48,5 +48,5 @@ gla::mat4x4 View::view() const
 
 gla::mat4x4 View::projection() const
 {
-    return gla::perspective(FOV, Screen::aspect_ratio(), NEAR, FAR);
+    return gla::perspective(global::fov, Screen::aspect_ratio(), global::near, global::far);
 }

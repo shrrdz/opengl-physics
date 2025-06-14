@@ -3,10 +3,6 @@
 #include "def.h"
 #include "view.h"
 
-#define OBSERVER_SPEED           10.0F
-#define OBSERVER_FRICTION        4.0F
-#define OBSERVER_ACCELERATION    4.0F
-
 class Observer
 {
 public:

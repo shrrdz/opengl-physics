@@ -11,11 +11,11 @@ void Observer::update() noexcept
         // normalize the direction vector to prevent additional speed upon diagonal input
         direction /= direction_length;
 
-        accelerate(direction, OBSERVER_SPEED, OBSERVER_ACCELERATION);
+        accelerate(direction, global::observer_speed, global::observer_acceleration);
     }
 
     // apply friction
-    velocity = gla::lerp(velocity, gla::vec3::zero(), OBSERVER_FRICTION * Tick::delta);
+    velocity = gla::lerp(velocity, gla::vec3::zero(), global::observer_friction * Tick::delta);
 
     translate(velocity * Tick::delta);
 }

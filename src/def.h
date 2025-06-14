@@ -25,18 +25,25 @@
 
 #define VSYNC           1
 
-#define FOV             75.0F
-#define SENSITIVITY     3.0F
-
-#define NEAR            0.1F
-#define FAR             1000.0F
-
-#define GRAVITY         9.81F
-
 #define COLOR_BASE      gla::vec3(0.2F, 0.4F, 0.6F)
 #define COLOR_WHITE     gla::vec3(1.0F, 1.0F, 1.0F)
 #define COLOR_ERROR     gla::vec3(1.0F, 0.0F, 1.0F)
 #define COLOR_BOUNDS    gla::vec3(0.0F, 1.0F, 1.0F)
+
+namespace global
+{
+    inline float fov = 75.0F;
+    inline float sensitivity = 3.0F;
+
+    inline float near = 0.1F;
+    inline float far = 1000.0F;
+
+    inline float observer_speed = 10.0F;
+    inline float observer_friction = 4.0F;
+    inline float observer_acceleration = 4.0F;
+
+    inline gla::vec3 gravity = gla::vec3(0.0F, 9.81F, 0.0F);
+}
 
 struct Vertex
 {

@@ -138,7 +138,7 @@ void Physics::apply_gravity(Particle &particle)
         return;
     }
 
-    particle.acceleration.y -= GRAVITY;
+    particle.acceleration -= global::gravity;
 }
 
 /*
