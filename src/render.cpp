@@ -36,6 +36,16 @@ void Render::render()
     render_second_pass();
 }
 
+void Render::render_all(bool depth_pass)
+{
+    render_cloths(depth_pass);
+//  render_container(depth_pass);
+    render_particles(depth_pass);
+    render_constraints(depth_pass);
+
+    meshes.at("floor")->render(GL_TRIANGLES, true, true, depth_pass);
+}
+
 void Render::render_first_pass()
 {
     glViewport(0, 0, Shadow::shadow_width, Shadow::shadow_height);
@@ -44,10 +54,7 @@ void Render::render_first_pass()
 
     glClear(GL_DEPTH_BUFFER_BIT);
 
-    render_cloths(true);
-//  render_container(true);
-    render_particles(true);
-    render_constraints(true);
+    render_all(true);
 
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
@@ -58,12 +65,7 @@ void Render::render_second_pass()
 
     Light::englighten();
 
-    render_cloths(false);
-//  render_container(false);
-    render_particles(false);
-    render_constraints(false);
-
-    meshes.at("floor")->render(GL_TRIANGLES, true, true, false);
+    render_all(false);
 
 //  Quad::render();
 }
