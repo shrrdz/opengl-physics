@@ -41,6 +41,14 @@ void View::orientate()
     up = gla::vec3::cross(right, forward).normalized();
 }
 
+float View::fov_scaled(float fov_degrees, float aspect_ratio) const
+{
+    const float rad_half_fov = gla::radians(fov_degrees) * 0.5F;
+    const float scaled_half_tan = std::tan(rad_half_fov) * aspect_ratio;
+
+    return gla::degrees(std::atan(scaled_half_tan)) * 2.0F;
+}
+
 gla::mat4x4 View::view() const
 {
     return gla::view(position, position + forward, up);
@@ -48,5 +56,7 @@ gla::mat4x4 View::view() const
 
 gla::mat4x4 View::projection() const
 {
-    return gla::perspective(global::fov, Screen::aspect_ratio(), global::near, global::far);
+    const float aspect_ratio = Screen::aspect_ratio();
+
+    return gla::perspective(fov_scaled(global::fov, aspect_ratio * 0.75F), aspect_ratio, global::near, global::far);
 }

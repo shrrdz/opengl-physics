@@ -21,4 +21,7 @@ public:
 
 private:
     void orientate();
+
+    // fov scaled between different aspect ratios
+    [[nodiscard]] float fov_scaled(float fov_degrees, float aspect_ratio) const;
 };

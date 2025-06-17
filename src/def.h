@@ -32,7 +32,7 @@
 
 namespace global
 {
-    inline float fov = 75.0F;
+    inline float fov = 90.0F;
     inline float sensitivity = 3.0F;
 
     inline float near = 0.1F;
