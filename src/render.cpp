@@ -10,20 +10,21 @@ void Render::initialize()
     shaders.emplace("phong", std::make_shared<Shader>("phong.vert", "phong.frag"));
     shaders.emplace("quad", std::make_shared<Shader>("quad.vert", "quad.frag"));
     shaders.emplace("depth", std::make_shared<Shader>("depth.vert", "depth.frag"));
+    shaders.emplace("phong_instanced", std::make_shared<Shader>("instanced/phong.vert", "phong.frag"));
+    shaders.emplace("depth_instanced", std::make_shared<Shader>("instanced/depth.vert", "depth.frag"));
 
     Quad::initialize();
     Shadow::initialize();
 
     Quad::shader = shaders.at("quad");
-    Light::shader = shaders.at("phong");
     Bounds::shader = shaders.at("phong");
 
-    materials.emplace("missing", std::make_shared<Material>(COLOR_ERROR, false, false, true, shaders.at("phong")));
-    materials.emplace("lit_color", std::make_shared<Material>(COLOR_BASE, true, false, false, shaders.at("phong")));
-    materials.emplace("unlit_color", std::make_shared<Material>(COLOR_WHITE, true, false, true, shaders.at("phong")));
-    materials.emplace("lit_texture", std::make_shared<Material>(COLOR_WHITE, true, true, false, shaders.at("phong")));
+    materials.emplace("missing", std::make_shared<Material>(COLOR_ERROR, false, false, true, shaders.at("phong"), shaders.at("phong_instanced")));
+    materials.emplace("lit_color", std::make_shared<Material>(COLOR_BASE, true, false, false, shaders.at("phong"), shaders.at("phong_instanced")));
+    materials.emplace("unlit_color", std::make_shared<Material>(COLOR_WHITE, true, false, true, shaders.at("phong"), shaders.at("phong_instanced")));
+    materials.emplace("lit_texture", std::make_shared<Material>(COLOR_WHITE, true, true, false, shaders.at("phong"), shaders.at("phong_instanced")));
 
-    meshes.emplace("particle", std::make_unique<Mesh>(Model("sphere.obj"), materials.at("lit_color")));
+    meshes.emplace("particle", std::make_unique<Mesh>(Model("sphere.obj"), materials.at("lit_color"), Transform(), true));
     meshes.emplace("constraint", std::make_unique<Mesh>(Model("cylinder.obj"), materials.at("lit_color")));
     meshes.emplace("container", std::make_unique<Mesh>(Model("cube.obj"), materials.at("unlit_color")));
     meshes.emplace("floor", std::make_unique<Mesh>(Model("plane.obj"), materials.at("lit_texture"), Transform(gla::vec3(0, -8, 0), gla::vec3(0, 0, 0), gla::vec3(100, 100, 100))));
@@ -63,7 +64,8 @@ void Render::render_second_pass()
 {
     glViewport(0, 0, Screen::width(), Screen::height());
 
-    Light::englighten();
+    Light::englighten(*shaders.at("phong"));
+    Light::englighten(*shaders.at("phong_instanced"));
 
     render_all(false);
 
@@ -88,6 +90,8 @@ void Render::render_container(bool depth_pass)
 
 void Render::render_particles(bool depth_pass)
 {
+    meshes.at("particle")->instances.clear();
+
     for (const auto &particle : Physics::particles)
     {
         if (!particle->visible)
@@ -95,9 +99,14 @@ void Render::render_particles(bool depth_pass)
             continue;
         }
 
-        meshes.at("particle")->transform.position = gla::lerp(particle->previous_position, particle->current_position, Tick::alpha());
-        meshes.at("particle")->transform.scale = static_cast<gla::vec3>(particle->radius) * 2.0F;
+        const gla::vec3 position = gla::lerp(particle->previous_position, particle->current_position, Tick::alpha());
+        const gla::vec3 scale = static_cast<gla::vec3>(particle->radius) * 2.0F;
 
+        meshes.at("particle")->instances.emplace_back(Instance(position, scale));
+    }
+
+    if (!meshes.at("particle")->instances.empty())
+    {
         meshes.at("particle")->render(GL_TRIANGLES, true, true, depth_pass);
     }
 }

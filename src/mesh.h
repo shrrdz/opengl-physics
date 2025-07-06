@@ -10,17 +10,19 @@
 class Mesh
 {
 public:
-    Mesh(Model &&model, std::shared_ptr<Material> material = Material::missing(), const Transform &transform = Transform());
+    Mesh(Model &&model, std::shared_ptr<Material> material = Material::missing(), const Transform &transform = Transform(), bool instanced = false);
 
-    Mesh(const Grid &grid, std::shared_ptr<Material> material = Material::missing(), const Transform &transform = Transform());
+    Mesh(const Grid &grid, std::shared_ptr<Material> material = Material::missing(), const Transform &transform = Transform(), bool instanced = false);
 
-    Mesh(std::span<const Vertex> vertices, std::shared_ptr<Material> material = Material::missing(), const Transform &transform = Transform());
+    Mesh(std::span<const Vertex> vertices, std::shared_ptr<Material> material = Material::missing(), const Transform &transform = Transform(), bool instanced = false);
 
-    Mesh(std::span<const Vertex> vertices, std::span<const unsigned int> indices, std::shared_ptr<Material> material = Material::missing(), const Transform &transform = Transform());
+    Mesh(std::span<const Vertex> vertices, std::span<const unsigned int> indices, std::shared_ptr<Material> material = Material::missing(), const Transform &transform = Transform(), bool instanced = false);
 
     std::unique_ptr<Bounds> bounds;
 
     std::shared_ptr<Material> material;
+
+    std::vector<Instance> instances;
 
     Transform transform;
 
@@ -33,8 +35,13 @@ public:
     void update(std::span<const Vertex> vertices);
     void update_vertices(const std::function<void(Vertex &vertex, std::size_t index)> &function);
 
+    void update_instances() const;
+
 private:
     unsigned int vao, vbo, ebo;
+    unsigned int vbo_instanced;
+
+    bool instanced;
 
     std::vector<Vertex> vertices;
     std::vector<unsigned int> indices;

@@ -1,34 +1,38 @@
 #include "mesh.h"
 
-Mesh::Mesh(Model &&model, std::shared_ptr<Material> material, const Transform &transform)
+Mesh::Mesh(Model &&model, std::shared_ptr<Material> material, const Transform &transform, bool instanced)
     : material(std::move(material))
     , transform(transform)
+    , instanced(instanced)
     , vertices(std::move(model.vertices))
     , indices(std::move(model.indices))
 {
     initialize();
 }
 
-Mesh::Mesh(const Grid &grid, std::shared_ptr<Material> material, const Transform &transform)
+Mesh::Mesh(const Grid &grid, std::shared_ptr<Material> material, const Transform &transform, bool instanced)
     : material(std::move(material))
     , transform(transform)
+    , instanced(instanced)
     , vertices(grid.vertices)
     , indices(grid.indices)
 {
     initialize();
 }
 
-Mesh::Mesh(std::span<const Vertex> vertices, std::shared_ptr<Material> material, const Transform &transform)
+Mesh::Mesh(std::span<const Vertex> vertices, std::shared_ptr<Material> material, const Transform &transform, bool instanced)
     : material(std::move(material))
     , transform(transform)
+    , instanced(instanced)
     , vertices(vertices.begin(), vertices.end())
 {
     initialize();
 }
 
-Mesh::Mesh(std::span<const Vertex> vertices, std::span<const unsigned int> indices, std::shared_ptr<Material> material, const Transform &transform)
+Mesh::Mesh(std::span<const Vertex> vertices, std::span<const unsigned int> indices, std::shared_ptr<Material> material, const Transform &transform, bool instanced)
     : material(std::move(material))
     , transform(transform)
+    , instanced(instanced)
     , vertices(vertices.begin(), vertices.end())
     , indices(indices.begin(), indices.end())
 {
@@ -61,6 +65,24 @@ void Mesh::bind()
     glEnableVertexAttribArray(2);
     glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), reinterpret_cast<void *>(6 * sizeof(float)));
 
+    if (instanced)
+    {
+        glGenBuffers(1, &vbo_instanced);
+
+        glBindBuffer(GL_ARRAY_BUFFER, vbo_instanced);
+
+        // instance position
+        glEnableVertexAttribArray(3);
+        glVertexAttribPointer(3, 3, GL_FLOAT, GL_FALSE, sizeof(Instance), reinterpret_cast<void *>(0));
+
+        // instance scale
+        glEnableVertexAttribArray(4);
+        glVertexAttribPointer(4, 3, GL_FLOAT, GL_FALSE, sizeof(Instance), reinterpret_cast<void *>(3 * sizeof(float)));
+
+        glVertexAttribDivisor(3, 1);
+        glVertexAttribDivisor(4, 1);
+    }
+
     glBindVertexArray(0);
     glBindBuffer(GL_ARRAY_BUFFER, 0);
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
@@ -83,9 +105,16 @@ void Mesh::initialize()
 
 void Mesh::render(GLenum mode, bool fill, bool cull, bool depth_pass) const
 {
-    material->apply(model(), depth_pass);
+    material->apply(model(), depth_pass, instanced);
 
     model_previous = model();
+
+    if (instanced)
+    {
+        update_instances();
+    }
+
+    const auto count = indices.empty() ? static_cast<GLsizei>(vertices.size()) : static_cast<GLsizei>(indices.size());
 
     glBindVertexArray(vao);
 
@@ -101,11 +130,11 @@ void Mesh::render(GLenum mode, bool fill, bool cull, bool depth_pass) const
 
     if (indices.empty())
     {
-        glDrawArrays(mode, 0, static_cast<GLsizei>(vertices.size()));
+        instanced ? glDrawArraysInstanced(mode, 0, count, instances.size()) : glDrawArrays(mode, 0, count);
     }
     else
     {
-        glDrawElements(mode, static_cast<GLsizei>(indices.size()), GL_UNSIGNED_INT, 0);
+        instanced ? glDrawElementsInstanced(mode, count, GL_UNSIGNED_INT, 0, instances.size()) : glDrawElements(mode, count, GL_UNSIGNED_INT, 0);
     }
 
     if (!fill)
@@ -140,6 +169,15 @@ void Mesh::update_vertices(const std::function<void(Vertex &vertex, std::size_t 
     }
 
     update(vertices);
+}
+
+void Mesh::update_instances() const
+{
+    glBindBuffer(GL_ARRAY_BUFFER, vbo_instanced);
+
+    glBufferData(GL_ARRAY_BUFFER, instances.size() * sizeof(Instance), instances.data(), GL_STREAM_DRAW);
+
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
 }
 
 gla::mat4x4 Mesh::model() const
