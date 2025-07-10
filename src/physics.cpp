@@ -18,7 +18,7 @@ void Physics::initialize()
 //  add_solid<Platonic::Icosahedron>();
 //  add_cloth(Grid(40, 40, 0.5F));
 
-    Spatial::initialize(1.0F, capacity);
+    Spatial::initialize(capacity);
 }
 
 void Physics::update()
@@ -37,7 +37,7 @@ void Physics::update()
         }
     }
 
-    Spatial::create(particles);
+    Spatial::create(particles, 1.0F);
 
     for (const auto &particle : particles)
     {

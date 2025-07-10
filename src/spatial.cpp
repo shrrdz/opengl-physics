@@ -24,7 +24,7 @@ int Spatial::hash(const gla::ivec3 &grid_coordinates)
     const int hash = (grid_coordinates.x * 71046509) ^ (grid_coordinates.y * 13375469) ^ (grid_coordinates.z * 93714853);
 
     // ensure the generated hash is within the bounds of the hash table
-    return std::abs(hash) % hash_map_size;
+    return std::abs(hash) % hash_map.size();
 }
 
 gla::ivec3 Spatial::discretized_coordinates(const gla::vec3 &position)
@@ -32,17 +32,19 @@ gla::ivec3 Spatial::discretized_coordinates(const gla::vec3 &position)
     return gla::ivec3(static_cast<int>(std::floor(position.x / cell_size)), static_cast<int>(std::floor(position.y / cell_size)), static_cast<int>(std::floor(position.z / cell_size)));
 }
 
-void Spatial::initialize(float cell_size, std::size_t size)
+void Spatial::initialize(std::size_t size)
 {
-    Spatial::cell_size = cell_size;
-    Spatial::hash_map_size = size;
-
-    hash_map.reserve(hash_map_size);
+    hash_map.resize(size);
 }
 
-void Spatial::create(std::span<Particle * const> particles)
+void Spatial::create(std::span<Particle * const> particles, float cell_size)
 {
-    hash_map.clear();
+    Spatial::cell_size = cell_size;
+
+    for (auto &bucket : hash_map)
+    {
+        bucket.clear();
+    }
 
     for (const auto &particle : particles)
     {
@@ -62,10 +64,8 @@ void Spatial::query(const gla::vec3 &coordinates)
     {
         const int key = hash(grid_coordinates + offset);
 
-        if (auto iterator = hash_map.find(key); iterator != hash_map.end())
-        {
-            // if the hash exists, add the particles contained in that cell as neighbors
-            queried_neighbors.insert(queried_neighbors.end(), iterator->second.begin(), iterator->second.end());
-        }
+        const auto &bucket = hash_map[key];
+
+        queried_neighbors.insert(queried_neighbors.end(), bucket.begin(), bucket.end());
     }
 }
