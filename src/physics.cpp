@@ -45,7 +45,11 @@ void Physics::update()
 
         for (const auto &neighboring_particle : Spatial::queried_neighbors)
         {
-            process_collision(*particle, *neighboring_particle);
+            // check if the neighbor is within range
+            if (gla::vec3::squared_distance(particle->current_position, neighboring_particle->current_position) <= Spatial::cell_size * Spatial::cell_size)
+            {
+                process_collision(*particle, *neighboring_particle);
+            }
         }
     }
 
