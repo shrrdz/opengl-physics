@@ -15,11 +15,13 @@ public:
 private:
     static inline float cell_size;
 
+    static inline unsigned int bitmask;
+
     static inline std::vector<std::vector<Particle *>> hash_map;
 
     static std::array<gla::ivec3, 27> offsets;
 
-    [[nodiscard]] static int hash(const gla::ivec3 &grid_coordinates);
+    [[nodiscard]] static unsigned int hash(const gla::ivec3 &grid_coordinates);
 
     [[nodiscard]] static gla::ivec3 discretized_coordinates(const gla::vec3 &position);
 };

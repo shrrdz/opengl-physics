@@ -18,13 +18,13 @@ std::array<gla::ivec3, 27> Spatial::offsets =
     { -1, -1,  1 }, { 0, -1,  1 }, { 1, -1,  1 },
 }};
 
-int Spatial::hash(const gla::ivec3 &grid_coordinates)
+unsigned int Spatial::hash(const gla::ivec3 &grid_coordinates)
 {
     // large prime numbers are used here to reduce the possibility of clustering of the coordinate values
-    const int hash = (grid_coordinates.x * 71046509) ^ (grid_coordinates.y * 13375469) ^ (grid_coordinates.z * 93714853);
+    const unsigned int hash = (grid_coordinates.x * 71046509) ^ (grid_coordinates.y * 13375469) ^ (grid_coordinates.z * 93714853);
 
     // ensure the generated hash is within the bounds of the hash table
-    return std::abs(hash) % hash_map.size();
+    return (hash & bitmask);
 }
 
 gla::ivec3 Spatial::discretized_coordinates(const gla::vec3 &position)
@@ -34,7 +34,12 @@ gla::ivec3 Spatial::discretized_coordinates(const gla::vec3 &position)
 
 void Spatial::initialize(std::size_t size)
 {
-    hash_map.resize(size);
+    // round up to the next power of two, so that the bitmask hashing can be used
+    const unsigned int rounded_size = std::bit_ceil(static_cast<unsigned int>(size));
+
+    bitmask = rounded_size - 1;
+
+    hash_map.resize(rounded_size);
 }
 
 void Spatial::create(std::span<Particle * const> particles, float cell_size)
@@ -62,7 +67,7 @@ void Spatial::query(const gla::vec3 &coordinates)
 
     for (const gla::ivec3 &offset : offsets)
     {
-        const int key = hash(grid_coordinates + offset);
+        const unsigned int key = hash(grid_coordinates + offset);
 
         const auto &bucket = hash_map[key];
 
