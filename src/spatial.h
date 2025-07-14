@@ -19,7 +19,23 @@ private:
 
     static inline std::vector<std::vector<Particle *>> hash_map;
 
-    static std::array<gla::ivec3, 27> offsets;
+    static constexpr std::array<gla::ivec3, 27> offsets =
+    {{
+        // front layer
+        { -1,  0, -1 }, { 0,  0, -1 }, { 1,  0, -1 },
+        { -1,  1, -1 }, { 0,  1, -1 }, { 1,  1, -1 },
+        { -1, -1, -1 }, { 0, -1, -1 }, { 1, -1, -1 },
+
+        // center layer
+        { -1,  0,  0 }, { 0,  0,  0 }, { 1,  0,  0 },
+        { -1,  1,  0 }, { 0,  1,  0 }, { 1,  1,  0 },
+        { -1, -1,  0 }, { 0, -1,  0 }, { 1, -1,  0 },
+
+        // back layer
+        { -1,  0,  1 }, { 0,  0,  1 }, { 1,  0,  1 },
+        { -1,  1,  1 }, { 0,  1,  1 }, { 1,  1,  1 },
+        { -1, -1,  1 }, { 0, -1,  1 }, { 1, -1,  1 },
+    }};
 
     [[nodiscard]] static unsigned int hash(const gla::ivec3 &grid_coordinates);
 

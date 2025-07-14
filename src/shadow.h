@@ -13,5 +13,5 @@ public:
     static void initialize();
 
 private:
-    static inline std::array<float, 4> border_color = { 1, 1, 1, 1 };
+    static constexpr std::array<float, 4> border_color = { 1, 1, 1, 1 };
 };

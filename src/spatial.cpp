@@ -1,23 +1,5 @@
 #include "spatial.h"
 
-std::array<gla::ivec3, 27> Spatial::offsets =
-{{
-    // front layer
-    { -1,  0, -1 }, { 0,  0, -1 }, { 1,  0, -1 },
-    { -1,  1, -1 }, { 0,  1, -1 }, { 1,  1, -1 },
-    { -1, -1, -1 }, { 0, -1, -1 }, { 1, -1, -1 },
-
-    // center layer
-    { -1,  0,  0 }, { 0,  0,  0 }, { 1,  0,  0 },
-    { -1,  1,  0 }, { 0,  1,  0 }, { 1,  1,  0 },
-    { -1, -1,  0 }, { 0, -1,  0 }, { 1, -1,  0 },
-
-    // back layer
-    { -1,  0,  1 }, { 0,  0,  1 }, { 1,  0,  1 },
-    { -1,  1,  1 }, { 0,  1,  1 }, { 1,  1,  1 },
-    { -1, -1,  1 }, { 0, -1,  1 }, { 1, -1,  1 },
-}};
-
 unsigned int Spatial::hash(const gla::ivec3 &grid_coordinates)
 {
     // large prime numbers are used here to reduce the possibility of clustering of the coordinate values

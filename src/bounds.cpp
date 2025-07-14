@@ -1,27 +1,6 @@
 #include "bounds.h"
 #include "observer.h"
 
-std::array<gla::vec3, 8> Bounds::vertices =
-{{
-    { -0.5F, -0.5F,  0.5F }, {  0.5F, -0.5F,  0.5F },
-    {  0.5F,  0.5F,  0.5F }, { -0.5F,  0.5F,  0.5F },
-
-    { -0.5F, -0.5F, -0.5F }, {  0.5F, -0.5F, -0.5F },
-    {  0.5F,  0.5F, -0.5F }, { -0.5F,  0.5F, -0.5F },
-}};
-
-std::array<unsigned int, 24> Bounds::indices =
-{
-    // front square
-    0, 1, 1, 2, 2, 3, 3, 0,
-
-    // back square
-    4, 5, 5, 6, 6, 7, 7, 4,
-
-    // connecting edges
-    0, 4, 1, 5, 2, 6, 3, 7,
-};
-
 Bounds::Bounds(std::span<const Vertex> mesh_vertices, std::function<gla::mat4x4()> mesh_model)
     : mesh_vertices(mesh_vertices)
     , mesh_model(mesh_model)

@@ -21,8 +21,26 @@ public:
 private:
     unsigned int vao, vbo, ebo;
 
-    static std::array<gla::vec3, 8> vertices;
-    static std::array<unsigned int, 24> indices;
+    static constexpr std::array<gla::vec3, 8> vertices =
+    {{
+        { -0.5F, -0.5F,  0.5F }, {  0.5F, -0.5F,  0.5F },
+        {  0.5F,  0.5F,  0.5F }, { -0.5F,  0.5F,  0.5F },
+
+        { -0.5F, -0.5F, -0.5F }, {  0.5F, -0.5F, -0.5F },
+        {  0.5F,  0.5F, -0.5F }, { -0.5F,  0.5F, -0.5F },
+    }};
+
+    static constexpr std::array<unsigned int, 24> indices =
+    {
+        // front square
+        0, 1, 1, 2, 2, 3, 3, 0,
+
+        // back square
+        4, 5, 5, 6, 6, 7, 7, 4,
+
+        // connecting edges
+        0, 4, 1, 5, 2, 6, 3, 7,
+    };
 
     gla::mat4x4 model;
 

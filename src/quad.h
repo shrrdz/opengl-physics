@@ -48,7 +48,7 @@ public:
 private:
     static inline unsigned int vao, vbo;
 
-    static inline std::array<Vertex, 4> vertices =
+    static constexpr std::array<Vertex, 4> vertices =
     {{
         { gla::vec3(-1, -1, 0), gla::vec3::zero(), gla::vec2(0, 0) },
         { gla::vec3( 1, -1, 0), gla::vec3::zero(), gla::vec2(1, 0) },
