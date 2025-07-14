@@ -78,14 +78,14 @@ struct Particle
     bool fixed = false;
     bool visible = true;
 
-    Particle() = default;
+    constexpr Particle() = default;
 
-    Particle(const gla::vec3 &position)
+    constexpr Particle(const gla::vec3 &position)
         : current_position(position)
         , previous_position(position)
     { }
 
-    Particle(const gla::vec3 &position, float radius, bool fixed, bool visible)
+    constexpr Particle(const gla::vec3 &position, float radius, bool fluid, bool fixed, bool visible)
         : current_position(position)
         , previous_position(position)
         , radius(radius)
