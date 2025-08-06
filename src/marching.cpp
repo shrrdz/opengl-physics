@@ -4,7 +4,7 @@ void Marching::initialize(const gla::vec3 &grid_origin, const gla::vec3 &grid_si
 {
     const float grid_resolution_factor = 2.0F;
 
-    grid_resolution = gla::vec3(grid_size * grid_resolution_factor);
+    grid_resolution = gla::vec3(grid_size * grid_resolution_factor) + gla::vec3(1, 1, 1);
 
     grid_min = grid_origin - grid_size * 0.5F;
     grid_max = grid_origin + grid_size * 0.5F;
