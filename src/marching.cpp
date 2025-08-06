@@ -57,6 +57,16 @@ void Marching::march(const gla::ivec3 &grid_coordinates, const gla::vec3 &coordi
         return field[index];
     };
 
+    auto corner_gradient = [&](const gla::ivec3 &corner) -> gla::vec3
+    {
+        return
+        {
+            sample_field(corner.x + 1, corner.y,     corner.z    ) - sample_field(corner.x - 1, corner.y,     corner.z    ),
+            sample_field(corner.x,     corner.y + 1, corner.z    ) - sample_field(corner.x,     corner.y - 1, corner.z    ),
+            sample_field(corner.x,     corner.y,     corner.z + 1) - sample_field(corner.x,     corner.y,     corner.z - 1)
+        };
+    };
+
     auto cube_config_index = [&](std::span<const float, 8> cube_corners) -> int
     {
         int index = 0b00000000;
@@ -116,10 +126,9 @@ void Marching::march(const gla::ivec3 &grid_coordinates, const gla::vec3 &coordi
         const gla::vec3 corner_coordinates_second = coordinates + corners[corner_second_index] * voxel_size;
 
         const gla::vec3 vertex_position = gla::lerp(corner_coordinates_first, corner_coordinates_second, t);
+        const gla::vec3 vertex_normal = gla::lerp(corner_gradient(cube_corners_grid[corner_first_index]), corner_gradient(cube_corners_grid[corner_second_index]), t);
 
-        // TODO: vertex normal calculation
-
-        vertices.emplace_back(vertex_position, vertex_position, gla::vec2::zero());
+        vertices.emplace_back(vertex_position, vertex_normal.normalized(), gla::vec2::zero());
     }
 }
 
