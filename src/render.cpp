@@ -1,4 +1,5 @@
 #include "render.h"
+#include "marching.h"
 #include "physics.h"
 #include "screen.h"
 #include "shadow.h"
@@ -16,6 +17,8 @@ void Render::initialize()
     Quad::initialize();
     Shadow::initialize();
 
+    Marching::initialize(gla::vec3(0, 0, 0), gla::vec3(20, 16, 20));
+
     Quad::shader = shaders.at("quad");
     Bounds::shader = shaders.at("phong");
 
@@ -29,10 +32,13 @@ void Render::initialize()
     meshes.emplace("container", std::make_unique<Mesh>(Model("cube.obj"), materials.at("unlit_color")));
     meshes.emplace("floor", std::make_unique<Mesh>(Model("plane.obj"), materials.at("lit_texture"), Transform(gla::vec3(0, -8, 0), gla::vec3(0, 0, 0), gla::vec3(100, 100, 100))));
     meshes.emplace("grid", std::make_unique<Mesh>(Grid(40, 40, 0.35F), materials.at("unlit_color"), Transform(gla::vec3(0, -3.5F, 0), gla::vec3(0, 0, 0), gla::vec3(1, 1, 1))));
+    meshes.emplace("marched", std::make_unique<Mesh>(materials.at("lit_color")));
 }
 
 void Render::render()
 {
+    Marching::run(*meshes.at("marched"));
+
     render_first_pass();
     render_second_pass();
 }
@@ -45,6 +51,7 @@ void Render::render_all(bool depth_pass)
     render_constraints(depth_pass);
 
     meshes.at("floor")->render(GL_TRIANGLES, true, true, depth_pass);
+    meshes.at("marched")->render(GL_TRIANGLES, true, true, depth_pass);
 }
 
 void Render::render_first_pass()

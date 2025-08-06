@@ -10,6 +10,8 @@
 class Mesh
 {
 public:
+    Mesh(std::shared_ptr<Material> material = Material::missing(), const Transform &transform = Transform(), bool instanced = false);
+
     Mesh(Model &&model, std::shared_ptr<Material> material = Material::missing(), const Transform &transform = Transform(), bool instanced = false);
 
     Mesh(const Grid &grid, std::shared_ptr<Material> material = Material::missing(), const Transform &transform = Transform(), bool instanced = false);

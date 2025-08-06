@@ -1,5 +1,13 @@
 #include "mesh.h"
 
+Mesh::Mesh(std::shared_ptr<Material> material, const Transform &transform, bool instanced)
+    : material(std::move(material))
+    , transform(transform)
+    , instanced(instanced)
+{
+    initialize();
+}
+
 Mesh::Mesh(Model &&model, std::shared_ptr<Material> material, const Transform &transform, bool instanced)
     : material(std::move(material))
     , transform(transform)
