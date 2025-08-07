@@ -1,7 +1,7 @@
 #include "bounds.h"
 #include "observer.h"
 
-Bounds::Bounds(std::span<const Vertex> mesh_vertices, std::function<gla::mat4x4()> mesh_model)
+Bounds::Bounds(const std::vector<Vertex> &mesh_vertices, std::function<gla::mat4x4()> mesh_model)
     : mesh_vertices(mesh_vertices)
     , mesh_model(mesh_model)
 { }

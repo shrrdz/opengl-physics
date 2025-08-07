@@ -6,7 +6,7 @@
 class Bounds
 {
 public:
-    Bounds(std::span<const Vertex> mesh_vertices, std::function<gla::mat4x4()> mesh_model);
+    Bounds(const std::vector<Vertex> &mesh_vertices, std::function<gla::mat4x4()> mesh_model);
 
     enum struct Type
     {
@@ -44,7 +44,7 @@ private:
 
     gla::mat4x4 model;
 
-    std::span<const Vertex> mesh_vertices;
+    const std::vector<Vertex> &mesh_vertices;
     const std::function<gla::mat4x4()> mesh_model;
 
     void calculate_axis_aligned();
