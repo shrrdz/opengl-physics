@@ -41,9 +41,9 @@ void Spatial::create(std::span<Particle * const> particles, float cell_size)
     }
 }
 
-void Spatial::query(const gla::vec3 &coordinates)
+std::span<Particle *> Spatial::query(const gla::vec3 &coordinates)
 {
-    queried_neighbors.clear();
+    query_result.clear();
 
     const gla::ivec3 grid_coordinates = discretized_coordinates(coordinates);
 
@@ -53,6 +53,8 @@ void Spatial::query(const gla::vec3 &coordinates)
 
         const auto &bucket = hash_map[key];
 
-        queried_neighbors.insert(queried_neighbors.end(), bucket.begin(), bucket.end());
+        query_result.insert(query_result.end(), bucket.begin(), bucket.end());
     }
+
+    return query_result;
 }

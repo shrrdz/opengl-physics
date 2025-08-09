@@ -41,9 +41,7 @@ void Physics::update()
 
     for (const auto &particle : particles)
     {
-        Spatial::query(particle->current_position);
-
-        for (const auto &neighboring_particle : Spatial::queried_neighbors)
+        for (const auto &neighboring_particle : Spatial::query(particle->current_position))
         {
             // check if the neighbor is within range
             if (gla::vec3::squared_distance(particle->current_position, neighboring_particle->current_position) <= Spatial::cell_size * Spatial::cell_size)

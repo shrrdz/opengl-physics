@@ -7,15 +7,16 @@ class Spatial
 public:
     static inline float cell_size;
 
-    static inline std::vector<Particle *> queried_neighbors;
-
     static void initialize(std::size_t size);
 
     static void create(std::span<Particle * const> particles, float cell_size);
-    static void query(const gla::vec3 &coordinates);
+
+    [[nodiscard]] static std::span<Particle *> query(const gla::vec3 &coordinates);
 
 private:
     static inline unsigned int bitmask;
+
+    static inline std::vector<Particle *> query_result;
 
     static inline std::vector<std::vector<Particle *>> hash_map;
 
