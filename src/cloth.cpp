@@ -23,7 +23,7 @@ void Cloth::initialize()
     // initialize the cloth particles
     for (const Vertex &vertex : grid->vertices)
     {
-        particles.emplace_back(new Particle(gla::vec3(mesh->model() * gla::vec4(vertex.position, 1)), 0.15F, false, false));
+        particles.emplace_back(new Particle(gla::vec3(mesh->model() * gla::vec4(vertex.position, 1)), 0.15F, false, false, false));
     }
 
     // initialize the cloth constraints

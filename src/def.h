@@ -5,6 +5,7 @@
 #include <vector>
 #include <string>
 #include <memory>
+#include <ranges>
 #include <fstream>
 #include <sstream>
 #include <iostream>
@@ -75,6 +76,10 @@ struct Particle
     float mass = 1.0F;
     float radius = 0.5F;
 
+    // fluid only
+    float density = 0.0F;
+
+    bool fluid = false;
     bool fixed = false;
     bool visible = true;
 
@@ -89,6 +94,7 @@ struct Particle
         : current_position(position)
         , previous_position(position)
         , radius(radius)
+        , fluid(fluid)
         , fixed(fixed)
         , visible(visible)
     { }

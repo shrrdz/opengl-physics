@@ -2,6 +2,7 @@
 
 #include "def.h"
 #include "cloth.h"
+#include "fluid.h"
 #include "container.h"
 
 class Physics
@@ -13,6 +14,7 @@ public:
     static inline std::vector<Constraint *> constraints;
 
     static inline std::vector<std::unique_ptr<Cloth>> cloths;
+    static inline std::vector<std::unique_ptr<Fluid>> fluids;
 
     static void initialize();
     static void update();
@@ -28,6 +30,8 @@ private:
     static void add_solid();
 
     static void add_cloth(Grid &&grid, const Transform &transform = Transform());
+
+    static void add_fluid(std::size_t particle_count, float smoothing_radius, float pressure_coefficient, float rest_density);
 
     static void apply_gravity(Particle &particle);
 

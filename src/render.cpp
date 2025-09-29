@@ -17,7 +17,7 @@ void Render::initialize()
     Quad::initialize();
     Shadow::initialize();
 
-    Marching::initialize(gla::vec3(0, 0, 0), gla::vec3(20, 16, 20));
+    Marching::initialize(gla::vec3(0, 0, 0), gla::vec3(10, 16, 10));
 
     Quad::shader = shaders.at("quad");
     Bounds::shader = shaders.at("phong");
@@ -37,7 +37,7 @@ void Render::initialize()
 
 void Render::render()
 {
-    Marching::run(*meshes.at("marched"));
+//  Marching::run(*meshes.at("marched"));
 
     render_first_pass();
     render_second_pass();

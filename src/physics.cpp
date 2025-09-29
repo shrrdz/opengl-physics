@@ -4,7 +4,7 @@
 
 void Physics::initialize()
 {
-    container = std::make_unique<Cube>(gla::vec3(0, 0, 0), gla::vec3(20, 16, 20));
+    container = std::make_unique<Cube>(gla::vec3(0, 0, 0), gla::vec3(10, 16, 10));
 
     capacity = 3000;
 
@@ -17,12 +17,18 @@ void Physics::initialize()
 //  add_burst(capacity);
 //  add_solid<Platonic::Icosahedron>();
 //  add_cloth(Grid(40, 40, 0.5F));
+    add_fluid(capacity, 1.0F, 500.0F, 4.0F);
 
     Spatial::initialize(capacity);
 }
 
 void Physics::update()
 {
+    for (const auto &fluid : fluids)
+    {
+        fluid->run();
+    }
+
     for (const auto &particle : particles)
     {
         apply_gravity(*particle);
@@ -39,7 +45,7 @@ void Physics::update()
 
     Spatial::create(particles, 1.0F);
 
-    for (const auto &particle : particles)
+    for (const auto &particle : particles | std::views::filter([](const auto &particle) { return !particle->fluid; }))
     {
         for (const auto &neighboring_particle : Spatial::query(particle->current_position))
         {
@@ -131,6 +137,28 @@ void Physics::add_cloth(Grid &&grid, const Transform &transform)
     }
 
     cloths.push_back(std::move(cloth));
+}
+
+void Physics::add_fluid(std::size_t particle_count, float smoothing_radius, float pressure_coefficient, float rest_density)
+{
+    const std::size_t available_space = particles.capacity() - particles.size();
+
+    // don't add the fluid if it's composed of more particles
+    // than the available space in the vector
+    if (available_space < particle_count)
+    {
+        return;
+    }
+
+    auto fluid = std::make_unique<Fluid>(particle_count, smoothing_radius, pressure_coefficient, rest_density);
+
+    // register the particles of the fluid
+    for (const auto &particle : fluid->particles)
+    {
+        particles.push_back(particle);
+    }
+
+    fluids.push_back(std::move(fluid));
 }
 
 void Physics::apply_gravity(Particle &particle)
