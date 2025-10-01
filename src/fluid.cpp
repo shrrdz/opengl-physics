@@ -23,12 +23,12 @@ void Fluid::run()
 
     for (const auto &particle : particles)
     {
-        particle->density = density(particle->current_position);
+        particle->density = density(particle->predicted_position);
     }
 
     for (const auto &particle : particles)
     {
-        particle->acceleration += pressure_force(*particle) / particle->density;
+        particle->velocity += (pressure_force(*particle) / particle->density) * Tick::fixed_delta;
     }
 }
 
@@ -38,7 +38,7 @@ float Fluid::density(const gla::vec3 &coordinates)
 
     for (const auto &neighboring_particle : Spatial::query(coordinates))
     {
-        const float squared_distance = (coordinates - neighboring_particle->current_position).squared_length();
+        const float squared_distance = (coordinates - neighboring_particle->predicted_position).squared_length();
 
         if (squared_distance > smoothing_radius * smoothing_radius)
         {
@@ -60,9 +60,9 @@ gla::vec3 Fluid::pressure_force(const Particle &particle)
 {
     gla::vec3 pressure_force = gla::vec3::zero();
 
-    for (const auto &neighboring_particle : Spatial::query(particle.current_position))
+    for (const auto &neighboring_particle : Spatial::query(particle.predicted_position))
     {
-        const gla::vec3 delta = particle.current_position - neighboring_particle->current_position;
+        const gla::vec3 delta = particle.predicted_position - neighboring_particle->predicted_position;
 
         const float squared_distance = delta.squared_length();
 

@@ -24,6 +24,16 @@ void Physics::initialize()
 
 void Physics::update()
 {
+    for (const auto &particle : particles)
+    {
+        apply_gravity(*particle);
+
+        // v(t + Δt) = v(t) + a(t) * Δt
+        particle->velocity += particle->acceleration * Tick::fixed_delta;
+
+        particle->predicted_position = particle->current_position + particle->velocity * Tick::fixed_delta;
+    }
+
     for (const auto &fluid : fluids)
     {
         fluid->run();
@@ -31,7 +41,6 @@ void Physics::update()
 
     for (const auto &particle : particles)
     {
-        apply_gravity(*particle);
         integrate_euler(*particle);
     }
 
@@ -196,7 +205,7 @@ void Physics::integrate_euler(Particle &particle)
     particle.previous_position = particle.current_position;
 
     // v(t + Δt) = v(t) + a(t) * Δt
-    particle.velocity += particle.acceleration * Tick::fixed_delta;
+    // in this case, the velocity is calculated during the prediction of particle's position
 
     // x(t + Δt) = x(t) + v(t + Δt) * Δt
     particle.current_position += particle.velocity * Tick::fixed_delta;
