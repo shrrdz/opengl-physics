@@ -1,10 +1,11 @@
 #include "fluid.h"
 #include "spatial.h"
 
-Fluid::Fluid(std::size_t particle_count, float smoothing_radius, float pressure_coefficient, float rest_density)
+Fluid::Fluid(std::size_t particle_count, float smoothing_radius, float pressure_coefficient, float rest_density, float viscosity)
     : smoothing_radius(smoothing_radius)
     , pressure_coefficient(pressure_coefficient)
     , rest_density(rest_density)
+    , viscosity(viscosity)
 {
     initialize(particle_count);
 }
@@ -28,7 +29,10 @@ void Fluid::run()
 
     for (const auto &particle : particles)
     {
-        particle->velocity += (pressure_force(*particle) / particle->density) * Tick::fixed_delta;
+        const std::pair<gla::vec3, gla::vec3> pressure_and_viscosity = forces(*particle);
+
+        // Navier-Stokes momentum equation (excluding the external forces)
+        particle->velocity += ((pressure_and_viscosity.first + pressure_and_viscosity.second * viscosity) / particle->density) * Tick::fixed_delta;
     }
 }
 
@@ -56,9 +60,9 @@ float Fluid::pressure(float density)
     return pressure_coefficient * (density - rest_density);
 }
 
-gla::vec3 Fluid::pressure_force(const Particle &particle)
+std::pair<gla::vec3, gla::vec3> Fluid::forces(const Particle &particle)
 {
-    gla::vec3 pressure_force = gla::vec3::zero();
+    gla::vec3 pressure_force = gla::vec3::zero(), viscosity_force = gla::vec3::zero();
 
     for (const auto &neighboring_particle : Spatial::query(particle.predicted_position))
     {
@@ -77,9 +81,10 @@ gla::vec3 Fluid::pressure_force(const Particle &particle)
         const gla::vec3 direction = delta / distance;
 
         pressure_force -= direction * smoothing_kernel_gradient(distance, smoothing_radius) * neighboring_particle->mass * shared_pressure / neighboring_particle->density;
+        viscosity_force += smoothing_kernel_laplacian(distance, smoothing_radius) * neighboring_particle->mass * (neighboring_particle->velocity - particle.velocity) / neighboring_particle->density;
     }
 
-    return pressure_force;
+    return std::make_pair(pressure_force, viscosity_force);
 }
 
 float Fluid::smoothing_kernel_value(float squared_distance, float radius)
@@ -94,4 +99,11 @@ float Fluid::smoothing_kernel_gradient(float distance, float radius)
     const float norm = 45.0F / (gla::pi<float>() * std::pow(radius, 6.0F));
 
     return -norm * (radius - distance) * (radius - distance);
+}
+
+float Fluid::smoothing_kernel_laplacian(float distance, float radius)
+{
+    const float norm = 45.0F / (gla::pi<float>() * std::pow(radius, 6.0F));
+
+    return norm * (radius - distance);
 }

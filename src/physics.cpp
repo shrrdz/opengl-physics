@@ -17,7 +17,7 @@ void Physics::initialize()
 //  add_burst(capacity);
 //  add_solid<Platonic::Icosahedron>();
 //  add_cloth(Grid(40, 40, 0.5F));
-    add_fluid(capacity, 1.0F, 500.0F, 4.0F);
+    add_fluid(capacity, 1.0F, 500.0F, 4.0F, 5.0F);
 
     Spatial::initialize(capacity);
 }
@@ -148,7 +148,7 @@ void Physics::add_cloth(Grid &&grid, const Transform &transform)
     cloths.push_back(std::move(cloth));
 }
 
-void Physics::add_fluid(std::size_t particle_count, float smoothing_radius, float pressure_coefficient, float rest_density)
+void Physics::add_fluid(std::size_t particle_count, float smoothing_radius, float pressure_coefficient, float rest_density, float viscosity)
 {
     const std::size_t available_space = particles.capacity() - particles.size();
 
@@ -159,7 +159,7 @@ void Physics::add_fluid(std::size_t particle_count, float smoothing_radius, floa
         return;
     }
 
-    auto fluid = std::make_unique<Fluid>(particle_count, smoothing_radius, pressure_coefficient, rest_density);
+    auto fluid = std::make_unique<Fluid>(particle_count, smoothing_radius, pressure_coefficient, rest_density, viscosity);
 
     // register the particles of the fluid
     for (const auto &particle : fluid->particles)

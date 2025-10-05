@@ -31,7 +31,7 @@ private:
 
     static void add_cloth(Grid &&grid, const Transform &transform = Transform());
 
-    static void add_fluid(std::size_t particle_count, float smoothing_radius, float pressure_coefficient, float rest_density);
+    static void add_fluid(std::size_t particle_count, float smoothing_radius, float pressure_coefficient, float rest_density, float viscosity);
 
     static void apply_gravity(Particle &particle);
 
