@@ -37,7 +37,7 @@ void Render::initialize()
 
 void Render::render()
 {
-//  Marching::run(*meshes.at("marched"));
+    Marching::run(*meshes.at("marched"));
 
     render_first_pass();
     render_second_pass();
@@ -47,7 +47,7 @@ void Render::render_all(bool depth_pass)
 {
     render_cloths(depth_pass);
 //  render_container(depth_pass);
-    render_particles(depth_pass);
+//  render_particles(depth_pass);
     render_constraints(depth_pass);
 
     meshes.at("floor")->render(GL_TRIANGLES, true, true, depth_pass);

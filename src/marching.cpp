@@ -1,4 +1,5 @@
 #include "marching.h"
+#include "spatial.h"
 
 void Marching::initialize(const gla::vec3 &grid_origin, const gla::vec3 &grid_size)
 {
@@ -10,6 +11,9 @@ void Marching::initialize(const gla::vec3 &grid_origin, const gla::vec3 &grid_si
     grid_max = grid_origin + grid_size * 0.5F;
 
     voxel_size = 1.0F / grid_resolution_factor;
+
+    grid_bounds_lower = grid_min + gla::vec3(voxel_size);
+    grid_bounds_upper = grid_max - gla::vec3(voxel_size);
 
     field.reserve(grid_resolution.x * grid_resolution.y * grid_resolution.z);
 }
@@ -134,5 +138,35 @@ void Marching::march(const gla::ivec3 &grid_coordinates, const gla::vec3 &coordi
 
 float Marching::surface_function(const gla::vec3 &coordinates)
 {
-    return coordinates.x * coordinates.x + coordinates.y * coordinates.y + coordinates.z * coordinates.z - iso_value * iso_value;
+    // if the coordinate is at the edge of the grid's bounds, render it anyway
+    if (coordinates.x <= grid_bounds_lower.x || coordinates.y <= grid_bounds_lower.y || coordinates.z <= grid_bounds_lower.z ||
+        coordinates.x >= grid_bounds_upper.x || coordinates.y >= grid_bounds_upper.y || coordinates.z >= grid_bounds_upper.z)
+    {
+        return iso_value;
+    }
+
+    float density = 0.0F;
+
+    const float smoothing_radius = 2.0F;
+
+    const float norm = 315.0F / (64.0F * gla::pi<float>() * std::pow(smoothing_radius, 9.0F));
+
+    for (const auto &particle : Spatial::query(coordinates))
+    {
+        const float squared_distance = (particle->current_position - coordinates).squared_length();
+
+        if (squared_distance > smoothing_radius * smoothing_radius)
+        {
+            continue;
+        }
+
+        const float distance = std::sqrt(squared_distance);
+
+        // poly6 smoothing kernel
+        const float influence = norm * std::pow(smoothing_radius * smoothing_radius - distance * distance, 3.0F);
+
+        density += influence * particle->mass;
+    }
+
+    return iso_value - density;
 }

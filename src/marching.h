@@ -10,13 +10,14 @@ public:
     static void run(Mesh &mesh);
 
 private:
-    static inline float iso_value = 4.0F;
+    static inline float iso_value = 0.25F;
 
     static inline float voxel_size;
 
     static inline gla::vec3 grid_resolution;
 
     static inline gla::vec3 grid_min, grid_max;
+    static inline gla::vec3 grid_bounds_lower, grid_bounds_upper;
 
     static inline std::vector<float> field;
 
