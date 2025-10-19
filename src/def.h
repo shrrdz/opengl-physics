@@ -107,19 +107,29 @@ struct Constraint
 
     float rest_length;
 
+    // 0 = perfectly rigid, higher = softer spring
+    float compliance;
+
+    // Lagrange multiplier
+    float lambda;
+
     bool visible;
 
-    Constraint(Particle *p0, Particle *p1, bool visible)
+    Constraint(Particle *p0, Particle *p1, float compliance, bool visible)
         : p0(p0)
         , p1(p1)
         , rest_length(gla::vec3::distance(p0->current_position, p1->current_position))
+        , compliance(compliance)
+        , lambda(0.0F)
         , visible(visible)
     { }
 
-    Constraint(Particle *p0, Particle *p1, float rest_length, bool visible)
+    Constraint(Particle *p0, Particle *p1, float rest_length, float compliance, bool visible)
         : p0(p0)
         , p1(p1)
         , rest_length(rest_length)
+        , compliance(compliance)
+        , lambda(0.0F)
         , visible(visible)
     { }
 };

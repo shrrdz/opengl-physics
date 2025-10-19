@@ -1,14 +1,14 @@
 #include "cloth.h"
 #include "render.h"
 
-Cloth::Cloth(Grid &&grid, const Transform &transform)
+Cloth::Cloth(Grid &&grid, const Transform &transform, float constraint_compliance)
     : grid(std::make_unique<Grid>(std::move(grid)))
     , mesh(std::make_unique<Mesh>(*this->grid, Render::materials.at("unlit_color"), transform))
 {
-    initialize();
+    initialize(constraint_compliance);
 }
 
-void Cloth::initialize()
+void Cloth::initialize(float constraint_compliance)
 {
     const std::size_t width = grid->width;
     const std::size_t height = grid->height;
@@ -34,16 +34,16 @@ void Cloth::initialize()
             std::size_t i = y * width + x;
 
             // structural constraints
-            if (x < width - 1) constraints.emplace_back(new Constraint(particles[i], particles[i + 1], false));
-            if (y < height - 1) constraints.emplace_back(new Constraint(particles[i], particles[i + width], false));
+            if (x < width - 1) constraints.emplace_back(new Constraint(particles[i], particles[i + 1], constraint_compliance, false));
+            if (y < height - 1) constraints.emplace_back(new Constraint(particles[i], particles[i + width], constraint_compliance, false));
 
             // shear constraints
-            if (y < height - 1 && x > 0) constraints.emplace_back(new Constraint(particles[i], particles[i + width - 1], false));
-            if (y < height - 1 && x < width - 1) constraints.emplace_back(new Constraint(particles[i], particles[i + width + 1], false));
+            if (y < height - 1 && x > 0) constraints.emplace_back(new Constraint(particles[i], particles[i + width - 1], constraint_compliance, false));
+            if (y < height - 1 && x < width - 1) constraints.emplace_back(new Constraint(particles[i], particles[i + width + 1], constraint_compliance, false));
 
             // bending constraints
-            if (x < width - 2) constraints.emplace_back(new Constraint(particles[i], particles[i + 2], false));
-            if (y < height - 2) constraints.emplace_back(new Constraint(particles[i], particles[i + 2 * width], false));
+            if (x < width - 2) constraints.emplace_back(new Constraint(particles[i], particles[i + 2], constraint_compliance, false));
+            if (y < height - 2) constraints.emplace_back(new Constraint(particles[i], particles[i + 2 * width], constraint_compliance, false));
         }
     }
 

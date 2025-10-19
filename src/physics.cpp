@@ -4,7 +4,7 @@
 
 void Physics::initialize()
 {
-    container = std::make_unique<Cube>(gla::vec3(0, 0, 0), gla::vec3(10, 16, 10));
+    container = std::make_unique<Cube>(gla::vec3(0, 0, 0), gla::vec3(20, 16, 20));
 
     capacity = 3000;
 
@@ -16,8 +16,8 @@ void Physics::initialize()
 
 //  add_burst(capacity);
 //  add_solid<Platonic::Icosahedron>();
-//  add_cloth(Grid(40, 40, 0.5F));
-    add_fluid(capacity, 1.0F, 500.0F, 4.0F, 5.0F);
+    add_cloth(Grid(40, 40, 0.5F));
+//  add_fluid(capacity, 1.0F, 500.0F, 4.0F, 5.0F);
 
     Spatial::initialize(capacity);
 }
@@ -42,6 +42,11 @@ void Physics::update()
     for (const auto &particle : particles)
     {
         integrate_euler(*particle);
+    }
+
+    for (const auto &constraint : constraints)
+    {
+        constraint->lambda = 0.0F;
     }
 
     for ([[maybe_unused]] auto i{0uz}; i < constraint_iterations; i++)
@@ -115,11 +120,11 @@ void Physics::add_solid()
 
     for (const std::pair<unsigned int, unsigned int> &edge : T::edges)
     {
-        constraints.emplace_back(new Constraint(particles[edge.first + offset], particles[edge.second + offset], T::edge_length, true));
+        constraints.emplace_back(new Constraint(particles[edge.first + offset], particles[edge.second + offset], T::edge_length, 0.001F, true));
     }
 }
 
-void Physics::add_cloth(Grid &&grid, const Transform &transform)
+void Physics::add_cloth(Grid &&grid, const Transform &transform, float constraint_compliance)
 {
     const std::size_t cloth_size = grid.width * grid.height;
     const std::size_t available_space = particles.capacity() - particles.size();
@@ -131,7 +136,7 @@ void Physics::add_cloth(Grid &&grid, const Transform &transform)
         return;
     }
 
-    auto cloth = std::make_unique<Cloth>(std::move(grid), transform);
+    auto cloth = std::make_unique<Cloth>(std::move(grid), transform, constraint_compliance);
 
     // register the cloth's particles
     for (const auto &particle : cloth->particles)
@@ -252,7 +257,7 @@ void Physics::integrate_verlet(Particle &particle)
     particle.acceleration = gla::vec3::zero();
 }
 
-void Physics::solve_constraint(const Constraint &constraint)
+void Physics::solve_constraint(Constraint &constraint)
 {
     const gla::vec3 delta = constraint.p1->current_position - constraint.p0->current_position;
 
@@ -262,12 +267,25 @@ void Physics::solve_constraint(const Constraint &constraint)
     const float w0 = 1.0F / constraint.p0->mass;
     const float w1 = 1.0F / constraint.p1->mass;
 
-    const float correction = -(distance - constraint.rest_length) / (w0 + w1);
+    const float total_mass = w0 + w1;
+
+    if (total_mass <= 0.0F)
+    {
+        return;
+    }
+
+    // compliance scaled to the time step
+    const float scaled_compliance = constraint.compliance / Tick::fixed_delta / Tick::fixed_delta;
+
+    const float correction = (-(distance - constraint.rest_length) - scaled_compliance * constraint.lambda) / (total_mass + scaled_compliance);
 
     const gla::vec3 correction_vector = (delta / distance) * correction;
 
     if (!constraint.p0->fixed) constraint.p0->current_position -= correction_vector * w0;
     if (!constraint.p1->fixed) constraint.p1->current_position += correction_vector * w1;
+
+    // update the constraint's Lagrange multiplier
+    constraint.lambda += correction;
 }
 
 void Physics::process_collision(Particle &p0, Particle &p1)

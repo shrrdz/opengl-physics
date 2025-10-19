@@ -29,7 +29,7 @@ private:
     template <typename T>
     static void add_solid();
 
-    static void add_cloth(Grid &&grid, const Transform &transform = Transform());
+    static void add_cloth(Grid &&grid, const Transform &transform = Transform(), float constraint_compliance = 0.0F);
 
     static void add_fluid(std::size_t particle_count, float smoothing_radius, float pressure_coefficient, float rest_density, float viscosity);
 
@@ -38,7 +38,7 @@ private:
     static void integrate_euler(Particle &particle);
     static void integrate_verlet(Particle &particle);
 
-    static void solve_constraint(const Constraint &constraint);
+    static void solve_constraint(Constraint &constraint);
 
     static void process_collision(Particle &p0, Particle &p1);
 
