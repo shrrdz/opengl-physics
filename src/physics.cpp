@@ -334,10 +334,37 @@ void Physics::destroy_cloth(Cloth *cloth)
     std::erase_if(cloths, owns_given_ptr);
 }
 
+void Physics::destroy_fluid(Fluid *fluid)
+{
+    // does any unique pointer in the fluids vector own the given pointer?
+    auto owns_given_ptr = [fluid](const auto &fluid_unique_ptr) -> bool
+    {
+        return fluid_unique_ptr.get() == fluid;
+    };
+
+    // the unique pointer that owns the given pointer has not been found
+    if (!std::ranges::any_of(fluids, owns_given_ptr))
+    {
+        return;
+    }
+
+    const std::unordered_set<Particle *> fluid_particles(fluid->particles.begin(), fluid->particles.end());
+
+    std::erase_if(particles, [&](Particle *particle) { return fluid_particles.contains(particle); });
+
+    std::erase_if(fluids, owns_given_ptr);
+}
+
 void Physics::destroy_particle(Particle *particle)
 {
     // if the given particle is part of a cloth, don't destroy it
     if (std::ranges::any_of(cloths, [&](const auto &cloth) { return std::ranges::contains(cloth->particles, particle); }))
+    {
+        return;
+    }
+
+    // if the given particle is part of a fluid, don't destroy it
+    if (std::ranges::any_of(fluids, [&](const auto &fluid) { return std::ranges::contains(fluid->particles, particle); }))
     {
         return;
     }
