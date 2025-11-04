@@ -313,6 +313,18 @@ void Physics::process_collision(Particle &p0, Particle &p1)
 
 void Physics::destroy_cloth(Cloth *cloth)
 {
+    // does any unique pointer in the cloths vector own the given pointer?
+    auto owns_given_ptr = [cloth](const auto &cloth_unique_ptr) -> bool
+    {
+        return cloth_unique_ptr.get() == cloth;
+    };
+
+    // the unique pointer that owns the given pointer has not been found
+    if (!std::ranges::any_of(cloths, owns_given_ptr))
+    {
+        return;
+    }
+
     std::erase_if(particles, [cloth](Particle *particle)
     {
         return std::any_of(cloth->particles.begin(), cloth->particles.end(), [particle](const auto &cloth_particle) { return cloth_particle == particle; });
@@ -323,7 +335,7 @@ void Physics::destroy_cloth(Cloth *cloth)
         return std::any_of(cloth->constraints.begin(), cloth->constraints.end(), [constraint](const auto &cloth_constraint) { return cloth_constraint == constraint; });
     });
 
-    std::erase_if(cloths, [cloth](const auto &cloth_unique_ptr) { return cloth_unique_ptr.get() == cloth; });
+    std::erase_if(cloths, owns_given_ptr);
 }
 
 void Physics::destroy_particle(Particle *particle)
