@@ -325,15 +325,11 @@ void Physics::destroy_cloth(Cloth *cloth)
         return;
     }
 
-    std::erase_if(particles, [cloth](Particle *particle)
-    {
-        return std::any_of(cloth->particles.begin(), cloth->particles.end(), [particle](const auto &cloth_particle) { return cloth_particle == particle; });
-    });
+    const std::unordered_set<Particle *> cloth_particles(cloth->particles.begin(), cloth->particles.end());
+    const std::unordered_set<Constraint *> cloth_constraints(cloth->constraints.begin(), cloth->constraints.end());
 
-    std::erase_if(constraints, [cloth](Constraint *constraint)
-    {
-        return std::any_of(cloth->constraints.begin(), cloth->constraints.end(), [constraint](const auto &cloth_constraint) { return cloth_constraint == constraint; });
-    });
+    std::erase_if(particles, [&](Particle *particle) { return cloth_particles.contains(particle); });
+    std::erase_if(constraints, [&](Constraint *constraint) { return cloth_constraints.contains(constraint); });
 
     std::erase_if(cloths, owns_given_ptr);
 }

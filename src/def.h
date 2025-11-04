@@ -13,6 +13,7 @@
 #include <functional>
 #include <filesystem>
 #include <unordered_map>
+#include <unordered_set>
 
 #include <gl/glew.h>
 #include <glfw/glfw3.h>
