@@ -1,5 +1,8 @@
 #pragma once
 
+#ifndef __MODEL_H__
+#define __MODEL_H__
+
 #include "def.h"
 
 class Model
@@ -24,3 +27,5 @@ private:
 
     void process(const Face &face);
 };
+
+#endif // __MODEL_H__

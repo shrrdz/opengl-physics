@@ -1,5 +1,8 @@
 #pragma once
 
+#ifndef __MARCHING_H__
+#define __MARCHING_H__
+
 #include "def.h"
 #include "mesh.h"
 
@@ -325,3 +328,5 @@ private:
         { -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1 },
     }};
 };
+
+#endif // __MARCHING_H__

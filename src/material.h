@@ -1,5 +1,8 @@
 #pragma once
 
+#ifndef __MATERIAL_H__
+#define __MATERIAL_H__
+
 #include "def.h"
 #include "shader.h"
 
@@ -19,3 +22,5 @@ private:
 
     bool fog, textured, fullbright;
 };
+
+#endif // __MATERIAL_H__

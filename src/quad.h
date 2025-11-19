@@ -1,5 +1,8 @@
 #pragma once
 
+#ifndef __QUAD_H__
+#define __QUAD_H__
+
 #include "def.h"
 #include "shader.h"
 
@@ -56,3 +59,5 @@ private:
         { gla::vec3(-1,  1, 0), gla::vec3::zero(), gla::vec2(0, 1) },
     }};
 };
+
+#endif // __QUAD_H__

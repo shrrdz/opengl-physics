@@ -1,5 +1,8 @@
 #pragma once
 
+#ifndef __DEF_H__
+#define __DEF_H__
+
 #include <span>
 #include <array>
 #include <vector>
@@ -134,3 +137,5 @@ struct Constraint
         , visible(visible)
     { }
 };
+
+#endif // __DEF_H__

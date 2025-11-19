@@ -1,5 +1,8 @@
 #pragma once
 
+#ifndef __INPUT_H__
+#define __INPUT_H__
+
 #include "def.h"
 
 class Input
@@ -18,3 +21,5 @@ private:
 
     static void mouse_look();
 };
+
+#endif // __INPUT_H__

@@ -1,5 +1,8 @@
 #pragma once
 
+#ifndef __VIEW_H__
+#define __VIEW_H__
+
 #include "def.h"
 
 class View
@@ -25,3 +28,5 @@ private:
     // fov scaled between different aspect ratios
     [[nodiscard]] float fov_scaled(float fov_degrees, float aspect_ratio) const;
 };
+
+#endif // __VIEW_H__

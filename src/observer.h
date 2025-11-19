@@ -1,5 +1,8 @@
 #pragma once
 
+#ifndef __OBSERVER_H__
+#define __OBSERVER_H__
+
 #include "def.h"
 #include "view.h"
 
@@ -22,3 +25,5 @@ private:
     // transforms the given vector from local space to world space
     [[nodiscard]] static gla::vec3 transform_direction(const gla::vec3 &vector);
 };
+
+#endif // __OBSERVER_H__

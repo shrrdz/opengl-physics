@@ -1,5 +1,8 @@
 #pragma once
 
+#ifndef __SPATIAL_H__
+#define __SPATIAL_H__
+
 #include "def.h"
 
 class Spatial
@@ -42,3 +45,5 @@ private:
 
     [[nodiscard]] static gla::ivec3 discretized_coordinates(const gla::vec3 &position);
 };
+
+#endif // __SPATIAL_H__

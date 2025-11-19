@@ -1,5 +1,8 @@
 #pragma once
 
+#ifndef __CONTAINER_H__
+#define __CONTAINER_H__
+
 #include "def.h"
 
 class Container
@@ -30,3 +33,5 @@ struct Sphere : public Container
 
     void apply(Particle &particle) const final override;
 };
+
+#endif // __CONTAINER_H__

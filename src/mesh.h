@@ -1,5 +1,8 @@
 #pragma once
 
+#ifndef __MESH_H__
+#define __MESH_H__
+
 #include "def.h"
 #include "grid.h"
 #include "model.h"
@@ -53,3 +56,5 @@ private:
 
     void initialize();
 };
+
+#endif // __MESH_H__

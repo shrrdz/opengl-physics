@@ -1,5 +1,8 @@
 #pragma once
 
+#ifndef __BOUNDS_H__
+#define __BOUNDS_H__
+
 #include "def.h"
 #include "shader.h"
 
@@ -55,3 +58,5 @@ private:
     gla::vec3 size(const gla::vec3 &min, const gla::vec3 &max) const;
     gla::vec3 center(const gla::vec3 &min, const gla::vec3 &max) const;
 };
+
+#endif // __BOUNDS_H__

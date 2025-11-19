@@ -1,5 +1,8 @@
 #pragma once
 
+#ifndef __TICK_H__
+#define __TICK_H__
+
 #include "def.h"
 
 class Tick
@@ -37,3 +40,5 @@ public:
 private:
     static inline float last_tick;
 };
+
+#endif // __TICK_H__

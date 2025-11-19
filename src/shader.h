@@ -1,5 +1,8 @@
 #pragma once
 
+#ifndef __SHADER_H__
+#define __SHADER_H__
+
 #include "def.h"
 
 class Shader
@@ -28,3 +31,5 @@ private:
 
     [[nodiscard]] int get_uniform_location(std::string_view name) const;
 };
+
+#endif // __SHADER_H__

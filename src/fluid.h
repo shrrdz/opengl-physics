@@ -1,5 +1,8 @@
 #pragma once
 
+#ifndef __FLUID_H__
+#define __FLUID_H__
+
 #include "def.h"
 
 class Fluid
@@ -32,3 +35,5 @@ public:
     // Laplacian (second derivative) of: W = (15 / 2πh^3) * (-r^3 / (2h^3) + r^2 / h^2 + h / 2r - 1)
     [[nodiscard]] static float smoothing_kernel_laplacian(float distance, float radius);
 };
+
+#endif // __FLUID_H__

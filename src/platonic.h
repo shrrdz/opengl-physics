@@ -1,5 +1,8 @@
 #pragma once
 
+#ifndef __PLATONIC_H__
+#define __PLATONIC_H__
+
 #include "def.h"
 
 namespace Platonic
@@ -85,3 +88,5 @@ namespace Platonic
         }};
     };
 }
+
+#endif // __PLATONIC_H__

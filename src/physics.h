@@ -1,5 +1,8 @@
 #pragma once
 
+#ifndef __PHYSICS_H__
+#define __PHYSICS_H__
+
 #include "def.h"
 #include "cloth.h"
 #include "fluid.h"
@@ -47,3 +50,5 @@ private:
     static void destroy_particle(Particle *particle);
     static void destroy_constraint(Constraint *constraint);
 };
+
+#endif // __PHYSICS_H__

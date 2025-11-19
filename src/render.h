@@ -1,5 +1,8 @@
 #pragma once
 
+#ifndef __RENDER_H__
+#define __RENDER_H__
+
 #include "mesh.h"
 #include "shader.h"
 
@@ -24,3 +27,5 @@ private:
     static void render_particles(bool depth_pass);
     static void render_constraints(bool depth_pass);
 };
+
+#endif // __RENDER_H__

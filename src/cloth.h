@@ -1,5 +1,8 @@
 #pragma once
 
+#ifndef __CLOTH_H__
+#define __CLOTH_H__
+
 #include "def.h"
 #include "mesh.h"
 
@@ -19,3 +22,5 @@ public:
 private:
     void initialize(float compliance);
 };
+
+#endif // __CLOTH_H__
