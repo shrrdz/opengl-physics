@@ -33,14 +33,14 @@ public:
 
     mutable gla::mat4x4 model_previous;
 
-    [[nodiscard]] gla::mat4x4 model() const;
+    [[nodiscard]] gla::mat4x4 model() const noexcept;
 
     void render(GLenum mode, bool fill, bool cull, bool depth_pass) const;
 
     void update(std::span<const Vertex> vertices);
     void update_vertices(const std::function<void(Vertex &vertex, std::size_t index)> &function);
 
-    void update_instances() const;
+    void update_instances() const noexcept;
 
 private:
     unsigned int vao, vbo, ebo;
@@ -51,7 +51,7 @@ private:
     std::vector<Vertex> vertices;
     std::vector<unsigned int> indices;
 
-    void bind();
+    void bind() noexcept;
     void bind_bounds();
 
     void initialize();

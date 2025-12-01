@@ -1,6 +1,6 @@
 #include "spatial.h"
 
-unsigned int Spatial::hash(const gla::ivec3 &grid_coordinates)
+unsigned int Spatial::hash(const gla::ivec3 &grid_coordinates) noexcept
 {
     // large prime numbers are used here to reduce the possibility of clustering of the coordinate values
     const unsigned int hash = (grid_coordinates.x * 71046509) ^ (grid_coordinates.y * 13375469) ^ (grid_coordinates.z * 93714853);
@@ -9,7 +9,7 @@ unsigned int Spatial::hash(const gla::ivec3 &grid_coordinates)
     return (hash & bitmask);
 }
 
-gla::ivec3 Spatial::discretized_coordinates(const gla::vec3 &position)
+gla::ivec3 Spatial::discretized_coordinates(const gla::vec3 &position) noexcept
 {
     return gla::ivec3(static_cast<int>(std::floor(position.x / cell_size)), static_cast<int>(std::floor(position.y / cell_size)), static_cast<int>(std::floor(position.z / cell_size)));
 }

@@ -20,12 +20,12 @@ void Observer::update() noexcept
     translate(velocity * Tick::delta);
 }
 
-void Observer::translate(const gla::vec3 &motion)
+void Observer::translate(const gla::vec3 &motion) noexcept
 {
     view.position += motion;
 }
 
-void Observer::accelerate(const gla::vec3 &desired_direction, float desired_speed, float acceleration)
+void Observer::accelerate(const gla::vec3 &desired_direction, float desired_speed, float acceleration) noexcept
 {
     const float actual_speed = gla::vec3::dot(velocity, desired_direction);
     const float add_speed = desired_speed - actual_speed;
@@ -45,7 +45,7 @@ void Observer::accelerate(const gla::vec3 &desired_direction, float desired_spee
     velocity += desired_direction * acceleration_speed;
 }
 
-gla::vec3 Observer::transform_direction(const gla::vec3 &vector)
+gla::vec3 Observer::transform_direction(const gla::vec3 &vector) noexcept
 {
     const gla::vec3 forward = vector.z * gla::vec3::cross(view.right, view.up);
     const gla::vec3 right = vector.x * view.right;

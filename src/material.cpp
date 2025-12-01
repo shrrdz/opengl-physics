@@ -3,7 +3,7 @@
 #include "render.h"
 #include "light.h"
 
-Material::Material(const gla::vec3 &color, bool fog, bool textured, bool fullbright, std::shared_ptr<Shader> shader, std::shared_ptr<Shader> shader_instanced)
+Material::Material(const gla::vec3 &color, bool fog, bool textured, bool fullbright, std::shared_ptr<Shader> shader, std::shared_ptr<Shader> shader_instanced) noexcept
     : shader(std::move(shader))
     , shader_instanced(std::move(shader_instanced))
     , color(color)

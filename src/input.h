@@ -8,18 +8,18 @@
 class Input
 {
 public:
-    static void accept();
+    static void accept() noexcept;
 
-    [[nodiscard]] static bool key_hold(int key);
-    [[nodiscard]] static bool key_press(int key);
-    [[nodiscard]] static bool key_release(int key);
+    [[nodiscard]] static bool key_hold(int key) noexcept;
+    [[nodiscard]] static bool key_press(int key) noexcept;
+    [[nodiscard]] static bool key_release(int key) noexcept;
 
-    [[nodiscard]] static bool cursor_enabled();
+    [[nodiscard]] static bool cursor_enabled() noexcept;
 
 private:
     static inline std::unordered_map<int, bool> previous_key_states;
 
-    static void mouse_look();
+    static void mouse_look() noexcept;
 };
 
 #endif // __INPUT_H__

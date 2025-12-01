@@ -88,14 +88,14 @@ struct Particle
     bool fixed = false;
     bool visible = true;
 
-    constexpr Particle() = default;
+    constexpr Particle() noexcept = default;
 
-    constexpr Particle(const gla::vec3 &position)
+    constexpr Particle(const gla::vec3 &position) noexcept
         : current_position(position)
         , previous_position(position)
     { }
 
-    constexpr Particle(const gla::vec3 &position, float radius, bool fluid, bool fixed, bool visible)
+    constexpr Particle(const gla::vec3 &position, float radius, bool fluid, bool fixed, bool visible) noexcept
         : current_position(position)
         , previous_position(position)
         , radius(radius)
@@ -119,7 +119,7 @@ struct Constraint
 
     bool visible;
 
-    Constraint(Particle *p0, Particle *p1, float compliance, bool visible)
+    Constraint(Particle *p0, Particle *p1, float compliance, bool visible) noexcept
         : p0(p0)
         , p1(p1)
         , rest_length(gla::vec3::distance(p0->current_position, p1->current_position))
@@ -128,7 +128,7 @@ struct Constraint
         , visible(visible)
     { }
 
-    Constraint(Particle *p0, Particle *p1, float rest_length, float compliance, bool visible)
+    Constraint(Particle *p0, Particle *p1, float rest_length, float compliance, bool visible) noexcept
         : p0(p0)
         , p1(p1)
         , rest_length(rest_length)

@@ -9,7 +9,7 @@
 class Material
 {
 public:
-    Material(const gla::vec3 &color, bool fog, bool textured, bool fullbright, std::shared_ptr<Shader> shader, std::shared_ptr<Shader> shader_instance);
+    Material(const gla::vec3 &color, bool fog, bool textured, bool fullbright, std::shared_ptr<Shader> shader, std::shared_ptr<Shader> shader_instance) noexcept;
 
     void apply(const gla::mat4x4 &model, bool depth_pass, bool instanced) const;
 

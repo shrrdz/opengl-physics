@@ -47,7 +47,7 @@ Mesh::Mesh(std::span<const Vertex> vertices, std::span<const unsigned int> indic
     initialize();
 }
 
-void Mesh::bind()
+void Mesh::bind() noexcept
 {
     glGenVertexArrays(1, &vao);
     glGenBuffers(1, &vbo);
@@ -179,7 +179,7 @@ void Mesh::update_vertices(const std::function<void(Vertex &vertex, std::size_t 
     update(vertices);
 }
 
-void Mesh::update_instances() const
+void Mesh::update_instances() const noexcept
 {
     glBindBuffer(GL_ARRAY_BUFFER, vbo_instanced);
 
@@ -188,7 +188,7 @@ void Mesh::update_instances() const
     glBindBuffer(GL_ARRAY_BUFFER, 0);
 }
 
-gla::mat4x4 Mesh::model() const
+gla::mat4x4 Mesh::model() const noexcept
 {
     return gla::model(transform.position, gla::radians(transform.rotation), transform.scale);
 }

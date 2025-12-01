@@ -175,7 +175,7 @@ void Physics::add_fluid(std::size_t particle_count, float smoothing_radius, floa
     fluids.push_back(std::move(fluid));
 }
 
-void Physics::apply_gravity(Particle &particle)
+void Physics::apply_gravity(Particle &particle) noexcept
 {
     if (particle.fixed)
     {
@@ -199,7 +199,7 @@ void Physics::apply_gravity(Particle &particle)
     v(t + Δt)   :: next velocity
     a(t)        :: acceleration
 */
-void Physics::integrate_euler(Particle &particle)
+void Physics::integrate_euler(Particle &particle) noexcept
 {
     if (particle.fixed)
     {
@@ -231,7 +231,7 @@ void Physics::integrate_euler(Particle &particle)
     x(t - Δt)   :: previous position
     a(t)        :: acceleration
 */
-void Physics::integrate_verlet(Particle &particle)
+void Physics::integrate_verlet(Particle &particle) noexcept
 {
     if (particle.fixed)
     {
@@ -257,7 +257,7 @@ void Physics::integrate_verlet(Particle &particle)
     particle.acceleration = gla::vec3::zero();
 }
 
-void Physics::solve_constraint(Constraint &constraint)
+void Physics::solve_constraint(Constraint &constraint) noexcept
 {
     const gla::vec3 delta = constraint.p1->current_position - constraint.p0->current_position;
 
@@ -288,7 +288,7 @@ void Physics::solve_constraint(Constraint &constraint)
     constraint.lambda += correction;
 }
 
-void Physics::process_collision(Particle &p0, Particle &p1)
+void Physics::process_collision(Particle &p0, Particle &p1) noexcept
 {
     const gla::vec3 delta = p1.current_position - p0.current_position;
 

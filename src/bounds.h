@@ -9,7 +9,7 @@
 class Bounds
 {
 public:
-    Bounds(const std::vector<Vertex> &mesh_vertices, std::function<gla::mat4x4()> mesh_model);
+    Bounds(const std::vector<Vertex> &mesh_vertices, std::function<gla::mat4x4()> mesh_model) noexcept;
 
     enum struct Type
     {
@@ -18,7 +18,7 @@ public:
 
     static inline std::shared_ptr<Shader> shader;
 
-    void bind();
+    void bind() noexcept;
     void render(Type type);
 
 private:
@@ -50,13 +50,13 @@ private:
     const std::vector<Vertex> &mesh_vertices;
     const std::function<gla::mat4x4()> mesh_model;
 
-    void calculate_axis_aligned();
-    void calculate_oriented();
+    void calculate_axis_aligned() noexcept;
+    void calculate_oriented() noexcept;
 
-    std::pair<gla::vec3, gla::vec3> local_bounds() const;
+    std::pair<gla::vec3, gla::vec3> local_bounds() const noexcept;
 
-    gla::vec3 size(const gla::vec3 &min, const gla::vec3 &max) const;
-    gla::vec3 center(const gla::vec3 &min, const gla::vec3 &max) const;
+    gla::vec3 size(const gla::vec3 &min, const gla::vec3 &max) const noexcept;
+    gla::vec3 center(const gla::vec3 &min, const gla::vec3 &max) const noexcept;
 };
 
 #endif // __BOUNDS_H__

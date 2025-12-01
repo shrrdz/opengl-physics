@@ -53,7 +53,7 @@ Shader::Shader(const std::filesystem::path &vertex_shader, const std::filesystem
     glDeleteShader(frag);
 }
 
-void Shader::use() const
+void Shader::use() const noexcept
 {
     glUseProgram(id);
 }

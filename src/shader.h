@@ -10,7 +10,7 @@ class Shader
 public:
     Shader(const std::filesystem::path &vertex_shader, const std::filesystem::path &fragment_shader);
 
-    void use() const;
+    void use() const noexcept;
 
     void set(std::string_view name, bool value) const;
     void set(std::string_view name, int value) const;

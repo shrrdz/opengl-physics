@@ -8,7 +8,7 @@
 class View
 {
 public:
-    View();
+    View() noexcept;
 
     bool initial = true;
 
@@ -17,16 +17,16 @@ public:
     gla::vec3 position, rotation;
     gla::vec3 forward, up, right;
 
-    void look(float pitch, float yaw);
+    void look(float pitch, float yaw) noexcept;
 
-    [[nodiscard]] gla::mat4x4 view() const;
-    [[nodiscard]] gla::mat4x4 projection() const;
+    [[nodiscard]] gla::mat4x4 view() const noexcept;
+    [[nodiscard]] gla::mat4x4 projection() const noexcept;
 
 private:
-    void orientate();
+    void orientate() noexcept;
 
     // fov scaled between different aspect ratios
-    [[nodiscard]] float fov_scaled(float fov_degrees, float aspect_ratio) const;
+    [[nodiscard]] float fov_scaled(float fov_degrees, float aspect_ratio) const noexcept;
 };
 
 #endif // __VIEW_H__

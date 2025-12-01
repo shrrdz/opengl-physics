@@ -13,17 +13,17 @@ public:
 
     static inline gla::vec3 input;
 
-    static void update();
+    static void update() noexcept;
 
 private:
     static inline gla::vec3 velocity;
     static inline gla::vec3 direction;
 
-    static void accelerate(const gla::vec3 &desired_direction, float desired_speed, float acceleration);
-    static void translate(const gla::vec3 &motion);
+    static void accelerate(const gla::vec3 &desired_direction, float desired_speed, float acceleration) noexcept;
+    static void translate(const gla::vec3 &motion) noexcept;
 
     // transforms the given vector from local space to world space
-    [[nodiscard]] static gla::vec3 transform_direction(const gla::vec3 &vector);
+    [[nodiscard]] static gla::vec3 transform_direction(const gla::vec3 &vector) noexcept;
 };
 
 #endif // __OBSERVER_H__

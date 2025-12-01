@@ -13,7 +13,7 @@ public:
 
     static inline float unprocessed;
 
-    static void update()
+    static void update() noexcept
     {
         const float current_tick = elapsed();
 
@@ -21,7 +21,7 @@ public:
         last_tick = current_tick;
     }
 
-    [[nodiscard]] static float elapsed()
+    [[nodiscard]] static float elapsed() noexcept
     {
         return static_cast<float>(glfwGetTime());
     }
@@ -32,7 +32,7 @@ public:
     }
 
     // used to interpolate between the previous and the current physics state
-    [[nodiscard]] static float alpha()
+    [[nodiscard]] static float alpha() noexcept
     {
         return unprocessed / fixed_delta;
     }

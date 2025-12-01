@@ -1,21 +1,21 @@
 #include "container.h"
 
-Container::Container(const gla::vec3 &position, const gla::vec3 &scale)
+Container::Container(const gla::vec3 &position, const gla::vec3 &scale) noexcept
     : position(position)
     , scale(scale)
 { }
 
-Container::Container(const gla::vec3 &position, float radius)
+Container::Container(const gla::vec3 &position, float radius) noexcept
     : position(position)
     , scale(static_cast<gla::vec3>(radius) * 2.0F)
     , radius(radius)
 { }
 
-Cube::Cube(const gla::vec3 &position, const gla::vec3 &scale)
+Cube::Cube(const gla::vec3 &position, const gla::vec3 &scale) noexcept
     : Container(position, scale)
 { }
 
-void Cube::apply(Particle &particle) const
+void Cube::apply(Particle &particle) const noexcept
 {
     if (particle.fixed)
     {
@@ -57,11 +57,11 @@ void Cube::apply(Particle &particle) const
     }
 }
 
-Sphere::Sphere(const gla::vec3 &position, float radius)
+Sphere::Sphere(const gla::vec3 &position, float radius) noexcept
     : Container(position, radius)
 { }
 
-void Sphere::apply(Particle &particle) const
+void Sphere::apply(Particle &particle) const noexcept
 {
     if (particle.fixed)
     {

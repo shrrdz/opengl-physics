@@ -11,7 +11,7 @@ class Quad
 public:
     static inline std::shared_ptr<Shader> shader;
 
-    static void initialize()
+    static void initialize() noexcept
     {
         glGenVertexArrays(1, &vao);
         glGenBuffers(1, &vbo);
@@ -37,7 +37,7 @@ public:
         glBindBuffer(GL_ARRAY_BUFFER, 0);
     }
 
-    static void render()
+    static void render() noexcept
     {
         shader->use();
 

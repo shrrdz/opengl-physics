@@ -1,6 +1,6 @@
 #include "shadow.h"
 
-void Shadow::initialize()
+void Shadow::initialize() noexcept
 {
     glGenFramebuffers(1, &fbo);
 

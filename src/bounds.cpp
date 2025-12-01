@@ -1,12 +1,12 @@
 #include "bounds.h"
 #include "observer.h"
 
-Bounds::Bounds(const std::vector<Vertex> &mesh_vertices, std::function<gla::mat4x4()> mesh_model)
+Bounds::Bounds(const std::vector<Vertex> &mesh_vertices, std::function<gla::mat4x4()> mesh_model) noexcept
     : mesh_vertices(mesh_vertices)
     , mesh_model(mesh_model)
 { }
 
-void Bounds::bind()
+void Bounds::bind() noexcept
 {
     glGenVertexArrays(1, &vao);
     glGenBuffers(1, &vbo);
@@ -68,7 +68,7 @@ void Bounds::render(Type type)
     glBindVertexArray(0);
 }
 
-void Bounds::calculate_axis_aligned()
+void Bounds::calculate_axis_aligned() noexcept
 {
     const auto [min, max] = local_bounds();
 
@@ -97,14 +97,14 @@ void Bounds::calculate_axis_aligned()
     model = gla::translate(gla::mat4x4::identity(), center(min_world, max_world)) * gla::scale(gla::mat4x4::identity(), size(min_world, max_world));
 }
 
-void Bounds::calculate_oriented()
+void Bounds::calculate_oriented() noexcept
 {
     const auto [min, max] = local_bounds();
 
     model = gla::translate(gla::mat4x4::identity(), center(min, max)) * gla::scale(gla::mat4x4::identity(), size(min, max));
 }
 
-std::pair<gla::vec3, gla::vec3> Bounds::local_bounds() const
+std::pair<gla::vec3, gla::vec3> Bounds::local_bounds() const noexcept
 {
     gla::vec3 min = gla::vec3(std::numeric_limits<float>::max());
     gla::vec3 max = gla::vec3(std::numeric_limits<float>::lowest());
@@ -118,12 +118,12 @@ std::pair<gla::vec3, gla::vec3> Bounds::local_bounds() const
     return std::make_pair(min, max);
 }
 
-gla::vec3 Bounds::size(const gla::vec3 &min, const gla::vec3 &max) const
+gla::vec3 Bounds::size(const gla::vec3 &min, const gla::vec3 &max) const noexcept
 {
     return (max - min);
 }
 
-gla::vec3 Bounds::center(const gla::vec3 &min, const gla::vec3 &max) const
+gla::vec3 Bounds::center(const gla::vec3 &min, const gla::vec3 &max) const noexcept
 {
     return (min + max) * 0.5F;
 }

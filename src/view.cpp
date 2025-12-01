@@ -1,14 +1,14 @@
 #include "view.h"
 #include "screen.h"
 
-View::View()
+View::View() noexcept
     : position(gla::vec3(0, 5, 25))
     , rotation(gla::vec3(-15, 0, 0))
 {
     orientate();
 }
 
-void View::look(float pitch, float yaw)
+void View::look(float pitch, float yaw) noexcept
 {
     rotation.x += pitch * global::sensitivity;
     rotation.y += yaw * global::sensitivity;
@@ -27,7 +27,7 @@ void View::look(float pitch, float yaw)
     orientate();
 }
 
-void View::orientate()
+void View::orientate() noexcept
 {
     gla::vec3 front =
     {
@@ -41,7 +41,7 @@ void View::orientate()
     up = gla::vec3::cross(right, forward).normalized();
 }
 
-float View::fov_scaled(float fov_degrees, float aspect_ratio) const
+float View::fov_scaled(float fov_degrees, float aspect_ratio) const noexcept
 {
     const float rad_half_fov = gla::radians(fov_degrees) * 0.5F;
     const float scaled_half_tan = std::tan(rad_half_fov) * aspect_ratio;
@@ -49,12 +49,12 @@ float View::fov_scaled(float fov_degrees, float aspect_ratio) const
     return gla::degrees(std::atan(scaled_half_tan)) * 2.0F;
 }
 
-gla::mat4x4 View::view() const
+gla::mat4x4 View::view() const noexcept
 {
     return gla::view(position, position + forward, up);
 }
 
-gla::mat4x4 View::projection() const
+gla::mat4x4 View::projection() const noexcept
 {
     const float aspect_ratio = Screen::aspect_ratio();
 

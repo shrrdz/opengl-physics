@@ -41,9 +41,9 @@ private:
         { -1, -1,  1 }, { 0, -1,  1 }, { 1, -1,  1 },
     }};
 
-    [[nodiscard]] static unsigned int hash(const gla::ivec3 &grid_coordinates);
+    [[nodiscard]] static unsigned int hash(const gla::ivec3 &grid_coordinates) noexcept;
 
-    [[nodiscard]] static gla::ivec3 discretized_coordinates(const gla::vec3 &position);
+    [[nodiscard]] static gla::ivec3 discretized_coordinates(const gla::vec3 &position) noexcept;
 };
 
 #endif // __SPATIAL_H__

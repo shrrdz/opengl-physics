@@ -2,7 +2,7 @@
 #include "screen.h"
 #include "observer.h"
 
-void Input::accept()
+void Input::accept() noexcept
 {
     // only allow looking around when the cursor is disabled
     if (!cursor_enabled())
@@ -42,12 +42,12 @@ void Input::accept()
     }
 }
 
-bool Input::key_hold(int key)
+bool Input::key_hold(int key) noexcept
 {
     return glfwGetKey(Screen::window, key) == GLFW_PRESS;
 }
 
-bool Input::key_press(int key)
+bool Input::key_press(int key) noexcept
 {
     const bool current_key_state = key_hold(key);
     const bool pressed_last = previous_key_states[key];
@@ -59,17 +59,17 @@ bool Input::key_press(int key)
     return pressed;
 }
 
-bool Input::key_release(int key)
+bool Input::key_release(int key) noexcept
 {
     return glfwGetKey(Screen::window, key) == GLFW_RELEASE;
 }
 
-bool Input::cursor_enabled()
+bool Input::cursor_enabled() noexcept
 {
     return glfwGetInputMode(Screen::window, GLFW_CURSOR) != GLFW_CURSOR_DISABLED;
 }
 
-void Input::mouse_look()
+void Input::mouse_look() noexcept
 {
     if (Observer::view.initial)
     {

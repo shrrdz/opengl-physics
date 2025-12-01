@@ -36,14 +36,14 @@ private:
 
     static void add_fluid(std::size_t particle_count, float smoothing_radius, float pressure_coefficient, float rest_density, float viscosity);
 
-    static void apply_gravity(Particle &particle);
+    static void apply_gravity(Particle &particle) noexcept;
 
-    static void integrate_euler(Particle &particle);
-    static void integrate_verlet(Particle &particle);
+    static void integrate_euler(Particle &particle) noexcept;
+    static void integrate_verlet(Particle &particle) noexcept;
 
-    static void solve_constraint(Constraint &constraint);
+    static void solve_constraint(Constraint &constraint) noexcept;
 
-    static void process_collision(Particle &p0, Particle &p1);
+    static void process_collision(Particle &p0, Particle &p1) noexcept;
 
     static void destroy_cloth(Cloth *cloth);
     static void destroy_fluid(Fluid *fluid);

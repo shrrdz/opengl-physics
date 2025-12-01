@@ -1,6 +1,6 @@
 #include "screen.h"
 
-void Screen::initialize(std::size_t width, std::size_t height)
+void Screen::initialize(std::size_t width, std::size_t height) noexcept
 {
     glfwInit();
 
@@ -34,35 +34,35 @@ void Screen::initialize(std::size_t width, std::size_t height)
     glfwSetCursorPos(window, width >> 1, height >> 1);
 }
 
-void Screen::clear()
+void Screen::clear() noexcept
 {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 }
 
-void Screen::swap()
+void Screen::swap() noexcept
 {
     glfwSwapBuffers(window);
     glfwPollEvents();
 }
 
-std::size_t Screen::width()
+std::size_t Screen::width() noexcept
 {
     return static_cast<std::size_t>(dimensions().first);
 }
 
-std::size_t Screen::height()
+std::size_t Screen::height() noexcept
 {
     return static_cast<std::size_t>(dimensions().second);
 }
 
-float Screen::aspect_ratio()
+float Screen::aspect_ratio() noexcept
 {
     const auto [w, h] = dimensions();
 
     return static_cast<float>(w) / static_cast<float>(h);
 }
 
-gla::vec2 Screen::cursor_position()
+gla::vec2 Screen::cursor_position() noexcept
 {
     // coordinates of the window's top-left corner (relative to the top-left of the screen)
     gla::ivec2 top_left;
@@ -76,7 +76,7 @@ gla::vec2 Screen::cursor_position()
     return gla::vec2(static_cast<float>(top_left.x + std::floor(relative.x)), static_cast<float>(top_left.y + std::floor(relative.y)));
 }
 
-std::pair<int, int> Screen::dimensions()
+std::pair<int, int> Screen::dimensions() noexcept
 {
     int w, h;
 

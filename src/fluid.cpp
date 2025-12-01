@@ -55,7 +55,7 @@ float Fluid::density(const gla::vec3 &coordinates)
     return density;
 }
 
-float Fluid::pressure(float density)
+float Fluid::pressure(float density) noexcept
 {
     return pressure_coefficient * (density - rest_density);
 }
@@ -87,21 +87,21 @@ std::pair<gla::vec3, gla::vec3> Fluid::forces(const Particle &particle)
     return std::make_pair(pressure_force, viscosity_force);
 }
 
-float Fluid::smoothing_kernel_value(float squared_distance, float radius)
+float Fluid::smoothing_kernel_value(float squared_distance, float radius) noexcept
 {
     const float norm = 315.0F / (64.0F * gla::pi<float>() * std::pow(radius, 9.0F));
 
     return norm * std::pow((radius * radius - squared_distance), 3.0F);
 }
 
-float Fluid::smoothing_kernel_gradient(float distance, float radius)
+float Fluid::smoothing_kernel_gradient(float distance, float radius) noexcept
 {
     const float norm = 45.0F / (gla::pi<float>() * std::pow(radius, 6.0F));
 
     return -norm * (radius - distance) * (radius - distance);
 }
 
-float Fluid::smoothing_kernel_laplacian(float distance, float radius)
+float Fluid::smoothing_kernel_laplacian(float distance, float radius) noexcept
 {
     const float norm = 45.0F / (gla::pi<float>() * std::pow(radius, 6.0F));
 
