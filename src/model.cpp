@@ -7,7 +7,7 @@ Model::Model(const std::filesystem::path &path)
 
     if (!stream)
     {
-        std::cout << "error: failed to load .obj file '" << path.string() << "'" << std::endl;
+        std::cout << "error: failed to load .obj file " << std::quoted(path.string(), '\'') << std::endl;
 
         return;
     }
@@ -78,8 +78,6 @@ Model::Model(const std::filesystem::path &path)
             }
         }
     }
-
-    stream.close();
 }
 
 void Model::process(const Face &face)

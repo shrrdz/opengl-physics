@@ -2,35 +2,27 @@
 
 Shader::Shader(const std::filesystem::path &vertex_shader, const std::filesystem::path &fragment_shader)
 {
-    std::string vert_code, frag_code;
-    std::ifstream vert_file, frag_file;
-
-    // ensure that ifstream objects can throw exceptions
-    vert_file.exceptions(std::ifstream::failbit | std::ifstream::badbit);
-    frag_file.exceptions(std::ifstream::failbit | std::ifstream::badbit);
-
-    try
+    auto read_shader = [](const std::filesystem::path &path) -> std::string
     {
-        vert_file.open(std::filesystem::path("shaders") / vertex_shader);
-        frag_file.open(std::filesystem::path("shaders") / fragment_shader);
+        std::ifstream stream(std::filesystem::path("shaders") / path);
 
-        // store the contents of both files into string streams
-        std::stringstream vert_stream { std::stringstream { } << vert_file.rdbuf() };
-        std::stringstream frag_stream { std::stringstream { } << frag_file.rdbuf() };
+        if (stream)
+        {
+            return (std::stringstream { } << stream.rdbuf()).str();
+        }
+        else
+        {
+            std::cout << "error: failed to load shader file " << std::quoted(path.string(), '\'') << std::endl;
 
-        vert_file.close();
-        frag_file.close();
+            return { };
+        }
+    };
 
-        vert_code = vert_stream.str();
-        frag_code = frag_stream.str();
-    }
-    catch ([[maybe_unused]] const std::ifstream::failure &error)
-    {
-        std::cout << "error: failed to load shader file '" << (vert_file.fail() ? vertex_shader.string() : fragment_shader.string()) << "'" << std::endl;
-    }
+    const std::string vert_shader_string = read_shader(vertex_shader);
+    const std::string frag_shader_string = read_shader(fragment_shader);
 
-    const char * const vert_shader_code = vert_code.c_str();
-    const char * const frag_shader_code = frag_code.c_str();
+    const char * const vert_shader_code = vert_shader_string.c_str();
+    const char * const frag_shader_code = frag_shader_string.c_str();
 
     const unsigned int vert = glCreateShader(GL_VERTEX_SHADER);
     const unsigned int frag = glCreateShader(GL_FRAGMENT_SHADER);
