@@ -40,6 +40,7 @@ private:
 
     static void integrate_euler(Particle &particle) noexcept;
     static void integrate_verlet(Particle &particle) noexcept;
+    static void integrate_runge_kutta(Particle &particle) noexcept;
 
     static void solve_constraint(Constraint &constraint) noexcept;
 

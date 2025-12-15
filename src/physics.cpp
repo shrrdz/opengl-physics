@@ -257,6 +257,52 @@ void Physics::integrate_verlet(Particle &particle) noexcept
     particle.acceleration = gla::vec3::zero();
 }
 
+/*
+    note: since the acceleration is currently constant over each tick,
+          this integration method has no reason to be used
+
+    following the Runge-Kutta 4th-order (RK4) integration formula:
+
+        v(t + Δt) = v(t) + (Δt / 6) * (k1v + 2 * k2v + 2 * k3v + k4v)
+        x(t + Δt) = x(t) + (Δt / 6) * (k1x + 2 * k2x + 2 * k3x + k4x)
+
+    t           :: tick
+    Δt          :: delta tick
+    x(t)        :: current position
+    v(t)        :: current velocity
+    x(t + Δt)   :: next position
+    v(t + Δt)   :: next velocity
+    a(t)        :: acceleration (treated as constant over the tick)
+    kN          :: Nth position derivative sample
+*/
+void Physics::integrate_runge_kutta(Particle &particle) noexcept
+{
+    if (particle.fixed)
+    {
+        return;
+    }
+
+    // assign the particle's current position to its previous position for the next iteration
+    particle.previous_position = particle.current_position;
+
+    const float half_dt = Tick::fixed_delta * 0.5F;
+
+    // acceleration is constant over the tick, so kN for velocity collapses to a(t) for all N
+    const gla::vec3 k1 = particle.velocity;
+    const gla::vec3 k2 = particle.velocity + particle.acceleration * half_dt;
+    const gla::vec3 k3 = k2;
+    const gla::vec3 k4 = particle.velocity + particle.acceleration * Tick::fixed_delta;
+
+    // v(t + Δt) = v(t) + (Δt / 6) * (k1v + 2 * k2v + 2 * k3v + k4v)
+    particle.velocity += particle.acceleration * Tick::fixed_delta;
+
+    // x(t + Δt) = x(t) + (Δt / 6) * (k1x + 2*k2x + 2*k3x + k4x)
+    particle.current_position += (Tick::fixed_delta / 6.0F) * (k1 + 2.0F * k2 + 2.0F * k3 + k4);
+
+    // reset the particle's acceleration for the next iteration
+    particle.acceleration = gla::vec3::zero();
+}
+
 void Physics::solve_constraint(Constraint &constraint) noexcept
 {
     const gla::vec3 delta = constraint.p1->current_position - constraint.p0->current_position;
