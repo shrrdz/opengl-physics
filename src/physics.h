@@ -6,6 +6,7 @@
 #include "def.h"
 #include "cloth.h"
 #include "fluid.h"
+#include "platonic.h"
 #include "container.h"
 
 class Physics
@@ -29,7 +30,7 @@ private:
 
     static void add_burst(std::size_t batch_size);
 
-    template <typename T>
+    template <Platonic::Solid T>
     static void add_solid();
 
     static void add_cloth(Grid &&grid, const Transform &transform = Transform(), float constraint_compliance = 0.0F);

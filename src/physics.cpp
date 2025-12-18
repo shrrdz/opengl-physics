@@ -1,6 +1,5 @@
 #include "physics.h"
 #include "spatial.h"
-#include "platonic.h"
 
 void Physics::initialize()
 {
@@ -15,8 +14,8 @@ void Physics::initialize()
     particles.reserve(capacity);
 
 //  add_burst(capacity);
-//  add_solid<Platonic::Icosahedron>();
-    add_cloth(Grid(40, 40, 0.5F));
+    add_solid<Platonic::Icosahedron>();
+//  add_cloth(Grid(40, 40, 0.5F));
 //  add_fluid(capacity, 1.0F, 500.0F, 4.0F, 5.0F);
 
     Spatial::initialize(capacity);
@@ -99,7 +98,7 @@ void Physics::add_burst(std::size_t batch_size)
     }
 }
 
-template <typename T>
+template <Platonic::Solid T>
 void Physics::add_solid()
 {
     const std::size_t available_space = particles.capacity() - particles.size();

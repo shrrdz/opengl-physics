@@ -7,6 +7,14 @@
 
 namespace Platonic
 {
+    template <typename T>
+    concept Solid = requires
+    {
+        { T::edge_length } -> std::convertible_to<float>;
+        { T::vertices } -> std::ranges::sized_range;
+        { T::edges } -> std::ranges::sized_range;
+    };
+
     struct Tetrahedron
     {
         static constexpr float edge_length = 3.0F;
