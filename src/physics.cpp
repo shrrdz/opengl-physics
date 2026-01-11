@@ -60,12 +60,12 @@ void Physics::update()
 
     for (const auto &particle : particles | std::views::filter([](const auto &particle) { return !particle->fluid; }))
     {
-        for (const auto &neighboring_particle : Spatial::query(particle->current_position))
+        for (std::size_t neighbor_index : Spatial::query(particle->current_position))
         {
             // check if the neighbor is within range
-            if (gla::vec3::squared_distance(particle->current_position, neighboring_particle->current_position) <= Spatial::cell_size * Spatial::cell_size)
+            if (gla::vec3::squared_distance(particle->current_position, particles[neighbor_index]->current_position) <= Spatial::cell_size * Spatial::cell_size)
             {
-                process_collision(*particle, *neighboring_particle);
+                process_collision(*particle, *particles[neighbor_index]);
             }
         }
     }

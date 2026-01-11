@@ -1,4 +1,5 @@
 #include "marching.h"
+#include "physics.h"
 #include "spatial.h"
 
 void Marching::initialize(const gla::vec3 &grid_origin, const gla::vec3 &grid_size)
@@ -151,9 +152,9 @@ float Marching::surface_function(const gla::vec3 &coordinates)
 
     const float norm = 315.0F / (64.0F * gla::pi<float>() * std::pow(smoothing_radius, 9.0F));
 
-    for (const auto &particle : Spatial::query(coordinates))
+    for (std::size_t index : Spatial::query(coordinates))
     {
-        const float squared_distance = (particle->current_position - coordinates).squared_length();
+        const float squared_distance = (Physics::particles[index]->current_position - coordinates).squared_length();
 
         if (squared_distance > smoothing_radius * smoothing_radius)
         {
@@ -165,7 +166,7 @@ float Marching::surface_function(const gla::vec3 &coordinates)
         // poly6 smoothing kernel
         const float influence = norm * std::pow(smoothing_radius * smoothing_radius - distance * distance, 3.0F);
 
-        density += influence * particle->mass;
+        density += influence * Physics::particles[index]->mass;
     }
 
     return iso_value - density;

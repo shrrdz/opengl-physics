@@ -12,6 +12,8 @@ Fluid::Fluid(std::size_t particle_count, float smoothing_radius, float pressure_
 
 void Fluid::initialize(std::size_t particle_count)
 {
+    densities.reserve(particle_count);
+
     for ([[maybe_unused]] auto i{0uz}; i < particle_count; i++)
     {
         particles.emplace_back(new Particle(gla::vec3(gla::random(-8.0F, 8.0F), gla::random(-4.0F, 4.0F), gla::random(-8.0F, 8.0F)), 0.25F, true, false, true));
@@ -22,17 +24,17 @@ void Fluid::run()
 {
     Spatial::create(particles, smoothing_radius);
 
-    for (const auto &particle : particles)
+    for (auto i{0uz}; i < particles.size(); i++)
     {
-        particle->density = density(particle->predicted_position);
+        densities[i] = density(particles[i]->predicted_position);
     }
 
-    for (const auto &particle : particles)
+    for (auto i{0uz}; i < particles.size(); i++)
     {
-        const std::pair<gla::vec3, gla::vec3> pressure_and_viscosity = forces(*particle);
+        const std::pair<gla::vec3, gla::vec3> pressure_and_viscosity = forces(i);
 
         // Navier-Stokes momentum equation (excluding the external forces)
-        particle->velocity += ((pressure_and_viscosity.first + pressure_and_viscosity.second * viscosity) / particle->density) * Tick::fixed_delta;
+        particles[i]->velocity += ((pressure_and_viscosity.first + pressure_and_viscosity.second * viscosity) / densities[i]) * Tick::fixed_delta;
     }
 }
 
@@ -40,16 +42,16 @@ float Fluid::density(const gla::vec3 &coordinates)
 {
     float density = 0.0F;
 
-    for (const auto &neighboring_particle : Spatial::query(coordinates))
+    for (std::size_t neighbor_index : Spatial::query(coordinates))
     {
-        const float squared_distance = (coordinates - neighboring_particle->predicted_position).squared_length();
+        const float squared_distance = (coordinates - particles[neighbor_index]->predicted_position).squared_length();
 
         if (squared_distance > smoothing_radius * smoothing_radius)
         {
             continue;
         }
 
-        density += smoothing_kernel_value(squared_distance, smoothing_radius) * neighboring_particle->mass;
+        density += smoothing_kernel_value(squared_distance, smoothing_radius) * particles[neighbor_index]->mass;
     }
 
     return density;
@@ -60,13 +62,13 @@ float Fluid::pressure(float density) noexcept
     return pressure_coefficient * (density - rest_density);
 }
 
-std::pair<gla::vec3, gla::vec3> Fluid::forces(const Particle &particle)
+std::pair<gla::vec3, gla::vec3> Fluid::forces(std::size_t index)
 {
     gla::vec3 pressure_force = gla::vec3::zero(), viscosity_force = gla::vec3::zero();
 
-    for (const auto &neighboring_particle : Spatial::query(particle.predicted_position))
+    for (std::size_t neighbor_index : Spatial::query(particles[index]->predicted_position))
     {
-        const gla::vec3 delta = particle.predicted_position - neighboring_particle->predicted_position;
+        const gla::vec3 delta = particles[index]->predicted_position - particles[neighbor_index]->predicted_position;
 
         const float squared_distance = delta.squared_length();
 
@@ -76,12 +78,12 @@ std::pair<gla::vec3, gla::vec3> Fluid::forces(const Particle &particle)
         }
 
         const float distance = std::sqrt(squared_distance);
-        const float shared_pressure = (pressure(particle.density) + pressure(neighboring_particle->density)) * 0.5F;
+        const float shared_pressure = (pressure(densities[index]) + pressure(densities[neighbor_index])) * 0.5F;
 
         const gla::vec3 direction = delta / distance;
 
-        pressure_force -= direction * smoothing_kernel_gradient(distance, smoothing_radius) * neighboring_particle->mass * shared_pressure / neighboring_particle->density;
-        viscosity_force += smoothing_kernel_laplacian(distance, smoothing_radius) * neighboring_particle->mass * (neighboring_particle->velocity - particle.velocity) / neighboring_particle->density;
+        pressure_force -= direction * smoothing_kernel_gradient(distance, smoothing_radius) * particles[neighbor_index]->mass * shared_pressure / densities[neighbor_index];
+        viscosity_force += smoothing_kernel_laplacian(distance, smoothing_radius) * particles[neighbor_index]->mass * (particles[neighbor_index]->velocity - particles[index]->velocity) / densities[neighbor_index];
     }
 
     return std::make_pair(pressure_force, viscosity_force);

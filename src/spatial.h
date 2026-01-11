@@ -14,14 +14,14 @@ public:
 
     static void create(std::span<Particle * const> particles, float cell_size);
 
-    [[nodiscard]] static std::span<Particle *> query(const gla::vec3 &coordinates);
+    [[nodiscard]] static std::span<std::size_t> query(const gla::vec3 &coordinates);
 
 private:
     static inline unsigned int bitmask;
 
-    static inline std::vector<Particle *> query_result;
+    static inline std::vector<std::size_t> query_result;
 
-    static inline std::vector<std::vector<Particle *>> hash_map;
+    static inline std::vector<std::vector<std::size_t>> hash_map;
 
     static constexpr std::array<gla::ivec3, 27> offsets =
     {{

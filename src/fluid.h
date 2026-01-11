@@ -16,6 +16,7 @@ public:
     float viscosity;
 
     std::vector<Particle *> particles;
+    std::vector<float> densities;
 
     void initialize(std::size_t particle_count);
     void run();
@@ -24,7 +25,7 @@ public:
     [[nodiscard]] float pressure(float density) noexcept;
 
     // pressure force and viscosity force
-    [[nodiscard]] std::pair<gla::vec3, gla::vec3> forces(const Particle &particle);
+    [[nodiscard]] std::pair<gla::vec3, gla::vec3> forces(std::size_t index);
 
     // value of: W = (315 / 64πh^9) * (h^2 - r^2)^3
     [[nodiscard]] static float smoothing_kernel_value(float squared_distance, float radius) noexcept;

@@ -33,15 +33,15 @@ void Spatial::create(std::span<Particle * const> particles, float cell_size)
         bucket.clear();
     }
 
-    for (const auto &particle : particles)
+    for (auto i{0uz}; i < particles.size(); i++)
     {
-        const gla::ivec3 grid_coordinates = discretized_coordinates(particle->current_position);
+        const gla::ivec3 grid_coordinates = discretized_coordinates(particles[i]->current_position);
 
-        hash_map[hash(grid_coordinates)].push_back(particle);
+        hash_map[hash(grid_coordinates)].push_back(i);
     }
 }
 
-std::span<Particle *> Spatial::query(const gla::vec3 &coordinates)
+std::span<std::size_t> Spatial::query(const gla::vec3 &coordinates)
 {
     query_result.clear();
 

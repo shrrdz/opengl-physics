@@ -81,9 +81,6 @@ struct Particle
     float mass = 1.0F;
     float radius = 0.5F;
 
-    // fluid only
-    float density = 0.0F;
-
     bool fluid = false;
     bool fixed = false;
     bool visible = true;
