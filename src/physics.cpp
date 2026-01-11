@@ -23,7 +23,9 @@ void Physics::initialize()
 
 void Physics::update()
 {
-    for (const auto &particle : particles)
+    auto dynamic_particles = particles | std::views::filter([](const auto &particle) { return !particle->fixed; });
+
+    for (const auto &particle : dynamic_particles)
     {
         apply_gravity(*particle);
 
@@ -38,7 +40,7 @@ void Physics::update()
         fluid->run();
     }
 
-    for (const auto &particle : particles)
+    for (const auto &particle : dynamic_particles)
     {
         integrate_euler(*particle);
     }
@@ -70,15 +72,12 @@ void Physics::update()
         }
     }
 
-    for (const auto &particle : particles)
+    for (const auto &particle : dynamic_particles)
     {
         container->apply(*particle);
 
-        if (!particle->fixed)
-        {
-            // derive the particle's velocity from its position change due to constraint corrections
-            particle->velocity = (particle->current_position - particle->previous_position) / Tick::fixed_delta;
-        }
+        // derive the particle's velocity from its position change due to constraint corrections
+        particle->velocity = (particle->current_position - particle->previous_position) / Tick::fixed_delta;
     }
 }
 
@@ -176,11 +175,6 @@ void Physics::add_fluid(std::size_t particle_count, float smoothing_radius, floa
 
 void Physics::apply_gravity(Particle &particle) noexcept
 {
-    if (particle.fixed)
-    {
-        return;
-    }
-
     particle.acceleration -= global::gravity;
 }
 
@@ -200,11 +194,6 @@ void Physics::apply_gravity(Particle &particle) noexcept
 */
 void Physics::integrate_euler(Particle &particle) noexcept
 {
-    if (particle.fixed)
-    {
-        return;
-    }
-
     // assign the particle's current position to its previous position for the next iteration
     particle.previous_position = particle.current_position;
 
@@ -232,11 +221,6 @@ void Physics::integrate_euler(Particle &particle) noexcept
 */
 void Physics::integrate_verlet(Particle &particle) noexcept
 {
-    if (particle.fixed)
-    {
-        return;
-    }
-
     // store the current position before it's updated
     gla::vec3 stored_position = particle.current_position;
 
@@ -276,11 +260,6 @@ void Physics::integrate_verlet(Particle &particle) noexcept
 */
 void Physics::integrate_runge_kutta(Particle &particle) noexcept
 {
-    if (particle.fixed)
-    {
-        return;
-    }
-
     // assign the particle's current position to its previous position for the next iteration
     particle.previous_position = particle.current_position;
 

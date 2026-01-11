@@ -17,11 +17,6 @@ Cube::Cube(const gla::vec3 &position, const gla::vec3 &scale) noexcept
 
 void Cube::apply(Particle &particle) const noexcept
 {
-    if (particle.fixed)
-    {
-        return;
-    }
-
     const float restitution = 0.25F;
 
     // particle's position relative to the cube's center
@@ -63,11 +58,6 @@ Sphere::Sphere(const gla::vec3 &position, float radius) noexcept
 
 void Sphere::apply(Particle &particle) const noexcept
 {
-    if (particle.fixed)
-    {
-        return;
-    }
-
     const gla::vec3 delta = particle.current_position - position;
 
     const float squared_distance = delta.squared_length();
