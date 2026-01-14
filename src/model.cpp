@@ -7,7 +7,7 @@ Model::Model(const std::filesystem::path &path)
 
     if (!stream)
     {
-        std::cout << "error: failed to load .obj file " << std::quoted(path.string(), '\'') << std::endl;
+        std::println("error: failed to load .obj file '{}'", path.string());
 
         return;
     }

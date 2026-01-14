@@ -4,6 +4,7 @@
 #define __DEF_H__
 
 #include <span>
+#include <print>
 #include <array>
 #include <vector>
 #include <string>

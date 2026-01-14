@@ -12,7 +12,7 @@ Shader::Shader(const std::filesystem::path &vertex_shader, const std::filesystem
         }
         else
         {
-            std::cout << "error: failed to load shader file " << std::quoted(path.string(), '\'') << std::endl;
+            std::println("error: failed to load shader file '{}'", path.string());
 
             return { };
         }
