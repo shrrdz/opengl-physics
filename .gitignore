@@ -8,6 +8,3 @@ out/
 *.vcxproj
 *.filters
 *.user
-
-Makefile
-CMakeLists.txt
